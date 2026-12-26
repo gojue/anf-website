@@ -1,0 +1,50 @@
+{
+  "generation": 1,
+  "deny": ["10.60.2.3", "10.250.0.0/16"],
+  "internal": ["10.60.0.0/16"],
+  "limits": {
+    "run": {"tcp": 32, "tls": 4, "requests": 8},
+    "tenant": {"tcp": 128},
+    "node": {"tcp": 1024},
+    "handshake_bytes": 131072,
+    "handshake_ms": 4000
+  },
+  "tenants": [
+    {
+      "name": "engineering",
+      "rules": {
+        "tcp": [{"cidr": "10.60.0.0/16", "port": 443}],
+        "internal_domains": ["docs.example.test", "build.example.test"]
+      },
+      "templates": [
+        {
+          "name": "reader",
+          "rules": {
+            "tcp": [{"cidr": "10.60.2.0/24", "port": 443}],
+            "internal_domains": ["docs.example.test"]
+          }
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "vm": "vm-a", "run": "run-101", "tenant": "engineering", "template": "reader",
+      "slot": {
+        "netns": "slot-a", "tap": "tap0", "guest_ip": "10.250.1.2",
+        "guest_mac": "02:00:00:00:01:02", "listen_port": 15001, "dns": "10.250.1.1"
+      },
+      "rules": {
+        "tcp": [{"cidr": "10.60.2.0/29", "port": 443}],
+        "internal_domains": ["docs.example.test"]
+      }
+    },
+    {
+      "vm": "vm-b", "run": "run-102", "tenant": "engineering", "template": "reader",
+      "slot": {
+        "netns": "slot-b", "tap": "tap0", "guest_ip": "10.250.1.2",
+        "guest_mac": "02:00:00:00:01:02", "listen_port": 15001
+      }
+    }
+  ]
+}

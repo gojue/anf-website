@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="594" viewBox="0 0 1360 594" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">AgentNetFence 出站授权示例</title>
+<desc id="desc">同一宿主上的沙箱 A 和 B 共享地址配置。A 可访问 TCP 6379 和文档站，B 可访问 fetch，平台禁区对两者均拒绝。</desc>
+<defs><marker id="teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#007a67"/></marker><marker id="blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#2459b0"/></marker><marker id="red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#b33636"/></marker><marker id="light" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#57dfc4"/></marker><marker id="gray" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#61809b"/></marker><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#8cd2d7" opacity=".13"/></pattern></defs>
+<g font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1360" height="594" fill="#10283e" rx="24" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1360" height="594" fill="url(#dots)" rx="24" stroke="none" stroke-width="1.5"/>
+<text x="48" y="66" font-size="37" text-anchor="start" fill="#ffffff" font-weight="700" >一台宿主，为每个 AI Agent 沙箱独立授权</text>
+<text x="49" y="109" font-size="23" text-anchor="start" fill="#c5dbea" font-weight="400" >两个沙箱使用相同的 guest IP 和 MAC，宿主按独占槽位分别执行策略。</text>
+<rect x="1113" y="40" width="196" height="48" fill="#153b50" rx="24" stroke="#2e586e" stroke-width="1.5"/>
+<text x="1211" y="72" font-size="21" text-anchor="middle" fill="#7df2d4" font-weight="700" letter-spacing="2">CLI · anf</text>
+<rect x="46" y="177" width="320" height="144" fill="#17374e" rx="17" stroke="#36596d" stroke-width="1.5"/>
+<rect x="66" y="198" width="67" height="57" fill="#174e53" rx="11" stroke="none" stroke-width="1.5"/>
+<rect x="80" y="212" width="40" height="12" fill="#7cf0d3" rx="3" stroke="none" stroke-width="1.5"/>
+<circle cx="111" cy="218" r="2.6" fill="#10283e" stroke="none" stroke-width="2"/>
+<rect x="80" y="230" width="40" height="12" fill="#7cf0d3" rx="3" stroke="none" stroke-width="1.5"/>
+<circle cx="111" cy="236" r="2.6" fill="#10283e" stroke="none" stroke-width="2"/>
+<text x="151" y="223" font-size="27" text-anchor="start" fill="#ffffff" font-weight="700" >沙箱 A</text>
+<text x="151" y="252" font-size="20" text-anchor="start" fill="#7cf0d3" font-weight="700" >vm-a   /   run-101</text>
+<text x="70" y="294" font-size="23" text-anchor="start" fill="#e0edf4" font-weight="400" >guest    10.250.1.2</text>
+<path d="M366 249 H412 Q428 249 428 265 V307 H467" stroke="#57dfc4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#light)"/>
+<rect x="46" y="356" width="320" height="144" fill="#17374e" rx="17" stroke="#36596d" stroke-width="1.5"/>
+<rect x="66" y="377" width="67" height="57" fill="#204877" rx="11" stroke="none" stroke-width="1.5"/>
+<rect x="80" y="391" width="40" height="12" fill="#90c1ff" rx="3" stroke="none" stroke-width="1.5"/>
+<circle cx="111" cy="397" r="2.6" fill="#10283e" stroke="none" stroke-width="2"/>
+<rect x="80" y="409" width="40" height="12" fill="#90c1ff" rx="3" stroke="none" stroke-width="1.5"/>
+<circle cx="111" cy="415" r="2.6" fill="#10283e" stroke="none" stroke-width="2"/>
+<text x="151" y="402" font-size="27" text-anchor="start" fill="#ffffff" font-weight="700" >沙箱 B</text>
+<text x="151" y="431" font-size="20" text-anchor="start" fill="#90c1ff" font-weight="700" >vm-b   /   run-102</text>
+<text x="70" y="473" font-size="23" text-anchor="start" fill="#e0edf4" font-weight="400" >guest    10.250.1.2</text>
+<path d="M366 428 H412 Q428 428 428 412 V370 H467" stroke="#57dfc4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#light)"/>
+<circle cx="536" cy="337" r="77" fill="#143f4b" stroke="#246063" stroke-width="2"/>
+<path d="M536 278 L584 297 V335 Q584 375 536 398 Q488 375 488 335 V297Z" stroke="#62e8c4" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="#115560" />
+<path d="M513 334 L530 351 L560 319" stroke="#a2ffe6" stroke-linejoin="round" stroke-linecap="round" stroke-width="7" fill="none" />
+<text x="536" y="219" font-size="28" text-anchor="middle" fill="#ffffff" font-weight="700" >AgentNetFence</text>
+<text x="536" y="461" font-size="22" text-anchor="middle" fill="#a6ebdc" font-weight="700" >宿主侧执行</text>
+<path d="M614 337 H654" stroke="#57dfc4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#light)"/>
+<rect x="665" y="153" width="648" height="370" fill="#faffff" rx="19" stroke="none" stroke-width="1.5"/>
+<text x="695" y="201" font-size="23" text-anchor="start" fill="#142f46" font-weight="700" >目标服务</text>
+<text x="1100" y="201" font-size="22" text-anchor="middle" fill="#142f46" font-weight="700" >沙箱 A</text>
+<text x="1231" y="201" font-size="22" text-anchor="middle" fill="#142f46" font-weight="700" >沙箱 B</text>
+<path d="M690 222 H1287" stroke="#dbe7ed" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" fill="none" />
+<text x="695" y="267" font-size="22" text-anchor="start" fill="#142f46" font-weight="400" >10.60.1.10   ·   TCP 6379</text>
+<rect x="1048" y="238" width="104" height="44" fill="#d7f6eb" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1072" cy="260" r="10" fill="#0e765a" stroke="none" stroke-width="2"/>
+<path d="M1067 260 l4 4 7 -8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1111" y="267" font-size="20" text-anchor="middle" fill="#0e765a" font-weight="700" >允许</text>
+<rect x="1179" y="238" width="104" height="44" fill="#ffeded" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1203" cy="260" r="10" fill="#b33636" stroke="none" stroke-width="2"/>
+<path d="M1199 256 l8 8 m0 -8 l-8 8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1242" y="267" font-size="20" text-anchor="middle" fill="#b33636" font-weight="700" >拒绝</text>
+<path d="M690 296 H1287" stroke="#dbe7ed" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" fill="none" />
+<text x="695" y="341" font-size="22" text-anchor="start" fill="#142f46" font-weight="400" >docs.example.test</text>
+<rect x="1048" y="312" width="104" height="44" fill="#d7f6eb" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1072" cy="334" r="10" fill="#0e765a" stroke="none" stroke-width="2"/>
+<path d="M1067 334 l4 4 7 -8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1111" y="341" font-size="20" text-anchor="middle" fill="#0e765a" font-weight="700" >允许</text>
+<rect x="1179" y="312" width="104" height="44" fill="#ffeded" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1203" cy="334" r="10" fill="#b33636" stroke="none" stroke-width="2"/>
+<path d="M1199 330 l8 8 m0 -8 l-8 8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1242" y="341" font-size="20" text-anchor="middle" fill="#b33636" font-weight="700" >拒绝</text>
+<path d="M690 370 H1287" stroke="#dbe7ed" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" fill="none" />
+<text x="695" y="415" font-size="22" text-anchor="start" fill="#142f46" font-weight="400" >fetch.example.test</text>
+<rect x="1048" y="386" width="104" height="44" fill="#ffeded" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1072" cy="408" r="10" fill="#b33636" stroke="none" stroke-width="2"/>
+<path d="M1068 404 l8 8 m0 -8 l-8 8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1111" y="415" font-size="20" text-anchor="middle" fill="#b33636" font-weight="700" >拒绝</text>
+<rect x="1179" y="386" width="104" height="44" fill="#d7f6eb" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1203" cy="408" r="10" fill="#0e765a" stroke="none" stroke-width="2"/>
+<path d="M1198 408 l4 4 7 -8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1242" y="415" font-size="20" text-anchor="middle" fill="#0e765a" font-weight="700" >允许</text>
+<path d="M690 444 H1287" stroke="#dbe7ed" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" fill="none" />
+<text x="695" y="489" font-size="22" text-anchor="start" fill="#142f46" font-weight="700" >平台禁区</text>
+<rect x="1048" y="460" width="104" height="44" fill="#ffeded" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1072" cy="482" r="10" fill="#b33636" stroke="none" stroke-width="2"/>
+<path d="M1068 478 l8 8 m0 -8 l-8 8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1111" y="489" font-size="20" text-anchor="middle" fill="#b33636" font-weight="700" >拒绝</text>
+<rect x="1179" y="460" width="104" height="44" fill="#ffeded" rx="11" stroke="none" stroke-width="1.5"/>
+<circle cx="1203" cy="482" r="10" fill="#b33636" stroke="none" stroke-width="2"/>
+<path d="M1199 478 l8 8 m0 -8 l-8 8" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" />
+<text x="1242" y="489" font-size="20" text-anchor="middle" fill="#b33636" font-weight="700" >拒绝</text>
+<text x="48" y="558" font-size="21" text-anchor="start" fill="#7cf0d3" font-weight="700" >默认拒绝</text>
+<text x="169" y="558" font-size="21" text-anchor="start" fill="#d5e8f1" font-weight="400" >无需 guest 代理    /    四层精确到端口    /    HTTP 与 HTTPS 逐请求核对站名</text>
+<text x="1308" y="558" font-size="18" text-anchor="end" fill="#b2c8d8" font-weight="400" >示例取自 slots.json</text>
+</g>
+</svg>

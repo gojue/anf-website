@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="868" viewBox="0 0 1360 868" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">AgentNetFence 的进程、槽位和策略的对应关系与 Linux 出站接管点</title>
+<desc id="desc">本地进程通过 VM 和运行 ID 匹配远程授权。TAP 的 nftables 校验来源，TCP 在 PREROUTING 由 TPROXY 接管。仅网关 DNS 有专用许可，四层授权优先，未命中再检查精确站名，禁区始终拒绝。</desc>
+<defs><marker id="teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#007a67"/></marker><marker id="blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#2459b0"/></marker><marker id="red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#b33636"/></marker><marker id="light" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#57dfc4"/></marker><marker id="gray" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#61809b"/></marker><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#8cd2d7" opacity=".13"/></pattern></defs>
+<g font-family="Arial, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="1358" height="866" fill="#f7fafc" rx="24" stroke="#d7e3ed" stroke-width="1.5"/>
+<text x="42" y="58" font-size="35" text-anchor="start" fill="#10283e" font-weight="700" >AgentNetFence · 从 VMM 进程到实际出口</text>
+<text x="43" y="96" font-size="22" text-anchor="start" fill="#425b70" font-weight="400" >远程模式 · 一个宿主进程对应一次 MicroVM 运行，每个槽位独立接管。</text>
+<path d="M940 57 H996" stroke="#2459b0" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#blue)" stroke-dasharray="7 8"/>
+<text x="1008" y="64" font-size="20" text-anchor="start" fill="#2459b0" font-weight="700" >控制信息</text>
+<path d="M1140 57 H1196" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<text x="1208" y="64" font-size="20" text-anchor="start" fill="#007a67" font-weight="700" >业务流量</text>
+<rect x="42" y="132" width="337" height="128" fill="#e9f1ff" rx="15" stroke="#b7cff0" stroke-width="1.5"/>
+<text x="210.5" y="168" font-size="24" text-anchor="middle" fill="#2459b0" font-weight="700" >宿主可信清单</text>
+<text x="210.5" y="206" font-size="21" text-anchor="middle" fill="#142f46" font-weight="400" >boot ID · PID · 启动时刻</text>
+<text x="210.5" y="237" font-size="20" text-anchor="middle" fill="#425b70" font-weight="400" >运行标识 → netns + TAP</text>
+<rect x="989" y="132" width="329" height="128" fill="#e9f1ff" rx="15" stroke="#b7cff0" stroke-width="1.5"/>
+<text x="1153.5" y="168" font-size="24" text-anchor="middle" fill="#2459b0" font-weight="700" >远程策略服务</text>
+<text x="1153.5" y="206" font-size="21" text-anchor="middle" fill="#142f46" font-weight="400" >双向 TLS · 全量快照</text>
+<text x="1153.5" y="237" font-size="20" text-anchor="middle" fill="#425b70" font-weight="400" >节点 · 版本 · 租期 · 许可</text>
+<rect x="480" y="132" width="411" height="128" fill="#10283e" rx="15" stroke="#10283e" stroke-width="1.5"/>
+<text x="685.5" y="170" font-size="25" text-anchor="middle" fill="#ffffff" font-weight="700" >按 VM + Run 匹配</text>
+<text x="685.5" y="209" font-size="22" text-anchor="middle" fill="#a2ffe6" font-weight="700" >绑定进程、槽位和策略</text>
+<text x="685.5" y="240" font-size="20" text-anchor="middle" fill="#c4dbed" font-weight="400" >pidfd 监测进程退出</text>
+<path d="M379 196 H475" stroke="#2459b0" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#blue)" stroke-dasharray="7 8"/>
+<path d="M989 196 H896" stroke="#2459b0" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#blue)" stroke-dasharray="7 8"/>
+<rect x="253" y="308" width="1064" height="214" fill="#eaf6f3" rx="18" stroke="#b9ddd5" stroke-width="1.5"/>
+<text x="274" y="343" font-size="21" text-anchor="start" fill="#007a67" font-weight="700" >可信 Linux 宿主   /   每个运行的独占槽位</text>
+<path d="M685 260 V367" stroke="#2459b0" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#blue)" stroke-dasharray="7 8"/>
+<path d="M793 260 V283 H1125 V367" stroke="#2459b0" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#blue)" stroke-dasharray="7 8"/>
+<rect x="42" y="370" width="175" height="121" fill="#ffffff" rx="15" stroke="#cbdce8" stroke-width="1.5"/>
+<text x="129.5" y="403" font-size="23" text-anchor="middle" fill="#142f46" font-weight="700" >MicroVM</text>
+<text x="129.5" y="436" font-size="19" text-anchor="middle" fill="#425b70" font-weight="400" >guest root</text>
+<text x="129.5" y="465" font-size="19" text-anchor="middle" fill="#425b70" font-weight="400" >virtio-net</text>
+<rect x="275" y="370" width="235" height="121" fill="#ffffff" rx="13" stroke="#91c6ba" stroke-width="1.5"/>
+<circle cx="303" cy="399" r="17" fill="#007a67" stroke="none" stroke-width="2"/>
+<text x="303" y="406" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" >1</text>
+<text x="332" y="407" font-size="23" text-anchor="start" fill="#007a67" font-weight="700" >TAP 入口</text>
+<text x="392.5" y="441" font-size="20" text-anchor="middle" fill="#142f46" font-weight="400" >nftables · ingress</text>
+<text x="392.5" y="472" font-size="19" text-anchor="middle" fill="#425b70" font-weight="400" >源 IP / MAC / 分片</text>
+<rect x="570" y="370" width="296" height="121" fill="#ffffff" rx="13" stroke="#91c6ba" stroke-width="1.5"/>
+<circle cx="598" cy="399" r="17" fill="#007a67" stroke="none" stroke-width="2"/>
+<text x="598" y="406" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" >2</text>
+<text x="627" y="407" font-size="23" text-anchor="start" fill="#007a67" font-weight="700" >透明接管</text>
+<text x="718" y="441" font-size="20" text-anchor="middle" fill="#142f46" font-weight="400" >PREROUTING · TPROXY</text>
+<text x="718" y="472" font-size="19" text-anchor="middle" fill="#425b70" font-weight="400" >策略路由 → 透明监听</text>
+<rect x="926" y="370" width="370" height="121" fill="#ffffff" rx="13" stroke="#91c6ba" stroke-width="1.5"/>
+<circle cx="954" cy="399" r="17" fill="#007a67" stroke="none" stroke-width="2"/>
+<text x="954" y="406" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" >3</text>
+<text x="983" y="407" font-size="23" text-anchor="start" fill="#007a67" font-weight="700" >运行授权</text>
+<text x="1111" y="441" font-size="20" text-anchor="middle" fill="#142f46" font-weight="400" >原目标禁区 → 地址与端口</text>
+<text x="1111" y="472" font-size="19" text-anchor="middle" fill="#425b70" font-weight="400" >只有四层未命中才检查站名</text>
+<path d="M217 429 H270" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<path d="M510 429 H565" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<path d="M866 429 H921" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<path d="M393 491 V587" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<text x="381" y="560" font-size="18" text-anchor="end" fill="#007a67" font-weight="700" >UDP 53</text>
+<path d="M650 491 V551 H469 V587" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<text x="559" y="542" font-size="18" text-anchor="middle" fill="#007a67" font-weight="700" >TCP 53</text>
+<path d="M995 491 V544 H752 V587" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<text x="824" y="538" font-size="18" text-anchor="start" fill="#007a67" font-weight="700" >四层命中</text>
+<path d="M1148 491 V587" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<text x="1160" y="559" font-size="19" text-anchor="start" fill="#007a67" font-weight="700" >80 / 443</text>
+<rect x="41" y="592" width="182" height="138" fill="#ffeded" rx="15" stroke="#edbab9" stroke-width="1.5"/>
+<text x="132" y="628" font-size="26" text-anchor="middle" fill="#b33636" font-weight="700" >拒绝</text>
+<text x="132" y="667" font-size="20" text-anchor="middle" fill="#142f46" font-weight="400" >普通转发</text>
+<text x="132" y="698" font-size="20" text-anchor="middle" fill="#142f46" font-weight="400" >未授权流量</text>
+<path d="M315 491 V543 H132 V587" stroke="#b33636" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#red)"/>
+<rect x="261" y="592" width="265" height="138" fill="#ffffff" rx="15" stroke="#9ecdbf" stroke-width="1.5"/>
+<text x="393.5" y="629" font-size="25" text-anchor="middle" fill="#007a67" font-weight="700" >受控 DNS</text>
+<text x="393.5" y="667" font-size="19" text-anchor="middle" fill="#425b70" font-weight="400" >仅槽位网关本地终止</text>
+<text x="393.5" y="698" font-size="19" text-anchor="middle" fill="#142f46" font-weight="400" >解析成功不增加权限</text>
+<rect x="561" y="592" width="347" height="138" fill="#ffffff" rx="15" stroke="#9ecdbf" stroke-width="1.5"/>
+<text x="734.5" y="629" font-size="25" text-anchor="middle" fill="#007a67" font-weight="700" >四层 TCP 中继</text>
+<text x="734.5" y="667" font-size="20" text-anchor="middle" fill="#425b70" font-weight="400" >原地址与端口 · 允许任意字节</text>
+<text x="734.5" y="698" font-size="19" text-anchor="middle" fill="#142f46" font-weight="400" >支持服务端先发及端到端 TLS</text>
+<rect x="943" y="592" width="375" height="138" fill="#ffffff" rx="15" stroke="#9ecdbf" stroke-width="1.5"/>
+<text x="1130.5" y="629" font-size="24" text-anchor="middle" fill="#007a67" font-weight="700" >HTTP / HTTPS 域名代理</text>
+<text x="1130.5" y="667" font-size="20" text-anchor="middle" fill="#425b70" font-weight="400" >逐请求查 Host、全量地址和对端</text>
+<text x="1130.5" y="698" font-size="19" text-anchor="middle" fill="#142f46" font-weight="400" >HTTPS 再核对 SNI 和上游证书</text>
+<path d="M735 730 V767" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<path d="M1131 730 V767" stroke="#007a67" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none" marker-end="url(#teal)"/>
+<rect x="561" y="772" width="757" height="64" fill="#10283e" rx="13" stroke="none" stroke-width="1.5"/>
+<text x="940" y="813" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" >宿主出口    →    核对连接对端    →    获准服务</text>
+<text x="42" y="790" font-size="22" text-anchor="start" fill="#b33636" font-weight="700" >FORWARD 默认丢弃</text>
+<text x="42" y="826" font-size="20" text-anchor="start" fill="#425b70" font-weight="400" >身份、禁区或协议检查失败即终止，不降级。</text>
+</g>
+</svg>

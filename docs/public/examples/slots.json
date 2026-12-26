@@ -1,0 +1,45 @@
+{
+  "generation": 1,
+  "deny": ["10.200.0.0/16", "10.250.0.0/16"],
+  "internal": ["10.60.0.0/16"],
+  "bindings": [
+    {
+      "vm": "vm-a",
+      "run": "run-101",
+      "slot": {
+        "netns": "slot-a", "tap": "tap0", "guest_ip": "10.250.1.2",
+        "guest_mac": "02:00:00:00:01:02", "listen_port": 15001, "dns": "10.250.1.1"
+      },
+      "rules": {
+        "tcp": [
+          {"cidr": "10.60.1.10", "port": 6379},
+          {"cidr": "10.60.2.0/28", "port": 443}
+        ],
+        "domains": ["github.com"],
+        "internal_domains": ["docs.example.test"]
+      }
+    },
+    {
+      "vm": "vm-b",
+      "run": "run-102",
+      "slot": {
+        "netns": "slot-b", "tap": "tap0", "guest_ip": "10.250.1.2",
+        "guest_mac": "02:00:00:00:01:02", "listen_port": 15001, "dns": "10.250.1.1"
+      },
+      "rules": {
+        "tcp": [],
+        "domains": [],
+        "internal_domains": ["fetch.example.test"]
+      }
+    },
+    {
+      "vm": "vm-c",
+      "run": "run-103",
+      "slot": {
+        "netns": "slot-c", "tap": "tap0", "guest_ip": "10.250.1.2",
+        "guest_mac": "02:00:00:00:01:02", "listen_port": 15001
+      },
+      "rules": {}
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "domains": [
+    {"name": "docs.example.test", "addresses": ["10.60.2.2"]},
+    {"name": "other.example.test", "addresses": ["10.60.2.2"]}
+  ],
+  "resolvers": ["10.60.2.4"],
+  "relays": ["10.60.2.6"]
+}

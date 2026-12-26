@@ -1,0 +1,4 @@
+[
+  "sha256sum --check --ignore-missing SHA256SUMS &&\ntar -xzf agentnetfence-*-linux-*.tar.gz &&\ncd agentnetfence-*-linux-*/ &&\n./anf preview --config examples/slots.json",
+  "for host in docs.example.test \\\n            admin.example.test\ndo\n  echo \"$host\"\n  ./anf decide --config examples/slots.json \\\n    --vm vm-a --dst 10.60.1.20:443 \\\n    --domain \"$host\" --answers 10.60.1.20 \\\n    --method GET --path /\ndone"
+]

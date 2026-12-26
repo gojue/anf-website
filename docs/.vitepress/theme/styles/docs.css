@@ -1,0 +1,54 @@
+:root {
+  --vp-font-family-base: Inter, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  --vp-c-brand-1: #1658b9;
+  --vp-c-brand-2: #1254c3;
+  --vp-c-brand-3: #1b5ccd;
+  --vp-sidebar-width: 294px;
+}
+.dark {
+  --vp-c-bg: #060e20;
+  --vp-c-bg-alt: #040a19;
+  --vp-c-bg-elv: #101f3b;
+  --vp-c-bg-soft: #0e1b33;
+  --vp-c-divider: #1d304d;
+  --vp-c-brand-1: #8cdfff;
+  --vp-c-brand-2: #56c9ff;
+  --vp-c-brand-3: #347bfd;
+  --vp-c-brand-soft: #3795fd26;
+  --vp-c-text-1: #edf4ff;
+  --vp-c-text-2: #aebed7;
+}
+.VPNavBarTitle .logo {
+  height: 31px;
+}
+.VPNavBarTitle .title {
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.89;
+}
+.vp-doc h1 {
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.vp-doc :is(p, td, li) {
+  overflow-wrap: anywhere;
+}
+.vp-doc img[src*='/diagrams/'] {
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--vp-c-divider);
+}
+.vp-doc .custom-block {
+  border-radius: 10px;
+}
+.VPSidebarItem.level-0 > .item .text {
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

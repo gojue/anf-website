@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="AgentNetFence">
+  <defs>
+    <linearGradient id="anf-back" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-120" y2="120">
+      <stop offset="0" stop-color="#F5FFFF"/>
+      <stop offset="0.5" stop-color="#A7E5FF"/>
+      <stop offset="0.5" stop-color="#7EBAF7"/>
+      <stop offset="1" stop-color="#4A7FCE"/>
+    </linearGradient>
+    <linearGradient id="anf-middle" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-120" y2="120">
+      <stop offset="0" stop-color="#94FFFF"/>
+      <stop offset="0.5" stop-color="#42EAFF"/>
+      <stop offset="0.5" stop-color="#26BCFF"/>
+      <stop offset="1" stop-color="#1671F1"/>
+    </linearGradient>
+    <linearGradient id="anf-front" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="0" y2="240">
+      <stop offset="0" stop-color="#5FAFFF"/>
+      <stop offset="0.55" stop-color="#327CFF"/>
+      <stop offset="1" stop-color="#655EF4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(128 0) scale(1.8475208614068024 1.0666666666666667)">
+    <path fill="url(#anf-back)" d="M-60 60 0 0 20 20 -40 80 -40 200 -60 180Z"/>
+    <path fill="url(#anf-middle)" d="M-30 90 30 30 50 50 -10 110 -10 230 -30 210Z"/>
+    <path fill="url(#anf-front)" d="M0 120 60 60 60 110 0 170Z M0 190 60 130 60 180 0 240Z"/>
+  </g>
+</svg>

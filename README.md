@@ -1,0 +1,37 @@
+<p align="center"><img src="./docs/public/logo/agentnetfence-logo.svg" width="112" alt="AgentNetFence"></p>
+
+# AgentNetFence 官网
+
+[AgentNetFence](https://github.com/gojue/AgentNetFence) 的中文与英文文档站。首页由 Vue 组件和本地 Canvas 动画组成，文档使用 VitePress 及其本地全文检索。站点可单独构建，无需运行主项目、调用线上 API 或提供密钥。
+
+![AgentNetFence 首屏设计稿，AI Agent 在透明沙箱中发出网络请求](./docs/public/images/preview.png)
+
+## 本地运行
+
+推荐 Node.js 22，pnpm 版本由 `package.json` 固定。已安装 pnpm 时可以省略下面的 `corepack` 前缀。
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+## 构建与检查
+
+```sh
+corepack pnpm test
+corepack pnpm preview
+```
+
+构建产物在 `docs/.vitepress/dist/`。预览服务仅监听本机 `127.0.0.1:4173`，默认从域名根目录提供服务。若使用子路径，请在构建和预览时分别设置相同的 `SITE_BASE`，例如 `SITE_BASE=/anf-website/ corepack pnpm test`。CI 检查双语路径、页面内链接与锚点、前端资源、两种搜索索引及机器人动画。工作流只做检查。
+
+## 内容维护
+
+- 中文文档放在 `docs/`，英文同路径放在 `docs/en/`。标题使用一级标题，引用其他文章时使用相对 Markdown 路径。
+- 目录顺序与导航位于 `docs/.vitepress/config/`，主题样式、首页、动画、请求模拟和对比表位于 `docs/.vitepress/theme/`。
+- 首页的两种域名演示从同一沙箱发出相同请求。更新时同步检查 `components/home/commands.json`、两份快速开始和随包示例。
+- `docs/public/` 中的配置示例、图解和 OpenAPI 契约来自主项目公开版本 `4df98bc`。更新主项目版本时同步核验引用、授权条件、报文和文档。
+- 对比页面分别注明第三方公开资料与本项目实验的来源和边界。更新结论时同步复核对比表、日期与版本。
+
+## License
+
+Copyright 2026 CFC4N. [Apache-2.0](./LICENSE).

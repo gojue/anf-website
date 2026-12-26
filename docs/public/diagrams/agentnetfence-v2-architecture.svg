@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="964" viewBox="0 0 1440 964" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">E2B 调度系统与 AgentNetFence 的沙箱网络架构 v2</title>
+  <desc id="desc">E2B 选择宿主，向 anf-policy 提交操作。每台 Linux 宿主的 Worker 经本机套接字向 anf 登记运行。anf 用独立节点证书拉取仅属于本机的快照并上报回执。沙箱流量由独占 TAP 接入，在宿主执行策略，只有获准连接到达目标。换主时先核验旧主释放并等待旧租约安全到期，再用新运行取得当前授权。</desc>
+  <defs>
+    <marker id="control" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto">
+      <path d="M1 1 15 8 1 15Z" fill="#2459b0"/>
+    </marker>
+    <marker id="traffic" markerUnits="userSpaceOnUse" markerWidth="19" markerHeight="18" refX="17" refY="9" orient="auto">
+      <path d="M1 1 18 9 1 17Z" fill="#007a67"/>
+    </marker>
+    <style>
+      text { font-family: Arial, "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #10283e; font-size: 23px }
+      .title { font-size: 37px; font-weight: 700 }
+      .heading { font-size: 29px; font-weight: 700 }
+      .lead { font-size: 24px; font-weight: 700 }
+      .small { font-size: 21px }
+      .note { fill: #425b70 }
+      .blue { fill: #204f9f }
+      .teal { fill: #006e5e }
+      .white { fill: #fff }
+      .pale { fill: #d5e6f2 }
+      .mid { text-anchor: middle }
+      .ctrl { fill: none; stroke: #2459b0; stroke-width: 3; stroke-dasharray: 8 8; marker-end: url(#control) }
+      .data { fill: none; stroke: #007a67; stroke-width: 5; marker-end: url(#traffic) }
+      .icon { fill: none; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1438" height="962" rx="24" fill="#f7fafc" stroke="#d7e3ed" stroke-width="2"/>
+  <g id="legend">
+    <text x="46" y="63" class="title">E2B 与 AgentNetFence 的沙箱网络架构</text>
+    <rect x="742" y="28" width="61" height="42" rx="11" fill="#dceaff"/>
+    <text x="772" y="57" class="lead mid blue">v2</text>
+    <path d="M1000 49h61" class="ctrl"/>
+    <text x="1077" y="57" class="blue">管理通信</text>
+    <path d="M1224 49h61" class="data"/>
+    <text x="1303" y="57" class="teal">业务流量</text>
+  </g>
+
+  <!-- Management plane. The scheduler supplies references, not rules. -->
+  <g id="scheduler">
+    <rect x="47" y="104" width="427" height="160" rx="18" fill="#eaf2fe" stroke="#adc9ee" stroke-width="2"/>
+    <g class="icon" stroke="#2459b0" transform="translate(69 138)">
+      <path d="M48 32V50M11 67V50H85V67M48 50V67" stroke-width="3.5"/>
+      <rect x="21" y="0" width="54" height="34" rx="6" fill="#fff"/>
+      <path d="M31 11H65M31 22H47" stroke-width="4"/>
+      <rect x="0" y="66" width="22" height="22" rx="5" fill="#fff"/>
+      <rect x="37" y="66" width="22" height="22" rx="5" fill="#2459b0"/>
+      <rect x="74" y="66" width="22" height="22" rx="5" fill="#fff"/>
+      <path d="m42 77 4 4 8-9" stroke="#fff"/>
+    </g>
+    <text x="191" y="150" class="heading blue">E2B 中心调度器</text>
+    <text x="191" y="194">选定宿主，分配运行 ID</text>
+    <text x="191" y="230" class="note small">创建、暂停、恢复、销毁</text>
+  </g>
+  <g id="operations">
+    <text x="660" y="132" class="mid blue small">提交操作、引用证明、查询进度</text>
+    <path d="M476 151H843" class="ctrl"/>
+    <text x="660" y="190" class="mid blue lead">调度器 mTLS</text>
+    <path d="M844 213H477" class="ctrl"/>
+    <text x="660" y="249" class="mid blue small">受理结果与操作状态</text>
+  </g>
+  <g id="controller">
+    <rect x="846" y="104" width="547" height="160" rx="18" fill="#eaf2fe" stroke="#adc9ee" stroke-width="2"/>
+    <g class="icon" transform="translate(876 137)" stroke="#2459b0">
+      <path d="M0 14h64v78H0Z" fill="#c3dcff"/>
+      <path d="M11 1h52l16 16v64H11Z" fill="#fff"/>
+      <path d="M63 2v16h15M24 22h22M24 36h36M24 50h25M24 64h18"/>
+      <circle cx="73" cy="68" r="23" fill="#2459b0"/>
+      <path d="m61 68 8 8 16-18" stroke="#fff" stroke-width="4"/>
+    </g>
+    <text x="1000" y="150" class="heading blue">anf-policy · 策略控制面</text>
+    <text x="1000" y="194">核验归属，读取已审批策略</text>
+    <text x="1000" y="230" class="note small">按节点签发授权，记录最长租期</text>
+  </g>
+
+  <!-- The host boundary applies independently to every worker node. -->
+  <rect x="34" y="378" width="1142" height="416" rx="20" fill="#edf4f9" stroke="#b4cbdc" stroke-width="2"/>
+  <rect x="304" y="358" width="434" height="40" rx="9" fill="#edf4f9"/>
+  <text x="521" y="386" class="mid lead">Linux 宿主 · 每台独立部署</text>
+  <g id="remote-management">
+    <path d="M154 265V422" class="ctrl"/>
+    <text x="179" y="320" class="blue">下发调度任务</text>
+    <path d="M864 423V267" class="ctrl"/>
+    <text x="543" y="304" class="small blue">拉取策略<tspan x="658">GET /v2/current</tspan></text>
+    <text x="543" y="343" class="small blue">上报回执<tspan x="658">POST /v2/receipts</tspan></text>
+    <text x="990" y="319" class="mid blue lead">节点 mTLS</text>
+    <path d="M1117 266V422" class="ctrl"/>
+    <text x="1141" y="303" class="blue">返回本机完整快照</text>
+    <text x="1141" y="339" class="note small">按节点证书限定范围</text>
+  </g>
+  <g id="worker">
+    <rect x="62" y="425" width="394" height="126" rx="14" fill="#fff" stroke="#b4cbdc" stroke-width="2"/>
+    <g class="icon" transform="translate(86 455)" stroke="#2459b0">
+      <rect width="72" height="27" rx="5" fill="#eaf2fe"/>
+      <rect y="37" width="72" height="27" rx="5" fill="#eaf2fe"/>
+      <path d="M12 14h24m-24 37h24"/>
+      <circle cx="58" cy="14" r="3" fill="#2459b0"/>
+      <circle cx="58" cy="51" r="3" fill="#2459b0"/>
+    </g>
+    <text x="187" y="479" class="heading">E2B Worker</text>
+    <text x="187" y="519" class="note small">管理 VMM、快照与 TAP</text>
+    <path d="M154 552V634" class="ctrl"/>
+    <text x="179" y="601" class="blue small">启动、暂停或停止 VMM</text>
+    <path d="M458 488H753" class="ctrl"/>
+    <text x="606" y="467" class="blue mid">本机 Unix socket</text>
+    <text x="606" y="525" class="blue mid small">登记运行 · 隔离 · 解绑</text>
+  </g>
+  <g id="guest">
+    <rect x="62" y="637" width="394" height="128" rx="14" fill="#fff" stroke="#8ccdc1" stroke-width="2"/>
+    <g class="icon" transform="translate(85 672)" stroke="#007a67">
+      <rect width="75" height="58" rx="6" fill="#e0f5f0"/>
+      <path d="M0 14h75M15 26l11 10-11 10m20-1h17M9 7h1m8 0h1"/>
+    </g>
+    <text x="187" y="689" class="heading">Firecracker 沙箱</text>
+    <text x="187" y="729" class="note small">应用发起出站请求</text>
+    <path d="M458 701H753" class="data"/>
+    <text x="606" y="679" class="teal mid lead">独占 TAP</text>
+    <text x="606" y="742" class="teal mid small">透明接管 TCP</text>
+  </g>
+
+  <!-- anf handles both management and egress locally. -->
+  <g id="enforcer">
+    <rect x="756" y="425" width="392" height="340" rx="16" fill="#102c42"/>
+    <g class="icon" transform="translate(785 453)" stroke="#75e2ca">
+      <path d="m30 0 29 11v19q0 25-29 38Q1 55 1 30V11Z" fill="#144656"/>
+      <path d="m16 32 10 10 20-23" stroke-width="5"/>
+    </g>
+    <text x="867" y="482" class="heading white">anf · 宿主执行</text>
+    <text x="867" y="516" class="small pale">核验进程与网络入口</text>
+    <text x="785" y="569" class="white">按运行安装策略，上报执行回执</text>
+    <path d="M785 600H1119" stroke="#426075" stroke-width="2"/>
+    <text x="785" y="645" class="lead" style="fill:#75e2ca">出站判定 · 默认拒绝</text>
+    <text x="785" y="690" class="white small">禁区优先，先查四层再查域名</text>
+    <text x="785" y="732" class="pale small">拒绝请求时记录阻断原因</text>
+  </g>
+  <g id="destination">
+    <path d="M1150 701H1272" class="data"/>
+    <text x="1211" y="679" class="teal mid small">放行</text>
+    <g class="icon" transform="translate(1333 701)" stroke="#007a67">
+      <circle r="43" fill="#e0f5f0"/>
+      <ellipse rx="20" ry="43"/>
+      <path d="M-43 0h86M-36-23q36 11 72 0m-72 46q36-11 72 0"/>
+    </g>
+    <text x="1333" y="785" class="mid teal lead">获准目标</text>
+  </g>
+
+  <!-- Normal controlled resume. No business connection crosses nodes. -->
+  <g id="handoff">
+    <path d="M46 830H1394" stroke="#c8d8e5" stroke-width="2"/>
+    <text x="47" y="882" class="heading">跨宿主恢复</text>
+    <text x="47" y="922" class="small note">sandbox_id 不变</text>
+    <path d="M254 858V928" stroke="#c8d8e5" stroke-width="2"/>
+    <text x="300" y="881" class="lead blue">宿主 A 隔离旧运行</text>
+    <text x="300" y="922" class="small note">断流、保存快照、停机解绑</text>
+    <path d="M593 893h50m-12-11 12 11-12 11" class="icon" stroke="#69839c"/>
+    <text x="687" y="881" class="lead blue">控制器核验旧主释放证据</text>
+    <text x="687" y="922" class="small note">等待旧租约到期，预留时钟余量</text>
+    <path d="M992 893h50m-12-11 12 11-12 11" class="icon" stroke="#69839c"/>
+    <text x="1081" y="881" class="lead teal">宿主 B 用新 run_id 申请授权</text>
+    <text x="1081" y="922" class="small note">安装回执有效，平台复核后交付</text>
+  </g>
+</svg>

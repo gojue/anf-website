@@ -1,0 +1,258 @@
+#anf .skip {
+  position: absolute;
+  z-index: 9;
+  top: -100px;
+  left: 24px;
+  padding: 10px 15px;
+  color: white;
+  background: #142455;
+}
+#anf .skip:focus {
+  top: 16px;
+}
+#anf :is(a, button, select, summary):focus-visible {
+  outline: 2px solid #94eaff;
+  outline-offset: 4px;
+}
+#anf button,
+#anf select {
+  cursor: pointer;
+}
+#anf .hero {
+  background: radial-gradient(ellipse at center, #082967, #010416 65%);
+}
+#anf .motion {
+  z-index: 1;
+}
+#anf .topline nav {
+  gap: min(2.45cqw, 46px);
+}
+#anf .topline .lang {
+  font-size: 0.9em;
+  letter-spacing: 0.025em;
+}
+#anf .VPNavBarSearch {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+#anf .VPNavBarSearch button {
+  width: 1.55em;
+  height: 2.2em;
+  color: inherit;
+  margin: 0;
+}
+#anf .DocSearch-Search-Icon {
+  width: 1.18em;
+  height: 1.18em;
+  color: inherit;
+  display: block;
+  margin: 0;
+}
+#anf :is(.DocSearch-Button-Keys, .DocSearch-Button-Placeholder) {
+  display: none;
+}
+#anf .VPNavBarSearch button:hover {
+  color: var(--sky);
+}
+#anf .art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.1;
+  object-fit: contain;
+}
+#anf .station img,
+#anf .chip img {
+  display: block;
+  height: auto;
+}
+#anf .outcome .more {
+  margin-left: auto;
+}
+#anf .matrix > div > span:first-child {
+  white-space: nowrap;
+  color: #dbe6f6;
+  font-size: 14px;
+}
+#anf .compare {
+  background: linear-gradient(#050c21, #061127 40%, #050c21);
+}
+#anf .compare .notes {
+  color: #a6b9d5;
+  font-size: 13px;
+}
+#anf .compare .notes p {
+  max-width: 70em;
+}
+#anf .faq .between {
+  margin-bottom: 22px;
+}
+#anf .faq h3 {
+  margin: 0;
+}
+#anf .book select {
+  appearance: auto;
+}
+#anf.english .hero h1 {
+  font-size: min(4.2cqw, 84px);
+  -webkit-text-stroke: 0;
+  font-weight: 730;
+  letter-spacing: -0.028em;
+  left: 3.1%;
+  right: 4.8%;
+}
+#anf.english .hero h1 > span:last-child {
+  letter-spacing: inherit;
+  font-size: 1.15em;
+}
+#anf.english .lead {
+  line-height: 1.7;
+}
+#anf .fine a:hover {
+  color: var(--sky);
+}
+@container (max-width:919px) {
+  #anf .matrix > div > span:first-child {
+    font-size: 13px;
+  }
+  #anf .topline nav {
+    gap: 2.1cqw;
+  }
+  #anf .art img {
+    max-height: 140px;
+  }
+  #anf.english .bench-title .switch button {
+    font-size: 13px;
+    padding: 9px 8px;
+  }
+  #anf.english .terminal-tabs button {
+    padding: 8px 5px;
+    font-size: 11.5px;
+  }
+}
+@container (max-width:699px) {
+  #anf .topline nav {
+    gap: 3.2cqw;
+  }
+  #anf .topline .github span {
+    display: none;
+  }
+  #anf .topline nav .github i:first-child {
+    width: 1.4em;
+    height: 1.4em;
+  }
+  #anf .VPNavBarSearch button {
+    width: 1.3em;
+  }
+  #anf.english .hero h1 {
+    font-size: 6.85cqw;
+    gap: 0.25em;
+    left: 0;
+    right: 0;
+  }
+  #anf.english .hero h1 > span:last-child {
+    font-size: 1em;
+  }
+  #anf.english .promise {
+    font-size: 3.65cqw;
+  }
+  #anf.english .hero-actions {
+    font-size: 3.4cqw;
+  }
+  #anf .matrix > div > span:first-child {
+    font-size: 12px;
+  }
+  #anf .stage-names > div {
+    min-width: 0;
+  }
+  #anf .evidence .between {
+    gap: 6px;
+  }
+  #anf.english .bench-title .switch button {
+    font-size: clamp(11px, 3.2cqw, 13px);
+    padding: 7px 1.1cqw;
+  }
+  #anf.english .bench-title .switch {
+    gap: 0.5cqw;
+  }
+  #anf.english .matrix > div {
+    grid-template-columns: 76px 1fr 55px;
+    gap: 5px;
+  }
+  #anf.english .evidence .switch button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  #anf.english .evidence .between strong {
+    font-size: 12px;
+  }
+  #anf.english .start .primary {
+    font-size: 13px;
+  }
+  #anf .compare .notes p {
+    line-height: 1.8;
+  }
+  #anf .faq .between {
+    flex-wrap: nowrap;
+  }
+  #anf .reading,
+  #anf .outcome p {
+    overflow-wrap: anywhere;
+  }
+}
+@container (max-width:520px) {
+  #anf .topline nav a:nth-child(3) {
+    display: none;
+  }
+  #anf .topline nav {
+    gap: 3.6cqw;
+  }
+  #anf .book pre {
+    padding: 10px;
+    font-size: 11.5px;
+  }
+  #anf.english .terminal-tabs button {
+    font-size: 11px;
+    padding: 8px 3px;
+  }
+}
+@container (max-width:370px) {
+  #anf .topline nav {
+    gap: 2.5cqw;
+  }
+  #anf .fine {
+    gap: 6px;
+    font-size: 12px;
+  }
+  #anf .evidence {
+    padding: 13px 8px;
+  }
+  #anf .matrix > div {
+    grid-template-columns: 81px 1fr 61px;
+    gap: 4px;
+  }
+  #anf .terminal-tabs {
+    padding: 7px 5px;
+  }
+  #anf.english .terminal-tabs button {
+    font-size: 10px;
+  }
+  #anf .stage-names {
+    font-size: 10px;
+  }
+  #anf .hero-actions {
+    top: 85%;
+  }
+  #anf .column {
+    width: 92%;
+  }
+  #anf .bench-title {
+    padding-inline: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #anf * {
+    transition: none;
+  }
+}

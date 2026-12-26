@@ -1,0 +1,20 @@
+{
+  "generation": 1,
+  "http2": true,
+  "services": [{
+    "vm": "vm-a", "run": "run-101", "ref": "llm",
+    "host": "llm.example.test", "scope": "chat-completions",
+    "token_file": "/run/anf/credentials/llm.json",
+    "check": "allow", "injection": "bearer", "response": "sse-v1",
+    "api": [{"method": "POST", "path": "/v1/chat/completions"}]
+  }],
+  "bindings": [{
+    "vm": "vm-a", "run": "run-101", "online_only": true,
+    "expires_at": "2030-01-01T00:00:00Z", "credential_refs": ["llm"],
+    "slot": {
+      "netns": "slot-a", "tap": "tap0", "guest_ip": "10.250.1.2",
+      "guest_mac": "02:00:00:00:01:02", "listen_port": 15001, "dns": "10.250.1.1"
+    },
+    "rules": {"domains": ["llm.example.test"]}
+  }]
+}

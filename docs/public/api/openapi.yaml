@@ -1,0 +1,493 @@
+openapi: 3.1.0
+info:
+  title: AgentNetFence 沙箱网络生命周期接口
+  version: 2.0.0
+  description: |
+    AgentNetFence 是面向 Agent 沙箱的网络防火墙与凭据保护服务。
+    本接口用于双宿主联调。调度系统管理运行与快照，AgentNetFence 管理网络准入和撤权。
+    策略快照用凭据引用指定受管服务。宿主在转发获准的 HTTPS 请求时读取业务密钥。
+    控制器通过受信客户端证书确定集群、角色及访问范围。调度器和节点凭据不可互换。
+    各写入请求以对应的操作、证明或回执编号去重。重试须保持内容一致。
+    代次或幂等内容冲突返回 409，身份或范围不符返回 403，所有错误均保持默认拒绝。
+servers:
+  - url: https://policy.example.test
+    description: 独立管理网中的 anf-policy 示例地址
+tags:
+  - name: Scheduler
+    description: 可信调度器向 anf-policy 登记归属和报告生命周期
+  - name: Node
+    description: 宿主机 anf 拉取本节点快照并报告网络执行结果
+  - name: Worker
+    description: 仅本机 E2B Worker 通过 Unix 域套接字访问 anf
+paths:
+  /v2/tenants/{tenant_id}/sandboxes/{sandbox_id}/operations:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - $ref: '#/components/parameters/Sandbox'
+    post:
+      tags: [Scheduler]
+      operationId: submitOperation
+      summary: 按预期归属代次提交生命周期操作
+      description: 按 operation_id 幂等。先核对调用权限及重复请求，再检查归属代次。受理后查询操作状态。
+      security: [{SchedulerMTLS: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Command'}
+            example:
+              operation_id: op-resume
+              action: resume
+              expected_epoch: 1
+              node_id: node-b
+              run_id: run-b1
+              snapshot_id: snap-001
+      responses:
+        '202':
+          description: 已受理，须等待对应运行的实际网络回执
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Operation'}
+        default: {$ref: '#/components/responses/Error'}
+  /v2/tenants/{tenant_id}/sandboxes/{sandbox_id}/operations/{operation_id}:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - $ref: '#/components/parameters/Sandbox'
+      - $ref: '#/components/parameters/OperationId'
+    get:
+      tags: [Scheduler]
+      operationId: getOperation
+      summary: 查询指定操作的执行进度与阻塞原因
+      security: [{SchedulerMTLS: []}]
+      responses:
+        '200': {$ref: '#/components/responses/Progress'}
+        default: {$ref: '#/components/responses/Error'}
+  /v2/tenants/{tenant_id}/sandboxes/{sandbox_id}/operations/{operation_id}/proofs:
+    parameters:
+      - $ref: '#/components/parameters/Tenant'
+      - $ref: '#/components/parameters/Sandbox'
+      - $ref: '#/components/parameters/OperationId'
+    post:
+      tags: [Scheduler]
+      operationId: submitProof
+      summary: 提交旧运行已停止或已由外部设施隔离的证明
+      description: 按 proof_id 幂等。控制器核验证据来源、归属和操作。完成暂停须提供 snapshot_id。
+      security: [{SchedulerMTLS: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Proof'}
+      responses:
+        '200': {$ref: '#/components/responses/Progress'}
+        default: {$ref: '#/components/responses/Error'}
+  /v2/current:
+    get:
+      tags: [Node]
+      operationId: getCurrentSnapshot
+      summary: 拉取仅属于本节点的全量快照
+      description: 仅按已验证的节点凭据选择受众，拒绝查询参数和请求体。已登记的空节点可取得空绑定列表。
+      security: [{NodeMTLS: []}]
+      responses:
+        '200':
+          description: 节点专属完整快照
+          headers:
+            Cache-Control:
+              required: true
+              schema: {type: string, const: no-store}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Snapshot'}
+        default: {$ref: '#/components/responses/Error'}
+  /v2/receipts:
+    post:
+      tags: [Node]
+      operationId: submitReceipt
+      summary: 上报本机运行的执行回执
+      description: 按 receipt_id 幂等。node_id 由证书确定，必须与控制器登记的运行归属一致。
+      security: [{NodeMTLS: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Receipt'}
+      responses:
+        '204': {description: 回执已接收}
+        default: {$ref: '#/components/responses/Error'}
+  /v2/runs/{run_id}:
+    servers:
+      - url: /
+        description: 仅限 HTTP over Unix socket，禁止 TCP 监听
+    parameters:
+      - $ref: '#/components/parameters/Run'
+    put:
+      tags: [Worker]
+      operationId: attachRun
+      summary: 登记本机 VMM 及独占网络入口
+      security: []
+      x-unix-socket: /run/anf/worker.sock
+      x-peer-auth: SO_PEERCRED
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Attach'}
+      responses:
+        '204': {description: 已核验本地进程和入口，保持隔离，等待远程授权}
+        default: {$ref: '#/components/responses/Error'}
+  /v2/runs/{run_id}/isolate:
+    servers:
+      - url: /
+        description: 仅限 HTTP over Unix socket，禁止 TCP 监听
+    parameters:
+      - $ref: '#/components/parameters/Run'
+    post:
+      tags: [Worker]
+      operationId: isolateRun
+      summary: 封闭运行入口并关闭存量连接
+      security: []
+      x-unix-socket: /run/anf/worker.sock
+      x-peer-auth: SO_PEERCRED
+      requestBody:
+        $ref: '#/components/requestBodies/RunOperation'
+      responses:
+        '204': {description: 本地入口已封闭，连接和待判请求已清空}
+        default: {$ref: '#/components/responses/Error'}
+  /v2/runs/{run_id}/detach:
+    servers:
+      - url: /
+        description: 仅限 HTTP over Unix socket，禁止 TCP 监听
+    parameters:
+      - $ref: '#/components/parameters/Run'
+    post:
+      tags: [Worker]
+      operationId: detachRun
+      summary: 核实旧进程退出后解除本机运行绑定
+      security: []
+      x-unix-socket: /run/anf/worker.sock
+      x-peer-auth: SO_PEERCRED
+      requestBody:
+        $ref: '#/components/requestBodies/RunOperation'
+      responses:
+        '204': {description: 运行绑定已解除，旧运行不能复活}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    SchedulerMTLS:
+      type: mutualTLS
+      description: 可信调度器客户端证书，限定集群和租户范围
+    NodeMTLS:
+      type: mutualTLS
+      description: 每台宿主机独立的客户端证书，绑定集群及节点
+  parameters:
+    Tenant:
+      name: tenant_id
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/ID'}
+    Sandbox:
+      name: sandbox_id
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/ID'}
+    OperationId:
+      name: operation_id
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/ID'}
+    Run:
+      name: run_id
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/ID'}
+  requestBodies:
+    RunOperation:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/RunOperation'}
+  responses:
+    Progress:
+      description: 操作当前进度
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Operation'}
+    Error:
+      description: 请求未成功，是否可按原编号重试由 retryable 标示
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [code, retryable]
+            properties:
+              code: {$ref: '#/components/schemas/ID'}
+              retryable: {type: boolean}
+  schemas:
+    ID:
+      type: string
+      pattern: '^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$'
+    Positive:
+      type: integer
+      minimum: 1
+    Timestamp:
+      type: string
+      format: date-time
+    Action:
+      type: string
+      enum: [create, pause, resume, destroy]
+    Command:
+      type: object
+      additionalProperties: false
+      required: [operation_id, action, expected_epoch]
+      properties:
+        operation_id: {$ref: '#/components/schemas/ID'}
+        action: {$ref: '#/components/schemas/Action'}
+        expected_epoch: {type: integer, minimum: 0}
+        node_id: {$ref: '#/components/schemas/ID'}
+        run_id: {$ref: '#/components/schemas/ID'}
+        policy_id: {$ref: '#/components/schemas/ID'}
+        snapshot_id: {$ref: '#/components/schemas/ID'}
+      oneOf:
+        - properties:
+            action: {const: create}
+            expected_epoch: {const: 0}
+            snapshot_id: false
+          required: [node_id, run_id, policy_id]
+        - properties:
+            action: {const: pause}
+            expected_epoch: {minimum: 1}
+            snapshot_id: false
+            policy_id: false
+          required: [node_id, run_id]
+        - description: 分配新运行，按既有策略标识取得最新授权。
+          properties:
+            action: {const: resume}
+            expected_epoch: {minimum: 1}
+            policy_id: false
+          required: [node_id, run_id, snapshot_id]
+        - description: 有运行时必须携带准确的节点及运行标识，暂停且无运行时可同时省略。
+          properties:
+            action: {const: destroy}
+            expected_epoch: {minimum: 1}
+            policy_id: false
+            snapshot_id: false
+          dependentRequired:
+            node_id: [run_id]
+            run_id: [node_id]
+    Operation:
+      type: object
+      additionalProperties: false
+      required: [tenant_id, sandbox_id, operation_id, action, placement_epoch, phase]
+      properties:
+        tenant_id: {$ref: '#/components/schemas/ID'}
+        sandbox_id: {$ref: '#/components/schemas/ID'}
+        operation_id: {$ref: '#/components/schemas/ID'}
+        action: {$ref: '#/components/schemas/Action'}
+        placement_epoch: {$ref: '#/components/schemas/Positive'}
+        phase:
+          type: string
+          enum: [preparing, waiting_lease, applying, active, revoking, isolated, releasing, paused, destroyed, failed]
+        node_id: {$ref: '#/components/schemas/ID'}
+        run_id: {$ref: '#/components/schemas/ID'}
+        policy_id: {$ref: '#/components/schemas/ID'}
+        policy_version: {$ref: '#/components/schemas/Positive'}
+        generation: {$ref: '#/components/schemas/Positive'}
+        expires_at: {$ref: '#/components/schemas/Timestamp'}
+        blocked_until: {$ref: '#/components/schemas/Timestamp'}
+        snapshot_id: {$ref: '#/components/schemas/ID'}
+        reason_code: {$ref: '#/components/schemas/ID'}
+      allOf:
+        - if:
+            properties:
+              phase: {const: active}
+          then:
+            required: [node_id, run_id, policy_id, policy_version, generation, expires_at]
+        - if:
+            properties:
+              phase: {const: waiting_lease}
+          then:
+            required: [node_id, run_id, blocked_until]
+        - if:
+            properties:
+              phase: {const: paused}
+          then:
+            required: [snapshot_id]
+        - if:
+            properties:
+              phase: {const: failed}
+          then:
+            required: [reason_code]
+    Proof:
+      type: object
+      additionalProperties: false
+      required: [proof_id, kind, node_id, run_id, placement_epoch, evidence_id]
+      properties:
+        proof_id: {$ref: '#/components/schemas/ID'}
+        kind: {type: string, enum: [stopped, fenced]}
+        node_id: {$ref: '#/components/schemas/ID'}
+        run_id: {$ref: '#/components/schemas/ID'}
+        placement_epoch: {$ref: '#/components/schemas/Positive'}
+        evidence_id: {$ref: '#/components/schemas/ID'}
+        snapshot_id:
+          $ref: '#/components/schemas/ID'
+          description: 暂停完成时必须提供
+    Snapshot:
+      type: object
+      additionalProperties: false
+      required: [node_id, generation, deny, bindings]
+      properties:
+        node_id: {$ref: '#/components/schemas/ID'}
+        generation: {$ref: '#/components/schemas/Positive'}
+        deny:
+          type: array
+          items: {type: string, minLength: 1}
+        bindings:
+          type: array
+          description: 仅含当前节点获准读取的绑定，同一沙箱至多一项
+          items: {$ref: '#/components/schemas/Binding'}
+    Binding:
+      type: object
+      additionalProperties: false
+      required: [tenant_id, sandbox_id, run_id, placement_epoch, operation_id, state, expires_at]
+      properties:
+        tenant_id: {$ref: '#/components/schemas/ID'}
+        sandbox_id: {$ref: '#/components/schemas/ID'}
+        run_id: {$ref: '#/components/schemas/ID'}
+        placement_epoch: {$ref: '#/components/schemas/Positive'}
+        operation_id: {$ref: '#/components/schemas/ID'}
+        state: {type: string, enum: [warm, active, paused, retired]}
+        expires_at: {$ref: '#/components/schemas/Timestamp'}
+        policy_id: {$ref: '#/components/schemas/ID'}
+        policy_version: {$ref: '#/components/schemas/Positive'}
+        rules: {$ref: '#/components/schemas/Rules'}
+        credential_refs:
+          type: array
+          uniqueItems: true
+          items: {$ref: '#/components/schemas/ID'}
+      if:
+        properties:
+          state: {const: active}
+      then:
+        required: [policy_id, policy_version, rules]
+      else:
+        properties:
+          policy_id: false
+          policy_version: false
+          rules: false
+          credential_refs: false
+    Rules:
+      type: object
+      additionalProperties: false
+      required: [tcp, domains, internal_domains]
+      properties:
+        tcp:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [cidr, port]
+            properties:
+              cidr: {type: string, minLength: 1}
+              port: {type: integer, minimum: 1, maximum: 65535}
+        domains:
+          type: array
+          items: {type: string, minLength: 1}
+        internal_domains:
+          type: array
+          items: {type: string, minLength: 1}
+    Receipt:
+      type: object
+      additionalProperties: false
+      required: [receipt_id, operation_id, tenant_id, sandbox_id, placement_epoch, run_id, event]
+      properties:
+        receipt_id: {$ref: '#/components/schemas/ID'}
+        operation_id: {$ref: '#/components/schemas/ID'}
+        tenant_id: {$ref: '#/components/schemas/ID'}
+        sandbox_id: {$ref: '#/components/schemas/ID'}
+        placement_epoch: {$ref: '#/components/schemas/Positive'}
+        run_id: {$ref: '#/components/schemas/ID'}
+        event: {type: string, enum: [ready, applied, isolated, detached, failed]}
+        generation: {$ref: '#/components/schemas/Positive'}
+        policy_id: {$ref: '#/components/schemas/ID'}
+        policy_version: {$ref: '#/components/schemas/Positive'}
+        reason_code: {$ref: '#/components/schemas/ID'}
+        ingress_closed: {type: boolean}
+        remaining_flows: {type: integer, minimum: 0}
+        inbound_withdrawn: {type: boolean}
+      oneOf:
+        - properties:
+            event: {const: ready}
+            generation: false
+            policy_id: false
+            policy_version: false
+            reason_code: false
+            ingress_closed: false
+            remaining_flows: false
+            inbound_withdrawn: false
+        - properties:
+            event: {const: applied}
+            reason_code: false
+            ingress_closed: false
+            remaining_flows: false
+            inbound_withdrawn: false
+          required: [generation, policy_id, policy_version]
+        - properties:
+            event: {const: isolated}
+            policy_id: false
+            policy_version: false
+            reason_code: false
+            ingress_closed: {const: true}
+            remaining_flows: {const: 0}
+            inbound_withdrawn: {const: true}
+          required: [ingress_closed, remaining_flows, inbound_withdrawn]
+        - properties:
+            event: {const: detached}
+            policy_id: false
+            policy_version: false
+            reason_code: false
+            ingress_closed: false
+            remaining_flows: false
+            inbound_withdrawn: false
+        - properties:
+            event: {const: failed}
+            ingress_closed: false
+            remaining_flows: false
+            inbound_withdrawn: false
+          required: [reason_code]
+    RunOperation:
+      type: object
+      additionalProperties: false
+      required: [operation_id, tenant_id, sandbox_id, placement_epoch]
+      properties:
+        operation_id: {$ref: '#/components/schemas/ID'}
+        tenant_id: {$ref: '#/components/schemas/ID'}
+        sandbox_id: {$ref: '#/components/schemas/ID'}
+        placement_epoch: {$ref: '#/components/schemas/Positive'}
+    Attach:
+      type: object
+      additionalProperties: false
+      required: [operation_id, tenant_id, sandbox_id, placement_epoch, runtime, pid, start_ticks, boot_id, slot]
+      properties:
+        operation_id: {$ref: '#/components/schemas/ID'}
+        tenant_id: {$ref: '#/components/schemas/ID'}
+        sandbox_id: {$ref: '#/components/schemas/ID'}
+        placement_epoch: {$ref: '#/components/schemas/Positive'}
+        template: {$ref: '#/components/schemas/ID'}
+        environment: {$ref: '#/components/schemas/ID'}
+        online_only: {type: boolean, default: false, description: 控制面不可达时停止该运行的网络授权}
+        runtime: {const: firecracker}
+        pid: {type: integer, minimum: 2}
+        start_ticks: {$ref: '#/components/schemas/Positive'}
+        boot_id: {type: string, format: uuid}
+        slot:
+          type: object
+          additionalProperties: false
+          required: [netns, tap, guest_ip, guest_mac, listen_port]
+          properties:
+            netns: {$ref: '#/components/schemas/ID'}
+            tap: {type: string, pattern: '^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,14}$'}
+            guest_ip: {type: string, format: ipv4}
+            guest_mac: {type: string, pattern: '^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$'}
+            listen_port: {type: integer, minimum: 1, maximum: 65535}
+            dns: {type: string, format: ipv4}

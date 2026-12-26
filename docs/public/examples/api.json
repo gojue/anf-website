@@ -1,0 +1,35 @@
+{
+  "generation": 1,
+  "services": [{
+    "vm": "vm-b", "run": "run-102", "ref": "orders",
+    "host": "orders.example.test", "scope": "order-create",
+    "token_file": "/run/anf/credentials/orders.json",
+    "check": "allow", "injection": "x-api-key", "response": "api-v1",
+    "api": [{"method": "POST", "path": "/v1/orders"}]
+  }],
+  "bindings": [
+    {
+      "vm": "vm-a", "run": "run-101",
+      "slot": {
+        "netns": "slot-a", "tap": "tap0", "guest_ip": "10.250.1.2",
+        "guest_mac": "02:00:00:00:01:02", "listen_port": 15001, "dns": "10.250.1.1"
+      },
+      "rules": {
+        "domains": ["catalog.example.test"],
+        "api": [{
+          "host": "catalog.example.test",
+          "allow": [{"method": "GET", "path_prefix": "/v1/products"}]
+        }]
+      }
+    },
+    {
+      "vm": "vm-b", "run": "run-102", "online_only": true,
+      "expires_at": "2030-01-01T00:00:00Z", "credential_refs": ["orders"],
+      "slot": {
+        "netns": "slot-b", "tap": "tap0", "guest_ip": "10.250.1.2",
+        "guest_mac": "02:00:00:00:01:02", "listen_port": 15001, "dns": "10.250.1.1"
+      },
+      "rules": {"domains": ["orders.example.test"]}
+    }
+  ]
+}

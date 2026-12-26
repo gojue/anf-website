@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 138" aria-hidden="true">
+<defs>
+  <linearGradient id="r-ice" x1=".3" y1="0" x2=".56" y2="1"><stop stop-color="#efffff"/><stop offset=".4" stop-color="#bee8ff"/><stop offset="1" stop-color="#3274e3"/></linearGradient>
+  <linearGradient id="r-dark" x2=".2" y2="1"><stop stop-color="#132e6c"/><stop offset="1" stop-color="#010a24"/></linearGradient>
+  <radialGradient id="r-halo"><stop stop-color="#379bff" stop-opacity=".55"/><stop offset="1" stop-color="#0066ff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="80" cy="78" rx="75" ry="60" fill="url(#r-halo)"/>
+<g stroke="#4cbaff" stroke-width="1.2" stroke-linejoin="round">
+ <path d="M27 107V31L80 12l53 19v76l-53 19Z" fill="#062566"/>
+ <path d="M27 107V31l53 19v76zm106 0V31L80 50v76z" fill="url(#r-dark)" opacity=".72"/>
+ <path d="M27 31l53-19 53 19-53 19zM27 107l53-19 53 19-53 19z" fill="#1251b6" stroke="#89e2ff"/>
+ <path d="M27 31v76m106-76v76" stroke="#a4f1ff"/>
+</g>
+<path d="M46 106l34-12 34 12-34 12z" fill="#64eaff" opacity=".8"/>
+<rect x="68" y="78" width="24" height="25" rx="12" fill="url(#r-ice)"/>
+<rect x="48" y="39" width="64" height="47" rx="20" fill="url(#r-ice)" stroke="#91daff"/>
+<g fill="#a0dfff"><rect x="45" y="55" width="4" height="16" rx="2"/><rect x="111" y="55" width="4" height="16" rx="2"/></g>
+<rect x="54" y="45" width="52" height="33" rx="14" fill="url(#r-dark)" stroke="#64a9ef" stroke-width="2"/>
+<path d="M71 57v9m18-9v9" stroke="#16bfff" stroke-width="9" stroke-linecap="round" opacity=".25"/>
+<path d="M71 57v9m18-9v9m-11 28h4" stroke="#63f5ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

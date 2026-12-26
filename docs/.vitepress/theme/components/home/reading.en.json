@@ -1,0 +1,154 @@
+[
+  {
+    "title": "Linux quick start",
+    "summary": "Test the same request against two sites with the sample policy.",
+    "path": "guide/quick-start",
+    "sections": [
+      [
+        "Pick an archive",
+        "Run uname -m. Select amd64 for x86_64 or arm64 for aarch64. Put the archive and SHA256SUMS in an empty folder."
+      ],
+      [
+        "Verify the release",
+        "Check the digest, extract the archive and preview the policy. Find docs.example.test under domains for vm-a."
+      ],
+      [
+        "Change just the domain",
+        "The same IP and port produce allow_domain for docs.example.test and deny for admin.example.test. No traffic leaves your machine."
+      ]
+    ]
+  },
+  {
+    "title": "Follow a request",
+    "summary": "From a dedicated network entry point to a destination service.",
+    "path": "architecture/traffic",
+    "sections": [
+      [
+        "Identify the run",
+        "Each microVM starts with a dedicated network namespace and TAP. The host combines the VMM process identity with the entry point to select policy, even when guest IP and MAC addresses match."
+      ],
+      [
+        "Take over egress",
+        "The platform removes alternate paths. Linux checks sources and protocols with nftables and delivers TCP to a per-run listener using TPROXY and policy routing, preserving the original destination."
+      ],
+      [
+        "Check compatibility",
+        "Transparent interception covers IPv4 TCP. Regular UDP, QUIC and IPv6 are outside scope. Firecracker has been tested. Live E2B integration and production scale remain unverified."
+      ]
+    ]
+  },
+  {
+    "title": "Network and API rules",
+    "summary": "Scope access by destination, then constrain methods and paths.",
+    "path": "features/network-policy",
+    "sections": [
+      [
+        "Apply platform restrictions first",
+        "The host checks run authorization and the original destination. Platform exclusions take priority over all grants."
+      ],
+      [
+        "Separate addresses from sites",
+        "A raw TCP grant covers every application on that IP and port. To enforce hostnames on a shared endpoint, leave the port out of the direct grants."
+      ],
+      [
+        "Compare two domains",
+        "The slots example allows vm-a to access docs.example.test on the internal network. The same address cannot grant it access to admin.example.test."
+      ]
+    ]
+  },
+  {
+    "title": "Per-site credentials",
+    "summary": "Call multiple HTTPS services while credentials stay on the host.",
+    "path": "features/credentials",
+    "sections": [
+      [
+        "Authorize each site",
+        "The same run can read issues with a bearer token and create tickets with an X-API-Key. Each site has an exact name, API rules, credential file and response mode."
+      ],
+      [
+        "Verify before injection",
+        "The host checks run identity, site, request and upstream TLS before loading the secret. Each request reads the latest file. Responses are checked against the key used for that request."
+      ],
+      [
+        "Separate tools by authority",
+        "All processes in one sandbox share its permissions. Use separate runs for different privileges. Managed runs cannot also open direct database connections."
+      ]
+    ]
+  },
+  {
+    "title": "Secret echoes and SSE",
+    "summary": "Check responses before returning content to the agent.",
+    "path": "features/streaming",
+    "sections": [
+      [
+        "Check complete responses",
+        "The api-v1 mode verifies a JSON or text response up to 1 MiB. An echoed key in the headers, body or decoded JSON results in an error."
+      ],
+      [
+        "Stream event by event",
+        "The sse-v1 mode releases verified events and buffers a possible key prefix until a match can be ruled out. A match terminates the stream."
+      ],
+      [
+        "Understand the limits",
+        "Arbitrary encodings and cross-channel reconstruction are outside scope. Released events cannot be recalled. An interrupted stream does not prove a write failed."
+      ]
+    ]
+  },
+  {
+    "title": "Pause and restore",
+    "summary": "Review existing flows and reauthorize after a host change.",
+    "path": "architecture/recovery",
+    "sections": [
+      [
+        "Check existing connections",
+        "The host rechecks affected connections when rules change. A new identity, network entry point or managed service may require closing all connections for that run."
+      ],
+      [
+        "Isolate the old host",
+        "Stop new work and lease renewal. Confirm isolation of the previous run. A timeout alone does not prove the old host has lost access."
+      ],
+      [
+        "Restore with current policy",
+        "Start the new run in isolation. Apply the latest rules and verify authorization before returning the sandbox to the user."
+      ]
+    ]
+  },
+  {
+    "title": "Certificates and deployment",
+    "summary": "Choose a trust model and a policy source.",
+    "path": "deployment/issuer",
+    "sections": [
+      [
+        "Set the trust boundary",
+        "Raw TCP relay needs no proxy CA. HTTPS inspection requires client trust. A shared dedicated root with a separate intermediate per host supports migration."
+      ],
+      [
+        "Local policy",
+        "A trusted orchestrator binds the run and installs the rules. The local process loads a policy snapshot and accepts newer versions on reload."
+      ],
+      [
+        "Remote policy",
+        "A controller issues short leases to authenticated hosts. The host applies its own assignments locally. Application traffic stays off the controller."
+      ]
+    ]
+  },
+  {
+    "title": "Trace a denial",
+    "summary": "Identify the request and the stage that stopped it.",
+    "path": "operations/audit",
+    "sections": [
+      [
+        "Correlate events",
+        "Use audit_session and connection_id to find the connection, then request_id to isolate one request. Events use JSON lines on standard error."
+      ],
+      [
+        "Find the decision",
+        "Check stage and reason_code. For API_NOT_ALLOWED, verify method and path. If the proxy saw nothing, inspect entry point ownership and kernel drop counters."
+      ],
+      [
+        "Verify the outcome",
+        "A stream can end after headers have been sent. Confirm writes with the upstream service before retrying them."
+      ]
+    ]
+  }
+]
