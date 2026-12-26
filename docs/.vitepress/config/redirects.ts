@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { SiteConfig } from 'vitepress'
+import { themeInit } from '../appearance'
 
 // Keep bookmarked /en/ links working on static hosts, including subpath deployments.
 export async function writeEnglishRedirects({ rewrites, outDir, site }: SiteConfig) {
@@ -20,8 +21,10 @@ export async function writeEnglishRedirects({ rewrites, outDir, site }: SiteConf
       file,
       `<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8">
-<meta name="color-scheme" content="dark">
-<style>html{background:#010416;color:#edf4ff}a{color:#9ce4ff}</style>
+<meta name="color-scheme" content="dark light">
+<script id="anf-theme">${themeInit}</script>
+<style>html{color-scheme:light;background:#f5f9ff;color:#132846}a{color:#165cbe}
+html.dark{color-scheme:dark;background:#010416;color:#edf4ff}.dark a{color:#9ce4ff}</style>
 <title>AgentNetFence</title>
 <link rel="canonical" href="${url}">
 <script>location.replace(document.querySelector('link[rel=canonical]').href + location.search + location.hash)</script>

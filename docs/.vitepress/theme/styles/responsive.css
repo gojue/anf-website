@@ -11,7 +11,7 @@
   top: 16px;
 }
 #anf :is(a, button, select, summary):focus-visible {
-  outline: 2px solid #94eaff;
+  outline: 2px solid var(--sky);
   outline-offset: 4px;
 }
 #anf button,
@@ -20,6 +20,9 @@
 }
 #anf .hero {
   background: radial-gradient(ellipse at center, #082967, var(--base) 65%);
+}
+:root:not(.dark) #anf .hero {
+  background: radial-gradient(ellipse at center, #bedcff, var(--base) 65%);
 }
 #anf .motion {
   z-index: 1;

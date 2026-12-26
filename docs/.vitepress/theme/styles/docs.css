@@ -1,6 +1,23 @@
 :root {
   --vp-font-family-base: Inter, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
   --vp-sidebar-width: 294px;
+  --vp-c-gutter: var(--vp-c-divider);
+  color-scheme: light;
+  --vp-c-bg: #f5f9ff;
+  --vp-c-bg-alt: #edf4ff;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #e7f1ff;
+  --vp-c-divider: #cfddf0;
+  --vp-c-border: #a5bcda;
+  --vp-c-brand-1: #165cbe;
+  --vp-c-brand-2: #0f4796;
+  --vp-c-brand-3: #185bcc;
+  --vp-c-brand-soft: #1967db16;
+  --vp-c-text-1: #132846;
+  --vp-c-text-2: #435a78;
+  --vp-c-text-3: #577190;
+}
+:root.dark {
   color-scheme: dark;
   --vp-c-bg: #010416;
   --vp-c-bg-alt: #050e24;
@@ -8,7 +25,6 @@
   --vp-c-bg-soft: #071632;
   --vp-c-divider: #1a2c4d;
   --vp-c-border: #30486b;
-  --vp-c-gutter: var(--vp-c-divider);
   --vp-c-brand-1: #9ce4ff;
   --vp-c-brand-2: #56c9ff;
   --vp-c-brand-3: #347bfd;

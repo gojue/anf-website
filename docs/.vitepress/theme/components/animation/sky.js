@@ -1,6 +1,5 @@
 export function makeSky() {
   const { min, max, sin, PI } = Math
-  const brightness = 0.4
   let seed = 29613
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const stars = Array.from({ length: 174 }, () => [random(), random(), random(), random() * 2 * PI])
@@ -20,6 +19,7 @@ export function makeSky() {
     [0.071, 0.245, 0.281, 0.108, -0.02, 1, 1.16, 0.93],
     [0.137, 0.322, 0.287, 0.33, 0.33, 2, 1.96, 0.96]
   ]
+  const daylight = ['#3867db', '#0793cf', '#7267cb']
   const colors = ['#3867ff', '#29ccff', '#9f6bff']
   const tracks = [-1, 1].map((side) => ({
     side,
@@ -46,16 +46,25 @@ export function makeSky() {
     g.fillRect(-1, -1, 2, 2)
     g.restore()
   }
-  function backdrop(g, W, H, cx, cy, S) {
-    g.fillStyle = '#010416'
-    g.fillRect(0, 0, W, H)
-    g.globalCompositeOperation = 'lighter'
-    haze(g, cx, cy - 0.095 * S, 1.39 * S, 1.62 * S, '#02255b', 0.71)
-    haze(g, cx, cy + 0.2 * S, S * 1.19, S * 1.22, '#03236a', 0.68)
-    haze(g, cx, cy + 0.42 * S, W * 0.93, S * 0.91, '#061848', 0.71)
-    haze(g, cx, cy + 0.47 * S, S * 1.56, S * 0.37, '#0b3580', 0.66)
-    haze(g, cx, cy + 0.474 * S, S * 0.81, S * 0.248, '#1164b6', 0.53)
-    haze(g, cx, cy + 0.54 * S, S * 0.22, S * 0.158, '#50acff', 0.65)
+  function backdrop(g, W, H, cx, cy, S, light) {
+    g.fillStyle = light ? '#f5f9ff' : '#010416'
+    // Cover the entire cached bitmap, including the last fractional CSS pixel.
+    g.fillRect(0, 0, Math.ceil(W), Math.ceil(H))
+    if (light) {
+      // Blue refraction and a soft contact shadow under the glass.
+      haze(g, cx, cy - 0.1 * S, 1.35 * S, 1.5 * S, '#8fcfff', 0.54)
+      haze(g, cx, cy + 0.21 * S, 1.12 * S, S, '#659eff', 0.39)
+      haze(g, cx, cy + 0.445 * S, 1.35 * S, 0.23 * S, '#3988ec', 0.55)
+      haze(g, cx, cy + 0.49 * S, 0.65 * S, 0.14 * S, '#1dd3ef', 0.57)
+    } else {
+      g.globalCompositeOperation = 'lighter'
+      haze(g, cx, cy - 0.095 * S, 1.39 * S, 1.62 * S, '#02255b', 0.71)
+      haze(g, cx, cy + 0.2 * S, S * 1.19, S * 1.22, '#03236a', 0.68)
+      haze(g, cx, cy + 0.42 * S, W * 0.93, S * 0.91, '#061848', 0.71)
+      haze(g, cx, cy + 0.47 * S, S * 1.56, S * 0.37, '#0b3580', 0.66)
+      haze(g, cx, cy + 0.474 * S, S * 0.81, S * 0.248, '#1164b6', 0.53)
+      haze(g, cx, cy + 0.54 * S, S * 0.22, S * 0.158, '#50acff', 0.65)
+    }
     for (const side of [-1, 1]) {
       haze(g, cx + side * 0.552 * S, cy + 0.406 * S, S * 0.54, S * 0.025, '#478fff', 0.36, side * 0.206)
       haze(g, cx + side * 0.476 * S, cy + 0.422 * S, S * 0.096, S * 0.181, '#407af3', 0.44)
@@ -74,12 +83,12 @@ export function makeSky() {
   }
   let layer = null,
     signature = ''
-  return function sky(g, W, H, cx, cy, S, t) {
+  return function sky(g, W, H, cx, cy, S, t, light) {
     if (!(W > 0 && H > 0 && S > 0)) return
     g.save()
     // Cache the atmospheric gradients in CSS pixels. Moving points and
     // filaments retain the caller's full device-pixel resolution.
-    const key = [W, H, cx, cy, S].join('/')
+    const key = [W, H, cx, cy, S, light].join('/')
     if (!layer && typeof document !== 'undefined' && document.createElement) {
       layer = document.createElement('canvas')
       if (!layer?.getContext?.('2d')) layer = null
@@ -88,12 +97,14 @@ export function makeSky() {
       if (key !== signature) {
         layer.width = Math.ceil(W)
         layer.height = Math.ceil(H)
-        backdrop(layer.getContext('2d'), W, H, cx, cy, S)
+        backdrop(layer.getContext('2d'), W, H, cx, cy, S, light)
         signature = key
       }
       g.drawImage(layer, 0, 0, W, H)
-    } else backdrop(g, W, H, cx, cy, S)
-    g.globalCompositeOperation = 'lighter'
+    } else backdrop(g, W, H, cx, cy, S, light)
+    const brightness = light ? 0.53 : 0.4
+    const palette = light ? daylight : colors
+    g.globalCompositeOperation = light ? 'source-over' : 'lighter'
     g.lineCap = 'round'
     const px = max(0.48, min(1.32, S / 475)),
       wall = 0.495 * S
@@ -101,7 +112,7 @@ export function makeSky() {
       const [u, v, r, p] = stars[i]
       if (v > 0.67) continue
       g.globalAlpha = (0.46 + 0.42 * sin(t * (0.52 + r) + p)) * 0.88
-      g.fillStyle = '#63baff'
+      g.fillStyle = light ? '#2f78ed' : '#63baff'
       g.beginPath()
       g.arc(u * W, v * H, (0.7 + r) * px, 0, 2 * PI)
       g.fill()
@@ -115,7 +126,7 @@ export function makeSky() {
       haze(g, wall + span * 0.43, S * 0.283, span * 0.61, S * 0.105, '#133dac', brightness * 0.26)
       for (const { spec, index, phase, drift, weight } of fibers) {
         const [enter, first, mid, exit, slope, type, width, alpha] = spec
-        const color = colors[type],
+        const color = palette[type],
           wave = t * 0.54 + phase
         const y0 = S * (enter + 0.018 * sin(wave) + 0.011 * side)
         const y1 = S * (first + 0.023 * sin(wave + 0.9) + 0.007 * side)
@@ -160,7 +171,7 @@ export function makeSky() {
           const ink = g.createLinearGradient(wall, 0, wall + span, 0)
           ink.addColorStop(0, color + 'b4')
           ink.addColorStop(0.29, color)
-          ink.addColorStop(0.46, type === 2 ? '#a69fff' : '#49e9ff')
+          ink.addColorStop(0.46, light ? color : type === 2 ? '#a69fff' : '#49e9ff')
           ink.addColorStop(0.78, color + 'bc')
           ink.addColorStop(1, color + '55')
           g.strokeStyle = ink

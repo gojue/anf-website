@@ -1,6 +1,6 @@
 import { halo, between, streak, fillRamp, dot } from './common.js'
 
-export function glass(g, t) {
+export function glass(g, t, light) {
   const { sin, cos, PI } = Math
   const theta = PI / 4 + 0.075 * sin(0.67 * t)
   const s = sin(theta),
@@ -27,15 +27,18 @@ export function glass(g, t) {
   }
   g.save()
   g.lineJoin = 'round'
-  g.globalCompositeOperation = 'lighter'
-  fill(bottom, '#0337b52d', '#0984ff22', '#449cff45')
+  g.globalCompositeOperation = light ? 'source-over' : 'lighter'
+  if (light) fill(bottom, '#195ddd59', '#3998f981', '#91ddffa3')
+  else fill(bottom, '#0337b52d', '#0984ff22', '#449cff45')
   for (let i of [0, 3])
     streak(
       g,
       wall(i, (i + 1) % 4),
       0,
       null,
-      fillRamp(g, top[i], bottom[(i + 1) % 4], '#1263ed47', '#142cdc14', '#2157fe12', '#398eff38')
+      light
+        ? fillRamp(g, top[i], bottom[(i + 1) % 4], '#226ae469', '#398bf13d', '#2878e047', '#4ea4ff66')
+        : fillRamp(g, top[i], bottom[(i + 1) % 4], '#1263ed47', '#142cdc14', '#2157fe12', '#398eff38')
     )
   for (let i of [0, 3]) streak(g, [bottom[i], bottom[(i + 1) % 4]], 0.003, '#72bdff3c')
   streak(
@@ -44,14 +47,14 @@ export function glass(g, t) {
     0.0023,
     fillRamp(g, top[0], bottom[0], '#427fff74', '#427fff28', '#427fff00')
   )
-  halo(g, 0, -0.032, 0.51, '#104fd7', 0.33)
+  halo(g, 0, -0.032, 0.51, '#104fd7', light ? 0.52 : 0.33)
   // Two independent crystal plates with polished side walls.
   for (let k = 0; k < 2; k++) {
     const y = k ? 0.84 : 0.928,
       r = k ? 0.43 : 0.542
     const cap = ring(r, y),
       base = ring(r, y + 0.085)
-    g.globalAlpha = 0.74
+    g.globalAlpha = light ? 1 : 0.74
     for (let j of [1, 2]) {
       const pts = [cap[j], cap[j + 1], base[j + 1], base[j]]
       streak(
@@ -59,7 +62,9 @@ export function glass(g, t) {
         pts,
         0.002,
         '#85deffda',
-        fillRamp(g, cap[j], cap[j + 1], '#3387ff97', '#1239c27f', '#488fff7a')
+        light
+          ? fillRamp(g, cap[j], cap[j + 1], '#369cfb', '#1361da', '#448df0')
+          : fillRamp(g, cap[j], cap[j + 1], '#3387ff97', '#1239c27f', '#488fff7a')
       )
       streak(g, [base[j], base[j + 1]], 0.008, '#236fff85')
     }
@@ -68,19 +73,22 @@ export function glass(g, t) {
       cap,
       0.0029,
       '#98edffdc',
-      fillRamp(g, cap[0], cap[2], '#095cff6b', '#48b6ff99', '#257fff35')
+      light
+        ? fillRamp(g, cap[0], cap[2], '#b9efff', '#48e3ff', '#2d91ff')
+        : fillRamp(g, cap[0], cap[2], '#095cff6b', '#48b6ff99', '#257fff35')
     )
-    halo(g, 0, y * height, 0.22, '#279dff', 0.63, 0.22)
+    halo(g, 0, y * height, 0.22, light ? '#fffaff' : '#279dff', 0.63, 0.22)
     halo(g, 0, y * height, 0.128, '#57dfff', 0.65, 0.195)
   }
   g.restore()
   function front() {
     g.save()
-    g.globalCompositeOperation = 'lighter'
+    g.globalCompositeOperation = light ? 'source-over' : 'lighter'
     g.lineCap = 'round'
     for (let i of [1, 2]) {
       const face = wall(i, i + 1)
-      fill(face, '#4589fe37', '#1935be0d', '#1536a509', '#3568f80d', '#358eff35')
+      if (light) fill(face, '#eefbff63', '#85cbff22', '#bce7ff1f', '#5caeff25', '#e4fbff6b')
+      else fill(face, '#4589fe37', '#1935be0d', '#1536a509', '#3568f80d', '#358eff35')
       const vx = i === 1 ? 1 : 3
       const q = top[vx],
         b = bottom[vx]
@@ -88,7 +96,8 @@ export function glass(g, t) {
       const pts = [q, inner, between(b, bottom[2], 0.04), b]
       streak(g, pts, 0, null, fillRamp(g, q, inner, '#65c1ff58', '#257dff31', '#5dd3ff04'))
     }
-    fill(top, '#1869eb87', '#134eaa47', '#05378842', '#1663e240', '#50b9ff4e')
+    if (light) fill(top, '#77b6ffb3', '#ceedffbf', '#80cbff92', '#ebfaffaf')
+    else fill(top, '#1869eb87', '#134eaa47', '#05378842', '#1663e240', '#50b9ff4e')
     for (const edge of [top, bottom])
       for (let i = 0; i < 4; i++) {
         const a = edge[i],
@@ -99,7 +108,10 @@ export function glass(g, t) {
         const pair = [a, b]
         streak(g, pair, 0.015, '#1279ff31')
         streak(g, pair, 0.008, '#3698ff3c')
-        streak(g, pair, 0.0036, fillRamp(g, a, b, '#affaff', '#599dffc6', '#4385ff95', '#acddff'))
+        const edgeInk = light
+          ? fillRamp(g, a, b, '#1478f5', '#1271f2', '#1a6ee8', '#219cff')
+          : fillRamp(g, a, b, '#affaff', '#599dffc6', '#4385ff95', '#acddff')
+        streak(g, pair, 0.0036, edgeInk)
         const d = edge === top ? 0.013 : -0.012
         streak(
           g,
@@ -108,7 +120,7 @@ export function glass(g, t) {
             [b[0] * 0.979, b[1] + d]
           ],
           0.0017,
-          '#70d5ff53'
+          light ? '#ffffffae' : '#70d5ff53'
         )
         const q = (t * 0.31 + i * 0.267 + (edge === top ? 0 : 0.67)) % 1
         const start = between(a, b, Math.max(0, q - 0.28)),
@@ -135,7 +147,10 @@ export function glass(g, t) {
         )
       } else {
         streak(g, [a, b], 0.013, '#006fff2a')
-        streak(g, [a, b], 0.0044, fillRamp(g, a, b, '#93ddff', '#409cffe0', '#4d89ffcb', '#8ae3ff'))
+        const edgeInk = light
+          ? fillRamp(g, a, b, '#0763dd', '#51bcff', '#2484f0', '#0262e2')
+          : fillRamp(g, a, b, '#93ddff', '#409cffe0', '#4d89ffcb', '#8ae3ff')
+        streak(g, [a, b], 0.0044, edgeInk)
       }
     }
     halo(g, 0, bottom[2][1] + 0.007, 0.14, '#2db7ff', 0.56, 0.2)
@@ -147,9 +162,9 @@ export function glass(g, t) {
     g.textBaseline = 'middle'
     g.scale(0.001, 0.001)
     g.font = '700 73px "Helvetica Neue", Arial, sans-serif'
-    g.shadowColor = '#001642'
+    g.shadowColor = light ? '#d6f4ff' : '#001642'
     g.shadowBlur = 6
-    g.fillStyle = '#f3fbff'
+    g.fillStyle = light ? '#062b68' : '#f3fbff'
     g.fillText('AI Agent', 0, 209, 365)
     g.restore()
   }

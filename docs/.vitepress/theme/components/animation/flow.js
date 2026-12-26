@@ -1,22 +1,20 @@
 import { halo, ramp, mix } from './common.js'
 const { sin, PI } = Math
 const clamp = (x) => Math.max(0, Math.min(1, x))
-const cyan = '#61ddff',
-  ice = '#61ffe6',
-  rose = '#ff6479'
-function guard(g, px, py, r, bad, a, flash) {
+const night = { request: '#61ddff', response: '#61ffe6', denied: '#ff6479' }
+const daylight = { request: '#0658d6', response: '#008576', denied: '#db1641' }
+function guard(g, px, py, r, bad, a, flash, ink) {
   if (a <= 0) return
   g.save()
   g.translate(px, py)
   g.globalAlpha = a
-  const v = bad ? rose : cyan
   halo(g, 0, 0, 3.35 * r, bad ? '#ff254f' : '#08bfff', 0.56)
   if (flash > 0 && flash < 1) {
     g.save()
     g.globalAlpha *= 1 - flash
     g.beginPath()
     g.ellipse(0, 0, r * (1.03 + flash), r * (1.1 + 2 * flash), 0, 0, PI * 2)
-    g.strokeStyle = v
+    g.strokeStyle = ink
     g.lineWidth = 1.5
     g.stroke()
     g.restore()
@@ -51,7 +49,7 @@ function guard(g, px, py, r, bad, a, flash) {
   g.stroke()
   g.restore()
 }
-export function drawFlow(g, p, box, layout) {
+export function drawFlow(g, p, box, layout, light) {
   const { u, bad, side } = p
   const { W, H, x, y, S, siteX, siteY, orb } = layout
   // A denied route terminates at the moving glass edge.
@@ -60,7 +58,9 @@ export function drawFlow(g, p, box, layout) {
   const Y = y + 0.115 * S
   const start = x + (p.dx + sin(p.body) * 0.081) * S
   const startY = y + (p.dy + 0.058) * S
-  const line = bad ? rose : cyan
+  const palette = light ? daylight : night
+  const line = bad ? palette.denied : palette.request
+  const ice = palette.response
   const R = Math.max(8, Math.min(18, S * 0.052))
   const scale = Math.max(0.8, Math.min(1.38, S / 220))
   const range = bad ? 4.21 : 6.41
@@ -183,6 +183,6 @@ export function drawFlow(g, p, box, layout) {
     g.lineTo(gate, Y + 0.3 * S)
     g.stroke()
   }
-  guard(g, gate, Y, R, bad, fade * ramp(1.85, 2.12, u), clamp((u - 1.94) / 0.89))
+  guard(g, gate, Y, R, bad, fade * ramp(1.85, 2.12, u), clamp((u - 1.94) / 0.89), line)
   g.restore()
 }

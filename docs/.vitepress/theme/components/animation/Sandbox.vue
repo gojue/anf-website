@@ -1,10 +1,12 @@
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { useData } from 'vitepress'
 import { makeStage, sceneLayout } from './stage'
 import { useSite } from '../site'
 import Icon from '../Icon.vue'
 
 const { t } = useSite()
+const { isDark } = useData()
 const canvas = ref(null)
 const endpoint = ref(null)
 const playing = defineModel({ type: Boolean, default: true })
@@ -62,7 +64,7 @@ onMounted(() => {
 
   function render() {
     if (!layout) return
-    const p = stage.render(ctx, layout, elapsed, scale)
+    const p = stage.render(ctx, layout, elapsed, scale, !isDark.value)
     if (selected.value && p.target !== selected.value) selected.value = null
     phase.value = p.phase
     lit.value = p.lit
@@ -106,6 +108,8 @@ onMounted(() => {
   }
   preference()
   const unwatch = watch(playing, sync)
+  // Keep the current request and pose, even if the animation clock is paused.
+  const unwatchTheme = watch(isDark, render)
   const sizing = new ResizeObserver(resize)
   const visibility = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
@@ -118,6 +122,7 @@ onMounted(() => {
   resize()
   dispose = () => {
     unwatch()
+    unwatchTheme()
     cancelAnimationFrame(id)
     sizing.disconnect()
     visibility.disconnect()
@@ -193,13 +198,16 @@ onBeforeUnmount(() => dispose?.())
 #anf .network-demo {
   --orb: clamp(36px, 5.65cqw, 82px);
   --inset: 15.8%;
-  --ink: #61ddff;
+  --ink: var(--request);
+  --request: #61ddff;
+  --denied: #ff7487;
+  --received: #61ffe6;
 }
 #anf .network-demo:is([data-phase='blocked'], [data-phase='admin']) {
-  --ink: #ff7487;
+  --ink: var(--denied);
 }
 #anf .network-demo:is([data-phase='response'], [data-phase='done']) {
-  --ink: #61ffe6;
+  --ink: var(--received);
 }
 #anf .network-demo .remote {
   position: absolute;
@@ -295,6 +303,35 @@ onBeforeUnmount(() => dispose?.())
 #anf .readout .mono {
   font-size: 0.94em;
   font-weight: 600;
+}
+html:not(.dark) #anf .network-demo {
+  --request: #0651af;
+  --denied: #b21b40;
+  --received: #006759;
+}
+html:not(.dark) #anf .network-demo .readout,
+html:not(.dark) #anf .remote .host {
+  color: #304e77;
+  text-shadow: 0 1px 4px #fff;
+}
+html:not(.dark) #anf .remote.target .host {
+  color: #103872;
+}
+html:not(.dark) #anf .orbit {
+  color: #37649e;
+  border-color: #95b8e7;
+  background: linear-gradient(155deg, #fff, #e1eeff);
+  box-shadow:
+    0 0 0 5px #4076ca12,
+    0 6px 18px #3662b61f;
+}
+html:not(.dark) #anf .remote.lit .orbit {
+  color: #fff;
+  border-color: #41d3e4;
+  background: linear-gradient(155deg, #008aaf, #0755bc);
+  box-shadow:
+    0 0 0 5px #16c4d523,
+    0 6px 20px #0081ca4a;
 }
 #anf .network-demo .sr-only {
   position: absolute;

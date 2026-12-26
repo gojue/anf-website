@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { themeInit } from './appearance'
 import { locales, zhSearch } from './config/locales'
 import { writeEnglishRedirects } from './config/redirects'
 
@@ -12,14 +13,15 @@ export default defineConfig({
   lang: 'en-US',
   rewrites: (page) => page.replace(/^en\//, ''),
   buildEnd: writeEnglishRedirects,
-  appearance: 'force-dark',
+  // The shared header provides one switch for docs and the custom homepage.
+  appearance: false,
   lastUpdated: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'logo/agentnetfence-logo.svg' }],
     ['link', { rel: 'alternate icon', href: base + 'favicon.ico' }],
     ['link', { rel: 'apple-touch-icon', href: base + 'logo/agentnetfence-logo.png' }],
-    ['meta', { name: 'color-scheme', content: 'dark' }],
-    ['meta', { name: 'theme-color', content: '#010416' }],
+    ['meta', { name: 'color-scheme', content: 'dark light' }],
+    ['script', { id: 'anf-theme' }, themeInit],
     ['meta', { property: 'og:site_name', content: 'AgentNetFence' }]
   ],
   themeConfig: {

@@ -26,16 +26,17 @@ export function makeStage(makeCanvas) {
     sky = makeSky(),
     director = makeDirector()
 
-  function render(g, layout, time, dpr = 1) {
+  function render(g, layout, time, dpr = 1, light = false) {
     const { W, H, x, y, S, small } = layout
     const p = director.pose(time, small)
     g.save()
-    g.setTransform(dpr, 0, 0, dpr, 0, 0)
-    sky(g, W, H, x, y, S, time)
+    // The backing store uses rounded device pixels for fractional layout sizes.
+    g.setTransform(g.canvas.width / W, 0, 0, g.canvas.height / H, 0, 0)
+    sky(g, W, H, x, y, S, time, light)
     g.save()
     g.translate(x, y)
     g.scale(S, S)
-    const box = glass(g, time)
+    const box = glass(g, time, light)
     box.front()
     g.save()
     g.translate(p.dx, p.dy)
@@ -43,7 +44,7 @@ export function makeStage(makeCanvas) {
     g.restore()
     box.tag()
     g.restore()
-    drawFlow(g, p, box, layout)
+    drawFlow(g, p, box, layout, light)
     g.restore()
     return p
   }

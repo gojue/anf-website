@@ -3,7 +3,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import Search from 'vitepress/dist/client/theme-default/components/VPNavBarSearch.vue'
 import SiteMenus from '../SiteMenus.vue'
-import LanguageLink from '../LanguageLink.vue'
+import HeaderControls from '../HeaderControls.vue'
 import Icon from '../Icon.vue'
 import { useSite, repository, logo } from '../site'
 
@@ -29,7 +29,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       <nav :aria-label="t('网站主导航', 'Main navigation')">
         <SiteMenus home />
         <Search />
-        <LanguageLink />
+        <HeaderControls />
         <a
           class="github"
           :href="repository"

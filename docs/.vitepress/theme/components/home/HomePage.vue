@@ -13,6 +13,7 @@ import QuickStart from './QuickStart.vue'
 import Reading from './Reading.vue'
 import '../../styles/home.css'
 import '../../styles/responsive.css'
+import '../../styles/light-sections.css'
 
 const playing = ref(true)
 const { t, doc, en } = useSite()

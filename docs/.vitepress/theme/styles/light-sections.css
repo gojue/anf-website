@@ -1,0 +1,170 @@
+/* Keep interactive examples and the document preview on the same palette as VitePress. */
+:root:not(.dark) #anf main {
+  --panel: var(--vp-c-bg-elv);
+  --active: #deedff;
+  --danger: #ac2548;
+}
+:root:not(.dark) #anf .block + .block::before {
+  background: linear-gradient(90deg, transparent, var(--line) 20% 80%, transparent);
+}
+:root:not(.dark) #anf :is(.lead strong, .request b, summary) {
+  color: var(--title);
+}
+:root:not(.dark) #anf .more:hover {
+  color: #0d438f;
+}
+:root:not(.dark) #anf .capability {
+  background:
+    radial-gradient(ellipse at 50% 72%, #dcecff88, transparent 70%),
+    linear-gradient(var(--base), var(--paper));
+}
+:root:not(.dark) #anf :is(.features article, .workbench, .book, .terminal) {
+  background: var(--panel);
+  border-color: var(--line);
+  box-shadow: 0 12px 34px -16px #174b922b;
+}
+:root:not(.dark) #anf .features article {
+  background: linear-gradient(#f3f8ff, var(--panel) 46%);
+}
+:root:not(.dark) #anf .features article:hover {
+  border-color: #8ebbf6;
+}
+:root:not(.dark) #anf .art {
+  background: radial-gradient(ellipse closest-side, #68b8ff33, transparent);
+}
+:root:not(.dark) #anf .architecture {
+  background: linear-gradient(var(--paper), var(--base));
+}
+:root:not(.dark) #anf :is(.bench-title, .outcome, .terminal-tabs, .hint, .book aside) {
+  background: #f2f7ff;
+  border-color: var(--line);
+}
+:root:not(.dark)
+  #anf
+  :is(
+    .switch button,
+    .chapters button,
+    .outcome p,
+    .request,
+    .stage-names small,
+    .hint,
+    .copy,
+    .compare .notes
+  ) {
+  color: var(--body);
+}
+:root:not(.dark) #anf :is(.sample, .chapters h4, .doc-choice) {
+  color: var(--faint);
+}
+:root:not(.dark) #anf :is(.switch button, .chapters button, .up):hover {
+  color: var(--sky);
+  background: var(--cardblue);
+}
+:root:not(.dark) #anf :is(.switch button[aria-pressed='true'], .chapters button[aria-current='page']) {
+  color: #124eaa;
+  background: var(--active);
+}
+:root:not(.dark) #anf .switch button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #b5d3fb;
+}
+:root:not(.dark) #anf .bench-title button[data-example='restricted'][aria-pressed='true'] {
+  color: var(--danger);
+  background: #ffeaef;
+  box-shadow: inset 0 0 0 1px #f6bdcc;
+}
+:root:not(.dark) #anf .bench-title button[data-example='model']::before {
+  background: var(--line);
+}
+:root:not(.dark) #anf .route {
+  --ray: #207ef1;
+  --result: var(--sky);
+  background:
+    radial-gradient(ellipse at 50% 44%, #a8d3ff5c, transparent 60%),
+    radial-gradient(#4679be30 0.8px, transparent 0.9px) 50% 50% / 20px 20px;
+}
+:root:not(.dark) #anf .route[data-result='restricted'] {
+  --ray: #df365d;
+  --result: var(--danger);
+}
+:root:not(.dark) #anf .chip {
+  box-shadow:
+    inset 0 0 15px #3e85fe50,
+    0 5px 24px -3px #3377d966,
+    0 0 0 6px #dbeaff,
+    0 0 0 7px #91bef6;
+}
+:root:not(.dark) #anf [data-result='restricted'] .chip {
+  box-shadow:
+    inset 0 0 20px #fc426352,
+    0 5px 24px -3px #e63e6744,
+    0 0 0 6px #ffe5ed,
+    0 0 0 7px #f893ac;
+}
+:root:not(.dark) #anf .wire {
+  box-shadow: none;
+}
+:root:not(.dark) #anf :is(.verification, .guide) {
+  background: var(--base);
+}
+:root:not(.dark) #anf :is(.evidence, .up) {
+  border-color: var(--line);
+}
+:root:not(.dark) #anf :is(.switch.compact, .reading pre.mono) {
+  background: var(--paper);
+}
+:root:not(.dark) #anf .matrix > div > span:first-child {
+  color: var(--body);
+}
+:root:not(.dark) #anf .terminal .copy:hover,
+:root:not(.dark) #anf :is(.matrix b, .reading .deck) {
+  color: var(--sky);
+}
+:root:not(.dark) #anf .matrix .lost b {
+  color: var(--danger);
+}
+:root:not(.dark) #anf .cells i {
+  background: linear-gradient(#51b3ff, #246be2);
+}
+:root:not(.dark) #anf .lost .cells i {
+  background: repeating-linear-gradient(-45deg, #b9284c 0 3px, #ef7187 3px 5px);
+}
+:root:not(.dark) #anf .compare {
+  background: linear-gradient(var(--base), var(--paper));
+}
+:root:not(.dark) #anf .anf-compare {
+  --surface: var(--panel);
+  --edge: var(--line);
+  --glow: var(--active);
+  --highlight: var(--sky);
+  --fg: var(--title);
+  --muted: var(--body);
+}
+:root:not(.dark) #anf .start {
+  background:
+    radial-gradient(ellipse at 76% 50%, #cfe5ff99, transparent 56%),
+    linear-gradient(var(--paper), var(--base));
+}
+:root:not(.dark) #anf pre.mono {
+  color: var(--title);
+}
+:root:not(.dark) #anf pre.mono span {
+  color: #6941ae;
+}
+:root:not(.dark) #anf pre.mono b {
+  color: #155aba;
+}
+:root:not(.dark) #anf :is(pre.mono .host-allowed, .hint i) {
+  color: #007569;
+}
+:root:not(.dark) #anf pre.mono .host-restricted {
+  color: var(--danger);
+}
+:root:not(.dark) #anf .doc-choice select {
+  background: var(--panel);
+  border-color: var(--line);
+}
+@container (max-width:699px) {
+  :root:not(.dark) #anf .evidence {
+    background: var(--panel);
+  }
+}

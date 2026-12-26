@@ -21,6 +21,10 @@
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
+:root:not(.dark) #anf {
+  --title: var(--vp-c-text-1);
+  --cool: #1b64b9;
+}
 #anf *,
 #anf *:before,
 #anf *:after {
@@ -120,7 +124,7 @@
   font-size: min(1.86cqw, 38px);
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: #f7faff;
+  color: var(--title);
 }
 #anf .mark {
   display: block;
@@ -240,6 +244,37 @@
 }
 #anf .motion:hover {
   border-color: var(--cool);
+}
+:root:not(.dark) #anf .hero h1 {
+  color: #102c56;
+}
+:root:not(.dark) #anf .hero h1 > span:last-child {
+  color: #105cc5;
+}
+:root:not(.dark) #anf .hero-actions a:not(.primary) {
+  border-color: #3471c9;
+  color: #134d9e;
+  background: #ffffff99;
+}
+:root:not(.dark) #anf .hero-actions a:not(.primary):hover {
+  background: #e1edff;
+}
+:root:not(.dark) #anf .primary {
+  background: var(--sky);
+  color: #fff;
+  box-shadow: 0 5px 16px #195cb423;
+}
+:root:not(.dark) #anf .primary:hover {
+  background: var(--vp-c-brand-2);
+}
+:root:not(.dark) #anf .motion {
+  color: var(--body);
+  border-color: var(--vp-c-border);
+  background: #ffffff80;
+}
+:root:not(.dark) #anf .motion:hover {
+  color: var(--sky);
+  border-color: currentColor;
 }
 #anf .column {
   max-width: 1210px;

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, sep } from 'node:path'
+import { runInNewContext } from 'node:vm'
 import { makeDirector } from '../docs/.vitepress/theme/components/animation/pose.js'
 
 const dist = 'docs/.vitepress/dist'
@@ -39,15 +40,33 @@ function checkLink(source, link) {
   refs++
 }
 
-for (const [name, body] of html) {
-  assert.ok(body.includes('<meta name="color-scheme" content="dark">'), 'Missing dark theme: ' + name)
-  if (!name.startsWith('en/')) {
-    const startup = body.match(/<script id="check-dark-mode">([^<]+)<\/script>/)?.[1]
-    assert.ok(
-      startup?.includes('classList.add') && !startup.includes('localStorage'),
-      'Theme must be fixed before first paint: ' + name
-    )
+// Test the actual pre-paint scripts emitted for the site and legacy redirects.
+const checkedScripts = new Set()
+function checkTheme(name, body) {
+  const boot = body.split('</head>')[0].match(/<script id="anf-theme">([^<]+)<\/script>/)?.[1]
+  assert.ok(boot, 'Missing theme initialization: ' + name)
+  if (checkedScripts.has(boot)) return
+  checkedScripts.add(boot)
+  for (const saved of [null, 'light', 'dark', 'blocked']) {
+    const localStorage = {
+      getItem(key) {
+        if (saved === 'blocked') throw Error('Storage disabled')
+        return key === 'agentnetfence-theme' ? saved : null
+      }
+    }
+    let dark
+    const classList = {
+      toggle(key, value) {
+        if (key === 'dark') dark = value
+      }
+    }
+    runInNewContext(boot, { localStorage, document: { documentElement: { classList } } })
+    assert.equal(dark, saved !== 'light', 'Wrong initial theme for ' + saved + ': ' + name)
   }
+}
+
+for (const [name, body] of html) {
+  checkTheme(name, body)
   if (name === '404.html') continue
   if (name.startsWith('en/')) {
     const target = base + name.slice(3).replace(/(^|\/)index\.html$/, '$1')
@@ -56,6 +75,11 @@ for (const [name, body] of html) {
     redirects++
     continue
   }
+  assert.equal(
+    body.match(/class="anf-appearance"/g)?.length,
+    1,
+    'Missing or duplicate theme button: ' + name
+  )
   const zh = name.startsWith('zh/')
   const lang = zh ? 'zh-CN' : 'en-US'
   assert.ok(body.includes('<html lang="' + lang + '"'), 'Wrong page language: ' + name)
