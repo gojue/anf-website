@@ -40,6 +40,7 @@ corepack pnpm preview
 
 - 英文文档放在 `docs/en/`，发布到网站根目录 `/`。中文文档放在 `docs/zh/`，发布到 `/zh/`。原 `/en/` 下的链接在构建后跳转到对应的英文页面。标题使用一级标题，引用其他文章时使用相对 Markdown 路径。
 - 目录顺序与导航位于 `docs/.vitepress/config/`，主题样式、首页、动画、请求模拟和对比表位于 `docs/.vitepress/theme/`。
+- 首页第 06 节的中英文视频在 [ProjectVideo.vue](./docs/.vitepress/theme/components/home/ProjectVideo.vue) 中配置。更换视频时，更新对应语言的 Mux 公开播放 ID（Playback ID）和时长。构建过程无需访问 Mux。
 - 首页的两种域名演示从同一沙箱发出相同请求。更新时同步检查 `components/home/commands.json`、两份快速开始和随包示例。
 - `docs/public/` 中的配置示例、图解和 OpenAPI 契约来自主项目公开版本 `4df98bc`。更新主项目版本时同步核验引用、授权条件、报文和文档。
 - 对比页面分别注明第三方公开资料与本项目实验的来源和边界。更新结论时同步复核对比表、日期与版本。

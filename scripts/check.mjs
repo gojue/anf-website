@@ -107,6 +107,7 @@ for (const [name, body] of html) {
   for (const m of body.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g))
     checkLink(name, m[1])
 }
+const videoIds = new Set()
 for (const locale of ['root', 'zh']) {
   const prefix = locale === 'root' ? '' : 'zh/'
   const index = [...files].find((f) => f.includes('@localSearchIndex' + locale + '.'))
@@ -117,6 +118,18 @@ for (const locale of ['root', 'zh']) {
   )
   const main = html.get(prefix + 'index.html')
   assert.ok(main.includes(prefix ? '你的沙箱' : 'Your sandbox,'), 'Wrong homepage: ' + locale)
+  const players = main.match(/<iframe\b[^>]*>/g) || []
+  assert.equal(players.length, 1, 'Expected a single homepage video: ' + locale)
+  const player = players[0]
+  const videoId = player.match(/src="https:\/\/player\.mux\.com\/([a-zA-Z0-9]+)\?title=0"/)?.[1]
+  assert.ok(videoId && !videoIds.has(videoId), 'Missing or duplicate Mux playback ID: ' + locale)
+  videoIds.add(videoId)
+  assert.ok(player.includes('loading="lazy"') && player.includes('allowfullscreen'))
+  assert.ok(player.includes(prefix ? 'title="AgentNetFence 项目介绍"' : 'title="Meet AgentNetFence"'))
+  assert.ok(
+    main.indexOf('id="anf-docs"') < main.indexOf(player) &&
+      main.indexOf(player) < main.indexOf('id="anf-faq"')
+  )
   for (const id of [
     'anf-home',
     'anf-features',
@@ -125,6 +138,7 @@ for (const locale of ['root', 'zh']) {
     'anf-comparison',
     'anf-start',
     'anf-docs',
+    'anf-video',
     'anf-faq'
   ]) {
     assert.ok(main.includes('id="' + id + '"'), 'Section ' + id)

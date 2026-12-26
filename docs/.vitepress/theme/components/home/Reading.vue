@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import Icon from '../Icon.vue'
 import { useSite } from '../site'
 import Command from './Command.vue'
+import ProjectVideo from './ProjectVideo.vue'
 import zh from './reading.zh.json'
 import english from './reading.en.json'
 
@@ -100,6 +101,9 @@ const faq = computed(() => [
           </div>
         </article>
       </div>
+    </div>
+    <ProjectVideo />
+    <div class="column">
       <section class="faq" id="anf-faq">
         <div class="between">
           <h3>{{ t('部署前常见问题', 'Before you deploy') }}</h3>
