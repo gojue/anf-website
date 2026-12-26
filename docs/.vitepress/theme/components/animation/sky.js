@@ -1,5 +1,6 @@
 export function makeSky() {
-  const { min, max, sin, cos, PI } = Math
+  const { min, max, sin, PI } = Math
+  const brightness = 0.4
   let seed = 29613
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const stars = Array.from({ length: 174 }, () => [random(), random(), random(), random() * 2 * PI])
@@ -25,8 +26,6 @@ export function makeSky() {
     fibers: strands.map((spec, index) => ({
       spec,
       index,
-      offset: random(),
-      speed: 0.085 + 0.092 * random(),
       phase: random() * 6.28,
       drift: random() * 0.05 - 0.025,
       weight: random() * 0.28 + 0.72
@@ -75,10 +74,6 @@ export function makeSky() {
   }
   let layer = null,
     signature = ''
-  const cubic = (a, b, c, d, q) => {
-    const p = 1 - q
-    return p * p * (p * a + 3 * q * b) + q * q * (3 * p * c + q * d)
-  }
   return function sky(g, W, H, cx, cy, S, t) {
     if (!(W > 0 && H > 0 && S > 0)) return
     g.save()
@@ -117,8 +112,8 @@ export function makeSky() {
       g.save()
       g.translate(cx, cy)
       g.scale(side, 1)
-      haze(g, wall + span * 0.43, S * 0.283, span * 0.61, S * 0.105, '#133dac', 0.26)
-      for (const { spec, index, offset, speed, phase, drift, weight } of fibers) {
+      haze(g, wall + span * 0.43, S * 0.283, span * 0.61, S * 0.105, '#133dac', brightness * 0.26)
+      for (const { spec, index, phase, drift, weight } of fibers) {
         const [enter, first, mid, exit, slope, type, width, alpha] = spec
         const color = colors[type],
           wave = t * 0.54 + phase
@@ -140,7 +135,7 @@ export function makeSky() {
         g.bezierCurveTo(inside + 0.113 * S, 0.155 * S, wall - 0.111 * S, y0 - insideTangent, wall, y0)
         g.strokeStyle = color
         g.lineWidth = width * px * 0.85
-        g.globalAlpha = alpha * 0.47
+        g.globalAlpha = alpha * brightness * 0.22
         g.stroke()
         g.beginPath()
         g.moveTo(wall, y0)
@@ -170,49 +165,15 @@ export function makeSky() {
           ink.addColorStop(1, color + '55')
           g.strokeStyle = ink
           g.lineWidth = 14 * px
-          g.globalAlpha = 0.037 * alpha
+          g.globalAlpha = 0.037 * alpha * brightness
           g.stroke()
           g.lineWidth = 5.6 * px
-          g.globalAlpha = 0.12 * alpha
+          g.globalAlpha = 0.12 * alpha * brightness
           g.stroke()
         }
         g.lineWidth = width * px
-        g.globalAlpha = alpha * weight * (type === 0 ? 0.7 : 0.93)
+        g.globalAlpha = alpha * brightness * weight * (type === 0 ? 0.7 : 0.93)
         g.stroke()
-        const ordinate = (u) =>
-          u < tension
-            ? cubic(y0, y0 + d0, y1 - d1, y1, u / tension)
-            : u < 0.56
-              ? cubic(y1, y1 + d1, y2 - d2, y2, (u - tension) / (0.56 - tension))
-              : cubic(y2, y2 + d2, y3 - d3, y3, (u - 0.56) / 0.44)
-        for (let j = 0; j < (index >= 9 ? 3 : 2); j++) {
-          const u = (t * speed + offset + j * 0.358) % 1
-          const head = j === 0 && index >= 7
-          const size = (head ? 2.45 : type === 0 ? 0.87 : 1.48) * px
-          g.save()
-          g.globalAlpha = alpha * min(1, u * 22, (1 - u) * 14)
-          g.translate(wall + span * u, ordinate(u))
-          const pre = max(0, u - 0.003),
-            post = min(1, u + 0.003)
-          g.rotate(Math.atan2(ordinate(post) - ordinate(pre), (post - pre) * span))
-          if (head) {
-            haze(g, 0, 0, 30 * px, 17 * px, color, 0.51)
-            haze(g, 0, 0, 13 * px, 8 * px, color, 0.65)
-            g.strokeStyle = type === 2 ? '#f8dfff' : '#91faff'
-            g.lineWidth = 2 * size
-            g.beginPath()
-            g.moveTo(-4.9 * px, 0)
-            g.lineTo(4.9 * px, 0)
-            g.stroke()
-          } else {
-            if (type !== 0) haze(g, 0, 0, 7 * px, 5 * px, color, 0.46)
-            g.fillStyle = type === 0 ? '#79bfff' : '#bdedff'
-            g.beginPath()
-            g.arc(0, 0, size, 0, 2 * PI)
-            g.fill()
-          }
-          g.restore()
-        }
       }
       g.restore()
     }

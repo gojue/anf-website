@@ -2,6 +2,10 @@
 defineProps({ name: { type: String, required: true } })
 const icons = {
   external: 'M5 19 19 5M6 5h13v13',
+  left: 'M20 12H4m6-6-6 6 6 6',
+  shield: 'M12 2.5l8 3v5.4c0 5-3.2 8.6-8 10.6-4.8-2-8-5.6-8-10.6V5.5zM8.5 12l2.4 2.4 4.7-5',
+  denied: 'M12 2.5l8 3v5.4c0 5-3.2 8.6-8 10.6-4.8-2-8-5.6-8-10.6V5.5zM9.3 9.4l5.4 5.4m0-5.4-5.4 5.4',
+  server: 'M4 3.5h16v6H4zM4 14.5h16v6H4zM7.5 6.5h1m-1 11h1',
   right: 'M4 12h16m-7-7 7 7-7 7',
   up: 'M12 20V4M5 11l7-7 7 7',
   copy: 'M8 8h12v13H8zM4 16H3V3h12v1',

@@ -79,17 +79,39 @@ assert.ok(rules.internal_domains.includes('docs.example.test'))
 assert.ok(!rules.internal_domains.includes('admin.example.test'))
 for (const host of ['docs.example.test', 'admin.example.test']) assert.ok(demo[1].includes(host))
 
-// The opening sequence demonstrates both outcomes before later shots become random.
-const director = makeDirector(() => 0.6)
-let turns = new Set(),
-  shots = new Set()
-for (let i = 0; i < 600; i++) {
-  const pose = director.pose(i / 40)
-  if (Math.abs(pose.yaw) > 0.35) turns.add(Math.sign(pose.yaw))
-  if (pose.u >= 0 && pose.u < 0.4) shots.add(pose.red > 0.5 ? 'blocked' : 'allowed')
+// Both hero endpoints are local simulation buttons in each locale.
+for (const file of ['index.html', 'en/index.html']) {
+  const hero = html.get(file).split('id="anf-home"')[1].split('<main>')[0]
+  for (const name of ['admin.example.test', 'docs.example.test']) {
+    assert.ok(hero.includes('>' + name + '<'), file + ' missing ' + name)
+    assert.ok(!hero.includes('href="https://' + name), 'The simulation must stay local')
+  }
 }
-assert.equal(turns.size, 2)
-assert.equal(shots.size, 2)
+const director = makeDirector()
+const phases = []
+for (let i = 0; i < 480; i++) {
+  const p = director.pose(i / 40)
+  if (phases.at(-1) !== p.phase) phases.push(p.phase)
+  if (p.target === 'admin') {
+    assert.ok(!p.lit)
+    assert.ok(p.outbound <= 1, 'Blocked data crossed the wall')
+    assert.equal(p.returnTime, 0, 'Blocked site sent a response')
+    assert.ok(['admin', 'blocked'].includes(p.phase))
+  }
+  if (p.phase === 'response') assert.ok(p.lit && p.outbound === 2 && p.returnTime > 0)
+}
+assert.deepEqual(phases, ['docs', 'allowed', 'received', 'response', 'done', 'admin', 'blocked', 'docs'])
+// Interrupt a live request, then switch sites without resuming animation.
+director.trigger(12, 'admin')
+const denied = director.pose(14.28, true)
+assert.equal(denied.phase, 'blocked')
+assert.ok(denied.red > 0.95 && denied.yaw < -0.4)
+director.trigger(14.28, 'docs', true)
+const response = director.pose(14.28, true)
+assert.equal(response.phase, 'response')
+assert.ok(response.lit && response.yaw > 0.4 && !response.red)
+director.trigger(14.28, 'admin', true)
+assert.equal(director.pose(14.28).phase, 'blocked')
 if (failures.size) throw Error([...failures].sort().join('\n'))
 console.log(
   'Checked',
