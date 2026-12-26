@@ -19,6 +19,7 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'AgentNetFence' }]
   ],
   themeConfig: {
+    nav: [{ component: 'AnfMenu' }],
     logo: '/logo/agentnetfence-logo.svg',
     socialLinks: [{ icon: 'github', link: 'https://github.com/gojue/AgentNetFence' }],
     search: { provider: 'local', options: { locales: { root: zhSearch }, detailedView: true } }

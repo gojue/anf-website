@@ -1,4 +1,3 @@
-import { nav } from './nav'
 import { sidebar } from './sidebar'
 
 export const locales = {
@@ -7,7 +6,6 @@ export const locales = {
     lang: 'zh-CN',
     description: 'AgentNetFence · 面向 AI Agent 沙箱的网络防火墙与凭据保护服务',
     themeConfig: {
-      nav: nav(false),
       sidebar: sidebar(false),
       outline: { label: '本页目录', level: [2, 3] as [number, number] },
       docFooter: { prev: '上一篇', next: '下一篇' },
@@ -25,7 +23,7 @@ export const locales = {
     lang: 'en-US',
     link: '/en/',
     description: 'Host-side firewall and credential protection for AI agent sandboxes',
-    themeConfig: { nav: nav(true), sidebar: sidebar(true) }
+    themeConfig: { sidebar: sidebar(true) }
   }
 }
 export const zhSearch = {

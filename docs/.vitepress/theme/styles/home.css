@@ -114,14 +114,6 @@
   z-index: -1;
   display: block;
 }
-#anf .topline {
-  position: absolute;
-  inset: 0 3.6% auto;
-  height: 8.6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 #anf .brand {
   display: inline-flex;
   align-items: center;
@@ -136,16 +128,6 @@
   width: 1.44em;
   height: 1.44em;
   flex: none;
-}
-#anf .topline nav {
-  display: flex;
-  align-items: center;
-  gap: min(3.16cqw, 67px);
-  font-size: clamp(12px, 1.31cqw, 27px);
-}
-#anf .topline nav a {
-  font-weight: 600;
-  min-height: 36px;
 }
 #anf .github [data-ico='git'] {
   height: 1.21em;
@@ -1039,9 +1021,6 @@
   #anf .outcome {
     padding: 16px 21px;
   }
-  #anf .topline .brand {
-    font-size: 16px;
-  }
   #anf .hero-actions a {
     height: 33px;
     width: 17%;
@@ -1063,24 +1042,6 @@
 @container (max-width:699px) {
   #anf .hero {
     aspect-ratio: 400/444;
-  }
-  #anf .topline {
-    inset: 0 4.5% auto;
-    height: 11.7%;
-  }
-  #anf .topline .brand {
-    font-size: clamp(14px, 4cqw, 22px);
-    gap: 0.33em;
-  }
-  #anf .topline nav {
-    gap: 3.8cqw;
-    font-size: clamp(12px, 3.27cqw, 18px);
-  }
-  #anf .topline nav a:nth-child(-n + 2) {
-    display: none;
-  }
-  #anf .topline nav .github i:last-child {
-    display: none;
   }
   #anf .hero h1 {
     top: 15.65%;

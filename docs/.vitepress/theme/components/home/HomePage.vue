@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { withBase } from 'vitepress'
 import { useSite, repository, logo } from '../site'
 import Icon from '../Icon.vue'
+import HomeHeader from './HomeHeader.vue'
 import Hero from './Hero.vue'
 import Capabilities from './Capabilities.vue'
 import RequestDemo from '../demos/RequestDemo.vue'
@@ -21,6 +22,7 @@ const { t, doc, en } = useSite()
   <div id="anf" :class="{ english: en }">
     <div class="world" :class="{ paused: !playing }">
       <a class="skip" href="#anf-features">{{ t('跳到正文', 'Skip to content') }}</a>
+      <HomeHeader />
       <Hero v-model="playing" />
       <main>
         <Capabilities />

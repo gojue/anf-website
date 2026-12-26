@@ -1,0 +1,355 @@
+/* Keep the header in the page stacking context so the hero never clips a menu. */
+#anf .world {
+  --bar-height: clamp(48px, 4.84cqw, 94px);
+}
+#anf .topline {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: var(--vp-z-index-nav, 30);
+}
+#anf .anf-bar {
+  height: var(--bar-height);
+  padding-inline: max(3.6%, calc((100% - 1940px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.2s;
+}
+#anf .scrolled .anf-bar,
+#anf .topline:has(.expanded) .anf-bar {
+  background: #02081eeb;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 #87bbf02b;
+}
+#anf .topline nav {
+  display: flex;
+  align-items: center;
+  gap: min(2cqw, 38px);
+  font-size: clamp(13px, 1.31cqw, 25px);
+  white-space: nowrap;
+}
+#anf .topline nav > a {
+  min-height: 40px;
+  font-weight: 600;
+}
+#anf .topline .lang {
+  font-size: 0.98em;
+}
+#anf main [id^='anf-'] {
+  scroll-margin-top: var(--bar-height);
+}
+.VPNavBar .lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 36px;
+  margin-left: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+.VPNavBar .VPNavBarExtra.extra {
+  margin-right: 0;
+}
+.VPNavBar .lang:hover {
+  color: var(--vp-c-brand-1);
+}
+/* Replace the theme's separate locale widgets with the same direct link at all widths. */
+.VPNav .VPNavBarTranslations,
+.VPNav .VPNavBarExtra .translations,
+.VPNav .VPNavScreenTranslations {
+  display: none;
+}
+.anf-menus {
+  --nav-accent: var(--vp-c-brand-1);
+  --nav-tint: var(--vp-c-brand-soft);
+  --nav-text: var(--vp-c-text-1);
+  --nav-plain: var(--vp-c-text-2);
+  --nav-panel: var(--vp-c-bg-elv);
+  --nav-rule: var(--vp-c-divider);
+  --bar-height: var(--vp-nav-height);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+#anf .home-menus {
+  --nav-accent: var(--sky);
+  --nav-tint: #56bbff1c;
+  --nav-text: var(--title);
+  --nav-plain: #c1d4ed;
+  --nav-panel: #08152f;
+  --nav-rule: #253e61;
+  --bar-height: inherit;
+  font-size: inherit;
+}
+.anf-sections,
+.anf-group,
+.anf-heading {
+  display: flex;
+  align-items: center;
+}
+.anf-sections {
+  gap: 6px;
+}
+#anf .anf-sections {
+  gap: clamp(5px, 1cqw, 23px);
+}
+.anf-group {
+  position: relative;
+  height: var(--bar-height);
+}
+.anf-heading {
+  border-radius: 6px;
+  color: var(--nav-text);
+}
+.anf-group:is(.open, :hover, :focus-within) > .anf-heading {
+  color: var(--nav-accent);
+  background: var(--nav-tint);
+}
+.anf-group.active > .anf-heading {
+  color: var(--nav-accent);
+}
+.anf-menus .anf-heading a,
+#anf .anf-heading a {
+  display: flex;
+  align-items: center;
+  padding-left: 0.64em;
+  height: clamp(36px, 2.35em, 48px);
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+}
+.anf-menus .anf-toggle,
+#anf .anf-toggle {
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 1.8em, 40px);
+  height: clamp(36px, 2.35em, 48px);
+  color: inherit;
+}
+.anf-menus .anf-toggle svg,
+#anf .anf-toggle svg,
+#anf .anf-hamburger svg {
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.anf-menus .anf-toggle span,
+#anf .anf-hamburger {
+  display: none;
+}
+.anf-group.open .anf-toggle svg {
+  transform: rotate(180deg);
+}
+.anf-links {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - 4px);
+  left: 0;
+  width: max-content;
+  min-width: clamp(204px, 13em, 280px);
+  max-height: calc(100dvh - var(--bar-height) - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--nav-panel);
+  border: 1px solid var(--nav-rule);
+  border-radius: 10px;
+  box-shadow: 0 14px 32px #0003;
+}
+.anf-group:nth-last-child(-n + 2) .anf-links {
+  left: auto;
+  right: 0;
+}
+.anf-menus .anf-links a,
+#anf .anf-links a {
+  display: flex;
+  align-items: center;
+  padding: 0.61em 0.85em;
+  min-height: 36px;
+  font-size: clamp(14px, 0.95em, 19px);
+  font-weight: 500;
+  color: var(--nav-plain);
+  border-radius: 6px;
+  white-space: normal;
+}
+.anf-menus .anf-links a:is(:focus-visible, :hover),
+#anf .anf-links a:is(:focus-visible, :hover) {
+  color: var(--nav-accent);
+  background: var(--nav-tint);
+}
+.anf-menus :is(a, button):focus-visible,
+#anf .anf-menus :is(a, button):focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  #anf .topline nav {
+    gap: 1.3cqw;
+  }
+  #anf .topline .brand {
+    font-size: clamp(16px, 1.86cqw, 21px);
+  }
+  #anf .anf-sections,
+  .VPNavBar .anf-sections {
+    gap: 1px;
+  }
+  .VPNavBar .anf-heading a {
+    padding-left: 5px;
+  }
+  .VPNavBar .lang {
+    margin-left: 4px;
+  }
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 8px;
+  }
+  .VPNavBar .DocSearch-Button {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+    background: transparent;
+  }
+  .VPNavBar .DocSearch-Button .DocSearch-Search-Icon {
+    margin-right: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .VPNavBar .DocSearch-Button :is(.DocSearch-Button-Keys, .DocSearch-Button-Placeholder) {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .VPNavBar .lang {
+    margin-left: 0;
+  }
+  #anf .world {
+    --bar-height: clamp(40px, 12.6cqw, 64px);
+  }
+  #anf .anf-bar {
+    padding-inline: 4.25%;
+  }
+  #anf .topline .brand {
+    font-size: clamp(14px, 4cqw, 22px);
+    gap: 0.33em;
+  }
+  #anf .topline nav {
+    gap: clamp(6px, 3.25cqw, 19px);
+    font-size: clamp(13px, 3.6cqw, 17px);
+  }
+  #anf .topline .github span,
+  #anf .topline .github i:last-child {
+    display: none;
+  }
+  #anf .topline .github i:first-child {
+    width: 1.35em;
+    height: 1.35em;
+  }
+  #anf .topline .VPNavBarSearch button {
+    width: 1.6em;
+    height: 40px;
+  }
+  #anf .home-menus {
+    order: 5;
+  }
+  #anf .anf-hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    width: 28px;
+  }
+  #anf .anf-hamburger svg {
+    width: 20px;
+    height: 20px;
+  }
+  #anf .anf-sections {
+    display: none;
+    position: absolute;
+    top: var(--bar-height);
+    left: 0;
+    right: 0;
+    padding: 8px 5% 18px;
+    background: #050f27;
+    max-height: calc(100dvh - var(--bar-height) - 10px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 18px 34px #0004;
+    border-bottom: 1px solid var(--nav-rule);
+    font-size: 16px;
+  }
+  #anf .anf-sections.expanded,
+  .doc-mobile .anf-sections {
+    display: block;
+  }
+  .anf-group {
+    display: block;
+    height: auto;
+    border-bottom: 1px solid var(--nav-rule);
+  }
+  .anf-group:is(.open, :hover, :focus-within) > .anf-heading {
+    background: transparent;
+  }
+  .anf-menus .anf-heading a,
+  #anf .anf-heading a {
+    flex: 1;
+    padding-left: 4px;
+    min-height: 50px;
+  }
+  .anf-menus .anf-toggle,
+  #anf .anf-toggle {
+    width: 46px;
+    height: 48px;
+    font-size: 22px;
+    font-weight: 400;
+  }
+  #anf .anf-toggle svg,
+  .anf-menus .anf-toggle svg {
+    display: none;
+  }
+  .anf-menus .anf-toggle span {
+    display: block;
+  }
+  .anf-group .anf-links {
+    position: static;
+    width: auto;
+    padding: 0 0 12px 6px;
+    background: transparent;
+    border: 0;
+    max-height: none;
+    box-shadow: none;
+  }
+  .anf-menus .anf-links a,
+  #anf .anf-links a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .VPNavBar .wrapper {
+    padding-inline: 12px 4px;
+  }
+  .VPNavBar .content-body {
+    column-gap: 0;
+  }
+  .VPNavBar .VPNavBarTitle .title {
+    font-size: 16px;
+  }
+  .VPNavBar .VPNavBarTitle .logo {
+    height: 26px;
+  }
+  .VPNavBar .DocSearch-Button,
+  .VPNavBar .VPNavBarHamburger {
+    width: 40px;
+  }
+}
+@media (max-width: 360px) {
+  #anf .topline nav {
+    gap: 2.5cqw;
+  }
+}

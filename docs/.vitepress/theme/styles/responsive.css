@@ -1,6 +1,6 @@
 #anf .skip {
   position: absolute;
-  z-index: 9;
+  z-index: calc(var(--vp-z-index-nav, 30) + 1);
   top: -100px;
   left: 24px;
   padding: 10px 15px;
@@ -23,13 +23,6 @@
 }
 #anf .motion {
   z-index: 1;
-}
-#anf .topline nav {
-  gap: min(2.45cqw, 46px);
-}
-#anf .topline .lang {
-  font-size: 0.9em;
-  letter-spacing: 0.025em;
 }
 #anf .VPNavBarSearch {
   padding: 0;
@@ -116,9 +109,6 @@
   #anf .matrix > div > span:first-child {
     font-size: 13px;
   }
-  #anf .topline nav {
-    gap: 2.1cqw;
-  }
   #anf .art img {
     max-height: 140px;
   }
@@ -132,16 +122,6 @@
   }
 }
 @container (max-width:699px) {
-  #anf .topline nav {
-    gap: 3.2cqw;
-  }
-  #anf .topline .github span {
-    display: none;
-  }
-  #anf .topline nav .github i:first-child {
-    width: 1.4em;
-    height: 1.4em;
-  }
   #anf .VPNavBarSearch button {
     width: 1.3em;
   }
@@ -202,12 +182,6 @@
   }
 }
 @container (max-width:520px) {
-  #anf .topline nav a:nth-child(3) {
-    display: none;
-  }
-  #anf .topline nav {
-    gap: 3.6cqw;
-  }
   #anf .book pre {
     padding: 10px;
     font-size: 11.5px;
@@ -218,9 +192,6 @@
   }
 }
 @container (max-width:370px) {
-  #anf .topline nav {
-    gap: 2.5cqw;
-  }
   #anf .fine {
     gap: 6px;
     font-size: 12px;

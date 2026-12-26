@@ -42,6 +42,17 @@ for (const [name, body] of html) {
   if (name === '404.html') continue
   const peer = name.startsWith('en/') ? name.slice(3) : 'en/' + name
   if (!html.has(peer)) failures.add('Missing translation: ' + peer)
+  const alternate = base + peer.replace(/(^|\/)index\.html$/, '$1')
+  const localeLink = body.match(/<a [^>]*href="([^"]+)"[^>]*>文\/A<\/a>/)
+  assert.equal(localeLink?.[1], alternate, 'Wrong language destination: ' + name)
+  const menu = /^(en\/)?index\.html$/.test(name) ? 'home' : 'bar'
+  for (const key of ['features', 'architecture', 'comparisons', 'guide']) {
+    assert.ok(
+      body.includes('aria-controls="' + menu + '-' + key + '"'),
+      'Missing menu toggle: ' + name + ' ' + key
+    )
+    assert.ok(body.includes('id="' + menu + '-' + key + '"'), 'Missing menu links: ' + name + ' ' + key)
+  }
   if (!/<h1\b/.test(body)) failures.add('Missing title: ' + name)
   for (const m of body.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g))
     checkLink(name, m[1])
