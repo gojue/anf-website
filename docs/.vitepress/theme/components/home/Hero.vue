@@ -2,6 +2,7 @@
 import Icon from '../Icon.vue'
 import Sandbox from '../animation/Sandbox.vue'
 import { useSite } from '../site'
+const emit = defineEmits(['watchVideo'])
 const { t, en } = useSite()
 const playing = defineModel({ type: Boolean })
 </script>
@@ -22,6 +23,10 @@ const playing = defineModel({ type: Boolean })
     <div class="hero-actions">
       <a class="primary" href="#anf-start">{{ t('快速开始', 'Quick start') }}<Icon name="external" /></a>
       <a href="#anf-architecture">{{ t('查看架构', 'How it works') }}</a>
+      <!-- Keep VitePress from jumping straight to the anchor before the animation. -->
+      <a class="vp-raw" href="#anf-video" @click.exact.prevent="emit('watchVideo')">
+        <Icon name="play" />{{ t('观看视频', 'Watch video') }}
+      </a>
     </div>
   </div>
 </template>

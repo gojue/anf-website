@@ -101,7 +101,7 @@
     font-size: 3.65cqw;
   }
   #anf.english .hero-actions {
-    font-size: 3.4cqw;
+    font-size: clamp(11px, 3.2cqw, 20px);
   }
   #anf .matrix > div > span:first-child {
     font-size: 12px;
@@ -177,6 +177,9 @@
   }
   #anf .hero-actions {
     top: 85%;
+  }
+  #anf.english .hero-actions .primary i {
+    display: none;
   }
   #anf .column {
     width: 92%;

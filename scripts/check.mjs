@@ -160,6 +160,11 @@ for (const host of ['docs.example.test', 'admin.example.test']) assert.ok(demo[1
 // Both hero endpoints are local simulation buttons in each locale.
 for (const file of ['index.html', 'zh/index.html']) {
   const hero = html.get(file).split('id="anf-home"')[1].split('<main>')[0]
+  assert.ok(
+    hero.includes('href="#anf-video"') &&
+      hero.includes(file.startsWith('zh/') ? '观看视频' : 'Watch video'),
+    'Missing hero video shortcut: ' + file
+  )
   for (const name of ['admin.example.test', 'docs.example.test']) {
     assert.ok(hero.includes('>' + name + '<'), file + ' missing ' + name)
     assert.ok(!hero.includes('href="https://' + name), 'The simulation must stay local')

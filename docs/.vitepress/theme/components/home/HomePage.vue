@@ -10,18 +10,20 @@ import RevocationDemo from '../demos/RevocationDemo.vue'
 import ComparisonTable from '../comparison/ComparisonTable.vue'
 import QuickStart from './QuickStart.vue'
 import Reading from './Reading.vue'
+import ProjectVideo from './ProjectVideo.vue'
 import '../../styles/home.css'
 import '../../styles/responsive.css'
 import '../../styles/light-sections.css'
 
 const playing = ref(true)
+const projectVideo = ref(null)
 const { t, doc, en } = useSite()
 </script>
 
 <template>
   <div id="anf" :class="{ english: en }">
     <div class="world" :class="{ paused: !playing }">
-      <Hero v-model="playing" />
+      <Hero v-model="playing" @watch-video="projectVideo.play()" />
       <main>
         <Capabilities />
         <RequestDemo />
@@ -60,7 +62,9 @@ const { t, doc, en } = useSite()
           </div>
         </section>
         <QuickStart />
-        <Reading />
+        <Reading>
+          <template #video><ProjectVideo ref="projectVideo" /></template>
+        </Reading>
       </main>
       <footer>
         <div class="column">

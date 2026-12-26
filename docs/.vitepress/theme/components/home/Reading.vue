@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import Icon from '../Icon.vue'
 import { useSite } from '../site'
 import Command from './Command.vue'
-import ProjectVideo from './ProjectVideo.vue'
 import zh from './reading.zh.json'
 import english from './reading.en.json'
 
@@ -102,7 +101,7 @@ const faq = computed(() => [
         </article>
       </div>
     </div>
-    <ProjectVideo />
+    <slot name="video" />
     <div class="column">
       <section class="faq" id="anf-faq">
         <div class="between">

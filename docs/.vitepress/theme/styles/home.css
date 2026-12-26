@@ -1096,17 +1096,19 @@
   }
   #anf .hero-actions {
     top: 86%;
+    left: 3%;
+    right: max(12%, 46px);
     font-size: 3.72cqw;
-    gap: 4cqw;
+    gap: 1.5cqw;
   }
-  #anf .hero-actions a {
+  #anf .hero-actions a,
+  #anf .hero-actions .primary {
+    flex: 1 0 auto;
+    gap: 0.32em;
+    width: auto;
     height: 10.4cqw;
     min-height: 36px;
-    width: 32%;
     border-radius: 7px;
-  }
-  #anf .hero-actions .primary {
-    width: 35%;
   }
   #anf .motion {
     right: 1%;
