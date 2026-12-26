@@ -20,6 +20,8 @@ export async function writeEnglishRedirects({ rewrites, outDir, site }: SiteConf
       file,
       `<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<style>html{background:#010416;color:#edf4ff}a{color:#9ce4ff}</style>
 <title>AgentNetFence</title>
 <link rel="canonical" href="${url}">
 <script>location.replace(document.querySelector('link[rel=canonical]').href + location.search + location.hash)</script>

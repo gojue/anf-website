@@ -1,15 +1,14 @@
 #anf {
   container-type: inline-size;
-  color-scheme: dark;
-  --base: #010416;
-  --paper: #050e24;
-  --cardblue: #071632;
+  --base: var(--vp-c-bg);
+  --paper: var(--vp-c-bg-alt);
+  --cardblue: var(--vp-c-bg-soft);
   --title: #f7faff;
-  --sky: #9ce4ff;
+  --sky: var(--vp-c-brand-1);
   --cool: #78cfff;
-  --faint: #93a7c7;
-  --body: #b3c2db;
-  --line: #1a2c4d;
+  --faint: var(--vp-c-text-3);
+  --body: var(--vp-c-text-2);
+  --line: var(--vp-c-divider);
   --zh-font: 'PingFang SC', 'Microsoft YaHei', 'Heiti SC', sans-serif;
   --fixed: 'SFMono-Regular', Consolas, Menlo, monospace;
   color: var(--title);
@@ -102,7 +101,7 @@
   isolation: isolate;
   position: relative;
   aspect-ratio: 1672/941;
-  background: #010416;
+  background: var(--base);
   max-width: 2090px;
   margin: auto;
 }
@@ -327,7 +326,7 @@
 #anf .capability {
   background:
     radial-gradient(ellipse 65% 90% at 48% 76%, #071a44a1, transparent),
-    linear-gradient(#010416, #040b1e);
+    linear-gradient(var(--base), #040b1e);
   padding-top: clamp(50px, 5cqw, 90px);
 }
 #anf .capability .column {
@@ -814,7 +813,7 @@
   color: #6effe5;
 }
 #anf .guide {
-  background: linear-gradient(#040f29, #02091c 50%, #010416);
+  background: linear-gradient(#040f29, #02091c 50%, var(--base));
 }
 #anf .book {
   display: grid;
@@ -947,7 +946,7 @@
 }
 #anf footer {
   border-top: 1px solid var(--line);
-  background: #010416;
+  background: var(--base);
   padding: 29px 0 34px;
 }
 #anf footer .column,

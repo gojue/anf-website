@@ -19,7 +19,7 @@
   cursor: pointer;
 }
 #anf .hero {
-  background: radial-gradient(ellipse at center, #082967, #010416 65%);
+  background: radial-gradient(ellipse at center, #082967, var(--base) 65%);
 }
 #anf .motion {
   z-index: 1;

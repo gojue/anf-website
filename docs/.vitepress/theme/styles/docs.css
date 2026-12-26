@@ -1,22 +1,21 @@
 :root {
   --vp-font-family-base: Inter, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
-  --vp-c-brand-1: #1658b9;
-  --vp-c-brand-2: #1254c3;
-  --vp-c-brand-3: #1b5ccd;
   --vp-sidebar-width: 294px;
-}
-.dark {
-  --vp-c-bg: #060e20;
-  --vp-c-bg-alt: #040a19;
-  --vp-c-bg-elv: #101f3b;
-  --vp-c-bg-soft: #0e1b33;
-  --vp-c-divider: #1d304d;
-  --vp-c-brand-1: #8cdfff;
+  color-scheme: dark;
+  --vp-c-bg: #010416;
+  --vp-c-bg-alt: #050e24;
+  --vp-c-bg-elv: #08152f;
+  --vp-c-bg-soft: #071632;
+  --vp-c-divider: #1a2c4d;
+  --vp-c-border: #30486b;
+  --vp-c-gutter: var(--vp-c-divider);
+  --vp-c-brand-1: #9ce4ff;
   --vp-c-brand-2: #56c9ff;
   --vp-c-brand-3: #347bfd;
   --vp-c-brand-soft: #3795fd26;
   --vp-c-text-1: #edf4ff;
-  --vp-c-text-2: #aebed7;
+  --vp-c-text-2: #b3c2db;
+  --vp-c-text-3: #93a7c7;
 }
 .VPNavBarTitle .logo {
   height: 31px;

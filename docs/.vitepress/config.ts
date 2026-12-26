@@ -12,12 +12,13 @@ export default defineConfig({
   lang: 'en-US',
   rewrites: (page) => page.replace(/^en\//, ''),
   buildEnd: writeEnglishRedirects,
-  appearance: 'dark',
+  appearance: 'force-dark',
   lastUpdated: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'logo/agentnetfence-logo.svg' }],
     ['link', { rel: 'alternate icon', href: base + 'favicon.ico' }],
     ['link', { rel: 'apple-touch-icon', href: base + 'logo/agentnetfence-logo.png' }],
+    ['meta', { name: 'color-scheme', content: 'dark' }],
     ['meta', { name: 'theme-color', content: '#010416' }],
     ['meta', { property: 'og:site_name', content: 'AgentNetFence' }]
   ],

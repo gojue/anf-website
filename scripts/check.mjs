@@ -40,6 +40,14 @@ function checkLink(source, link) {
 }
 
 for (const [name, body] of html) {
+  assert.ok(body.includes('<meta name="color-scheme" content="dark">'), 'Missing dark theme: ' + name)
+  if (!name.startsWith('en/')) {
+    const startup = body.match(/<script id="check-dark-mode">([^<]+)<\/script>/)?.[1]
+    assert.ok(
+      startup?.includes('classList.add') && !startup.includes('localStorage'),
+      'Theme must be fixed before first paint: ' + name
+    )
+  }
   if (name === '404.html') continue
   if (name.startsWith('en/')) {
     const target = base + name.slice(3).replace(/(^|\/)index\.html$/, '$1')
