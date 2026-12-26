@@ -26,7 +26,7 @@ corepack pnpm preview
 
 ## 内容维护
 
-- 中文文档放在 `docs/`，英文同路径放在 `docs/en/`。标题使用一级标题，引用其他文章时使用相对 Markdown 路径。
+- 英文文档放在 `docs/en/`，发布到网站根目录 `/`。中文文档放在 `docs/zh/`，发布到 `/zh/`。原 `/en/` 下的链接在构建后跳转到对应的英文页面。标题使用一级标题，引用其他文章时使用相对 Markdown 路径。
 - 目录顺序与导航位于 `docs/.vitepress/config/`，主题样式、首页、动画、请求模拟和对比表位于 `docs/.vitepress/theme/`。
 - 首页的两种域名演示从同一沙箱发出相同请求。更新时同步检查 `components/home/commands.json`、两份快速开始和随包示例。
 - `docs/public/` 中的配置示例、图解和 OpenAPI 契约来自主项目公开版本 `4df98bc`。更新主项目版本时同步核验引用、授权条件、报文和文档。

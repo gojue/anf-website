@@ -22,8 +22,8 @@ let breakpoint
 
 function inSection(group) {
   if (props.home) return false
-  const path = page.value.relativePath.replace(/^en\//, '')
-  return group.items.some((item) => path.startsWith(item.link.replace(/^\/(en\/)?/, '')))
+  const path = page.value.relativePath.replace(/^zh\//, '')
+  return group.items.some((item) => path.startsWith(item.link.replace(/^\/(zh\/)?/, '')))
 }
 function collapse() {
   clearTimeout(timer)

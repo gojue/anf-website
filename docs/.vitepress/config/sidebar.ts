@@ -33,9 +33,9 @@ const groups = [
 ]
 
 export function sidebar(en: boolean): DefaultTheme.SidebarItem[] {
-  const prefix = en ? '/en/' : '/'
+  const prefix = en ? '/' : '/zh/'
   return groups.map(([section, zh, english, order]) => {
-    const dir = resolve('docs', en ? 'en' : '', section)
+    const dir = resolve('docs', en ? 'en' : 'zh', section)
     const base = prefix + section + '/'
     const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md')) : []
     const pages = [...new Set([...order.split(' ').map((name) => name + '.md'), ...files.sort()])]

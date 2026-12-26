@@ -1,6 +1,6 @@
 // The first item opens the section overview. Two homepage titles have an in-page shortcut.
 export function navigation(english: boolean) {
-  const root = english ? '/en/' : '/'
+  const root = english ? '/' : '/zh/'
   const t = (zh: string, en: string) => (english ? en : zh)
   const page = (path: string, zh: string, en: string) => ({
     text: t(zh, en),

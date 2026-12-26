@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { locales, zhSearch } from './config/locales'
+import { writeEnglishRedirects } from './config/redirects'
 
 const base = process.env.SITE_BASE || '/'
 if (!/^\/(?:[a-zA-Z0-9._-]+\/)*$/.test(base)) throw new Error('Expected SITE_BASE=/ or /some-path/')
@@ -8,7 +9,9 @@ export default defineConfig({
   title: 'AgentNetFence',
   base,
   locales,
-  lang: 'zh-CN',
+  lang: 'en-US',
+  rewrites: (page) => page.replace(/^en\//, ''),
+  buildEnd: writeEnglishRedirects,
   appearance: 'dark',
   lastUpdated: false,
   head: [
@@ -22,7 +25,7 @@ export default defineConfig({
     nav: [{ component: 'AnfMenu' }],
     logo: '/logo/agentnetfence-logo.svg',
     socialLinks: [{ icon: 'github', link: 'https://github.com/gojue/AgentNetFence' }],
-    search: { provider: 'local', options: { locales: { root: zhSearch }, detailedView: true } }
+    search: { provider: 'local', options: { locales: { zh: zhSearch }, detailedView: true } }
   },
   markdown: { image: { lazyLoading: true } }
 })

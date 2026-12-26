@@ -20,6 +20,7 @@ const base = process.env.SITE_BASE || '/'
 const origin = 'https://website.test'
 const failures = new Set()
 let refs = 0
+let redirects = 0
 function checkLink(source, link) {
   if (!link || link.startsWith('data:')) return
   const url = new URL(link, origin + base + source)
@@ -40,12 +41,23 @@ function checkLink(source, link) {
 
 for (const [name, body] of html) {
   if (name === '404.html') continue
-  const peer = name.startsWith('en/') ? name.slice(3) : 'en/' + name
+  if (name.startsWith('en/')) {
+    const target = base + name.slice(3).replace(/(^|\/)index\.html$/, '$1')
+    assert.ok(body.includes('<link rel="canonical" href="' + target + '">'), name)
+    checkLink(name, target)
+    redirects++
+    continue
+  }
+  const zh = name.startsWith('zh/')
+  const lang = zh ? 'zh-CN' : 'en-US'
+  assert.ok(body.includes('<html lang="' + lang + '"'), 'Wrong page language: ' + name)
+  if (!zh) assert.ok(html.has('en/' + name), 'Missing legacy link: ' + name)
+  const peer = zh ? name.slice(3) : 'zh/' + name
   if (!html.has(peer)) failures.add('Missing translation: ' + peer)
   const alternate = base + peer.replace(/(^|\/)index\.html$/, '$1')
   const localeLink = body.match(/<a [^>]*href="([^"]+)"[^>]*>文\/A<\/a>/)
   assert.equal(localeLink?.[1], alternate, 'Wrong language destination: ' + name)
-  const menu = /^(en\/)?index\.html$/.test(name) ? 'home' : 'bar'
+  const menu = /^(zh\/)?index\.html$/.test(name) ? 'home' : 'bar'
   for (const key of ['features', 'architecture', 'comparisons', 'guide']) {
     assert.ok(
       body.includes('aria-controls="' + menu + '-' + key + '"'),
@@ -57,13 +69,16 @@ for (const [name, body] of html) {
   for (const m of body.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g))
     checkLink(name, m[1])
 }
-for (const locale of ['root', 'en']) {
+for (const locale of ['root', 'zh']) {
+  const prefix = locale === 'root' ? '' : 'zh/'
+  const index = [...files].find((f) => f.includes('@localSearchIndex' + locale + '.'))
+  assert.ok(index, 'Missing local search index: ' + locale)
   assert.ok(
-    [...files].some((f) => f.includes('@localSearchIndex' + locale + '.')),
-    'Missing local search index: ' + locale
+    read(join(dist, index)).includes('"' + base + prefix + 'guide/quick-start.html#'),
+    'Wrong search result path: ' + locale
   )
-  const prefix = locale === 'root' ? '' : 'en/'
   const main = html.get(prefix + 'index.html')
+  assert.ok(main.includes(prefix ? '你的沙箱' : 'Your sandbox,'), 'Wrong homepage: ' + locale)
   for (const id of [
     'anf-home',
     'anf-features',
@@ -77,7 +92,7 @@ for (const locale of ['root', 'en']) {
     assert.ok(main.includes('id="' + id + '"'), 'Section ' + id)
   }
   for (const page of JSON.parse(
-    read('docs/.vitepress/theme/components/home/reading.' + (prefix ? 'en' : 'zh') + '.json')
+    read('docs/.vitepress/theme/components/home/reading.' + (prefix ? 'zh' : 'en') + '.json')
   )) {
     checkLink(prefix + 'index.html', base + prefix + page.path + '.html')
   }
@@ -91,7 +106,7 @@ assert.ok(!rules.internal_domains.includes('admin.example.test'))
 for (const host of ['docs.example.test', 'admin.example.test']) assert.ok(demo[1].includes(host))
 
 // Both hero endpoints are local simulation buttons in each locale.
-for (const file of ['index.html', 'en/index.html']) {
+for (const file of ['index.html', 'zh/index.html']) {
   const hero = html.get(file).split('id="anf-home"')[1].split('<main>')[0]
   for (const name of ['admin.example.test', 'docs.example.test']) {
     assert.ok(hero.includes('>' + name + '<'), file + ' missing ' + name)
@@ -126,8 +141,10 @@ assert.equal(director.pose(14.28).phase, 'blocked')
 if (failures.size) throw Error([...failures].sort().join('\n'))
 console.log(
   'Checked',
-  html.size - 1,
-  'pages and',
+  html.size - 1 - redirects,
+  'pages,',
+  redirects,
+  'redirects and',
   refs,
   'internal references. Both search indexes and animation states passed.'
 )

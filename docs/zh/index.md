@@ -5,7 +5,7 @@ description: AgentNetFence 为 AI Agent 沙箱提供宿主侧网络防火墙和�
 ---
 
 <script setup>
-import HomePage from './.vitepress/theme/components/home/HomePage.vue'
+import HomePage from '../.vitepress/theme/components/home/HomePage.vue'
 </script>
 
 <HomePage />

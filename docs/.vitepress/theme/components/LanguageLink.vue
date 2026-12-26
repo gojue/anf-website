@@ -13,12 +13,12 @@ const alternate = computed(() => {
   const path = page.value.isNotFound
     ? ''
     : page.value.relativePath
-        .replace(/^en\//, '')
+        .replace(/^zh\//, '')
         .replace(/(^|\/)index\.md$/, '$1')
         .replace(/\.md$/, '.html')
   // Homepage section IDs match in both locales. Translated article headings can differ.
   const anchor = mounted.value && !path && hash.value.startsWith('#anf-') ? hash.value : ''
-  return withBase((en.value ? '/' : '/en/') + path + anchor)
+  return withBase((en.value ? '/zh/' : '/') + path + anchor)
 })
 </script>
 

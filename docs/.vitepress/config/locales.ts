@@ -2,6 +2,12 @@ import { sidebar } from './sidebar'
 
 export const locales = {
   root: {
+    label: 'English',
+    lang: 'en-US',
+    description: 'Host-side firewall and credential protection for AI agent sandboxes',
+    themeConfig: { sidebar: sidebar(true) }
+  },
+  zh: {
     label: '简体中文',
     lang: 'zh-CN',
     description: 'AgentNetFence · 面向 AI Agent 沙箱的网络防火墙与凭据保护服务',
@@ -17,13 +23,6 @@ export const locales = {
       darkModeSwitchTitle: '深色模式',
       skipToContentLabel: '跳到正文'
     }
-  },
-  en: {
-    label: 'English',
-    lang: 'en-US',
-    link: '/en/',
-    description: 'Host-side firewall and credential protection for AI agent sandboxes',
-    themeConfig: { sidebar: sidebar(true) }
   }
 }
 export const zhSearch = {

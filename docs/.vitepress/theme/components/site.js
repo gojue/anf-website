@@ -9,7 +9,7 @@ export function useSite() {
   const en = computed(() => lang.value.startsWith('en'))
   const t = (zh, english) => (en.value ? english : zh)
   function doc(page) {
-    return withBase(t('/', '/en/') + page + (page.endsWith('/') ? '' : '.html'))
+    return withBase(t('/zh/', '/') + page + (page.endsWith('/') ? '' : '.html'))
   }
   return { en, t, doc }
 }
