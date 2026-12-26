@@ -13,7 +13,7 @@ const columns = [
 // Summarize the main project's dated review. A missing verification is not a negative result.
 const rows = computed(() => [
   [
-    t('撤权时的存量 TCP', 'Open TCP connections'),
+    t('撤权时的存量 TCP', 'Open TCP flows'),
     t('含空闲连接，逐条复核', 'Rechecks even idle flows'),
     t('关闭时机未核实', 'Timing unverified'),
     t('旧连接可能保留', 'May stay open'),
