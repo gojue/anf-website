@@ -1,22 +1,61 @@
 # Copyright 2026 CFC4N <cfc4n.cs@gmail.com>. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-name: Check website
+name: Check and deploy website
 on: [push, pull_request, workflow_dispatch]
-permissions:
-  contents: read
+
+# Serialize production builds so an older commit can't deploy over a newer one.
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
-      - run: SITE_BASE=/anf-website/ pnpm test
+      - name: Check the root deployment
+        run: pnpm test
+
+      - name: Read the GitHub Pages base path
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        id: pages
+        uses: actions/configure-pages@v6
+
+      # Keep checking subpath links on PRs without needing a Pages site in forks.
+      - name: Build and check the Pages site
+        env:
+          SITE_BASE: ${{ steps.pages.outcome == 'skipped' && '/anf-website' || steps.pages.outputs.base_path }}/
+        run: pnpm test
+
+      - name: Upload the verified Pages build
+        if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

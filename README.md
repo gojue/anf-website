@@ -22,7 +22,19 @@ corepack pnpm test
 corepack pnpm preview
 ```
 
-构建产物在 `docs/.vitepress/dist/`。预览服务仅监听本机 `127.0.0.1:4173`，默认从域名根目录提供服务。若使用子路径，请在构建和预览时分别设置相同的 `SITE_BASE`，例如 `SITE_BASE=/anf-website/ corepack pnpm test`。CI 检查双语路径、页面内链接与锚点、前端资源、两种搜索索引及机器人动画。工作流只做检查。
+构建产物在 `docs/.vitepress/dist/`。预览服务仅监听本机 `127.0.0.1:4173`，默认从域名根目录提供服务。若使用子路径，请在构建和预览时分别设置相同的 `SITE_BASE`，例如 `SITE_BASE=/anf-website/ corepack pnpm test`。CI 检查双语路径、页面内链接与锚点、前端资源、两种搜索索引及机器人动画。
+
+## 部署
+
+### GitHub Pages
+
+每次推送到 `master` 后，[GitHub Actions](https://github.com/gojue/anf-website/actions/workflows/check.yml) 会检查根路径，读取 Pages 站点路径后重新构建并检查链接。检查通过后，工作流将同一份构建产物发布到 [GitHub Pages](https://gojue.github.io/anf-website/)。其他分支的推送、拉取请求和手动运行仅执行检查。
+
+在仓库的 Settings → Pages → Build and deployment 中选择 GitHub Actions。当前项目站点使用 `/anf-website/`，无需把 `SITE_BASE` 写进全局环境变量。
+
+### Vercel
+
+从仓库根目录构建，保留根路径 `/`。根目录的 [vercel.json](./vercel.json) 指定 VitePress、构建命令 `pnpm run build` 和输出目录 `docs/.vitepress/dist`。无需配置 GitHub Pages 的路径前缀。
 
 ## 内容维护
 
