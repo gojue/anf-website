@@ -89,13 +89,19 @@ for (const [name, body] of html) {
   const alternate = base + peer.replace(/(^|\/)index\.html$/, '$1')
   const localeLink = body.match(/<a [^>]*href="([^"]+)"[^>]*>文\/A<\/a>/)
   assert.equal(localeLink?.[1], alternate, 'Wrong language destination: ' + name)
-  const menu = /^(zh\/)?index\.html$/.test(name) ? 'home' : 'bar'
+  const header = body.match(/<header class="VPNav"[^>]*>([\s\S]*?)<\/header>/)?.[1]
+  assert.ok(header, 'Missing shared navigation: ' + name)
   for (const key of ['features', 'architecture', 'comparisons', 'guide']) {
     assert.ok(
-      body.includes('aria-controls="' + menu + '-' + key + '"'),
+      header.includes('aria-controls="bar-' + key + '"'),
       'Missing menu toggle: ' + name + ' ' + key
     )
-    assert.ok(body.includes('id="' + menu + '-' + key + '"'), 'Missing menu links: ' + name + ' ' + key)
+    assert.ok(header.includes('id="bar-' + key + '"'), 'Missing menu links: ' + name + ' ' + key)
+  }
+  if (name === 'index.html' || name === 'zh/index.html') {
+    for (const section of ['features', 'architecture']) {
+      assert.ok(header.includes('href="#anf-' + section + '"'), 'Missing homepage shortcut: ' + section)
+    }
   }
   if (!/<h1\b/.test(body)) failures.add('Missing title: ' + name)
   for (const m of body.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g))

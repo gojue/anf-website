@@ -136,11 +136,6 @@
   height: 1.21em;
   width: 1.21em;
 }
-#anf .github [data-ico='external'] {
-  width: 0.91em;
-  height: 0.91em;
-  margin-left: -0.15em;
-}
 #anf .hero h1 {
   display: flex;
   align-items: center;

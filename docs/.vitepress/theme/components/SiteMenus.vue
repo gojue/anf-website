@@ -5,15 +5,14 @@ import VPLink from 'vitepress/dist/client/theme-default/components/VPLink.vue'
 import { navigation } from '../../config/nav'
 import { useSite } from './site'
 
-const props = defineProps({ home: Boolean, screenMenu: Boolean })
+const props = defineProps({ screenMenu: Boolean })
 const { t, en } = useSite()
-const { page } = useData()
+const { page, frontmatter } = useData()
+const home = computed(() => frontmatter.value.layout === 'home')
 const route = useRoute()
 const groups = computed(() => navigation(en.value))
-const prefix = props.home ? 'home' : props.screenMenu ? 'screen' : 'bar'
+const prefix = props.screenMenu ? 'screen' : 'bar'
 const root = ref(null)
-const hamburger = ref(null)
-const drawer = ref(false)
 const current = ref('')
 const closeScreen = inject('close-screen', null)
 let hovered = false
@@ -21,7 +20,7 @@ let timer
 let breakpoint
 
 function inSection(group) {
-  if (props.home) return false
+  if (home.value) return false
   const path = page.value.relativePath.replace(/^zh\//, '')
   return group.items.some((item) => path.startsWith(item.link.replace(/^\/(zh\/)?/, '')))
 }
@@ -30,12 +29,8 @@ function collapse() {
   current.value = ''
   hovered = false
 }
-function close() {
-  collapse()
-  drawer.value = false
-}
 function follow() {
-  close()
+  collapse()
   if (props.screenMenu) closeScreen?.()
 }
 function hover(event, id) {
@@ -60,10 +55,10 @@ function toggle(event, id) {
   hovered = false
 }
 function onOutside(event) {
-  if (!root.value?.contains(event.target)) close()
+  if (!root.value?.contains(event.target)) collapse()
 }
 function onFocus(event) {
-  if (!root.value?.contains(event.target)) close()
+  if (!root.value?.contains(event.target)) collapse()
   else if (event.target.closest('[data-section]')?.dataset.section !== current.value) collapse()
 }
 async function step(event, id) {
@@ -83,32 +78,30 @@ async function step(event, id) {
       : (from + direction + items.length) % items.length
   ]?.focus()
 }
-function escape(event) {
+function onEscape(event) {
+  if (event.key !== 'Escape') return
   if (current.value) {
     const button = root.value?.querySelector('[aria-controls="' + prefix + '-' + current.value + '"]')
     collapse()
     button?.focus()
-  } else if (drawer.value) {
-    close()
-    hamburger.value?.focus()
+  } else if (props.screenMenu) {
+    closeScreen?.()
+    document.querySelector('[aria-controls="VPNavScreen"]')?.focus()
   } else return
   event.preventDefault()
   event.stopPropagation()
 }
-watch(() => route.path, close)
+watch(() => route.path, collapse)
 onMounted(() => {
   breakpoint = window.matchMedia('(max-width: 767px)')
-  breakpoint.addEventListener('change', close)
+  breakpoint.addEventListener('change', collapse)
   document.addEventListener('pointerdown', onOutside)
   document.addEventListener('focusin', onFocus)
   document.addEventListener('keydown', onEscape)
 })
-function onEscape(event) {
-  if (event.key === 'Escape' && (current.value || drawer.value)) escape(event)
-}
 onBeforeUnmount(() => {
   clearTimeout(timer)
-  breakpoint?.removeEventListener('change', close)
+  breakpoint?.removeEventListener('change', collapse)
   document.removeEventListener('pointerdown', onOutside)
   document.removeEventListener('focusin', onFocus)
   document.removeEventListener('keydown', onEscape)
@@ -116,22 +109,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="anf-menus" :class="{ 'home-menus': home, 'doc-mobile': screenMenu }">
-    <button
-      v-if="home"
-      ref="hamburger"
-      class="anf-hamburger"
-      type="button"
-      aria-controls="home-sections"
-      :aria-expanded="drawer"
-      :aria-label="drawer ? t('关闭菜单', 'Close menu') : t('打开菜单', 'Open menu')"
-      @click="drawer ? close() : (drawer = true)"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path :d="drawer ? 'M5 5l14 14M5 19 19 5' : 'M3 5h18M3 12h18M3 19h18'" />
-      </svg>
-    </button>
-    <div class="anf-sections" :class="{ expanded: drawer }" :id="prefix + '-sections'">
+  <div ref="root" class="anf-menus" :class="{ 'doc-mobile': screenMenu }">
+    <div class="anf-sections">
       <div
         v-for="group in groups"
         :key="group.id"
