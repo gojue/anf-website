@@ -4,7 +4,7 @@
 
 [AgentNetFence](https://github.com/gojue/AgentNetFence) 的中文与英文文档站。首页由 Vue 组件和本地 Canvas 动画组成，文档使用 VitePress 及其本地全文检索。站点可单独构建，无需运行主项目、调用线上 API 或提供密钥。
 
-![AgentNetFence 首屏设计稿，AI Agent 在透明沙箱中发出网络请求](./docs/public/images/preview.png)
+![AgentNetFence 中文官网首屏，AI Agent 在透明沙箱中发出网络请求](./docs/public/images/preview.png)
 
 ## 本地运行
 

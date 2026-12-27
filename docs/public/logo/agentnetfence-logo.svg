@@ -1,26 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="AgentNetFence">
+  <title>AgentNetFence</title>
   <defs>
-    <linearGradient id="anf-back" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-120" y2="120">
-      <stop offset="0" stop-color="#F5FFFF"/>
-      <stop offset="0.5" stop-color="#A7E5FF"/>
-      <stop offset="0.5" stop-color="#7EBAF7"/>
-      <stop offset="1" stop-color="#4A7FCE"/>
+    <linearGradient id="anf-top" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="86">
+      <stop offset="0%" stop-color="#429DFF" />
+      <stop offset="100%" stop-color="#2C77FB" />
     </linearGradient>
-    <linearGradient id="anf-middle" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-120" y2="120">
-      <stop offset="0" stop-color="#94FFFF"/>
-      <stop offset="0.5" stop-color="#42EAFF"/>
-      <stop offset="0.5" stop-color="#26BCFF"/>
-      <stop offset="1" stop-color="#1671F1"/>
+    <linearGradient id="anf-left" gradientUnits="userSpaceOnUse" x1="18" y1="56.5" x2="-30.76" y2="191.95">
+      <stop offset="0%" stop-color="#2367F9" />
+      <stop offset="44%" stop-color="#1740C3" />
+      <stop offset="79%" stop-color="#10297E" />
+      <stop offset="100%" stop-color="#081B52" />
     </linearGradient>
-    <linearGradient id="anf-front" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="0" y2="240">
-      <stop offset="0" stop-color="#5FAFFF"/>
-      <stop offset="0.55" stop-color="#327CFF"/>
-      <stop offset="1" stop-color="#655EF4"/>
+    <linearGradient id="anf-right" gradientUnits="userSpaceOnUse" x1="238" y1="56.5" x2="286.76" y2="191.95">
+      <stop offset="0%" stop-color="#2367F9" />
+      <stop offset="44%" stop-color="#1740C3" />
+      <stop offset="79%" stop-color="#10297E" />
+      <stop offset="100%" stop-color="#081B52" />
+    </linearGradient>
+    <linearGradient id="anf-stripe" gradientUnits="userSpaceOnUse" x1="0" y1="125.98" x2="0" y2="184.3">
+      <stop offset="0%" stop-color="#82DFFF" />
+      <stop offset="100%" stop-color="#3FA7FF" />
     </linearGradient>
   </defs>
-  <g transform="translate(128 0) scale(1.8475208614068024 1.0666666666666667)">
-    <path fill="url(#anf-back)" d="M-60 60 0 0 20 20 -40 80 -40 200 -60 180Z"/>
-    <path fill="url(#anf-middle)" d="M-30 90 30 30 50 50 -10 110 -10 230 -30 210Z"/>
-    <path fill="url(#anf-front)" d="M0 120 60 60 60 110 0 170Z M0 190 60 130 60 180 0 240Z"/>
+  <g transform="translate(0 -1)">
+    <path fill="url(#anf-top)" fill-rule="evenodd" d="M25.15 49.07 128 12.05 230.85 49.07 128 86.1Z"/>
+    <path fill="url(#anf-left)" d="M118 92.5L18 56.5V209.5L118 245.5V214.9L41 187.18V95.38L118 123.1Z"/>
+    <path fill="url(#anf-right)" d="M138 92.5L238 56.5V139.7C238 128.102 228.598 122.085 217 126.26L215 126.98L215 95.38L138 123.1Z M138 214.9L217 186.46L217 217.06L138 245.5Z"/>
+    <path fill="url(#anf-stripe)" d="M41 125.98L118 153.7V184.3L41 156.58Z M138 153.7L217 125.26C228.598 121.085 238 127.102 238 138.7L238 209.5L215 217.78L215 167.58C215 161.505 210.075 158.353 204 160.54L138 184.3Z"/>
   </g>
 </svg>
