@@ -1,17 +1,17 @@
-# Core features
+# Feature overview {#core-features}
 
-Establish run identity before deciding which networks and APIs to allow. For managed secrets, give each site its own credential and response contract.
+Identify each sandbox run, then decide which networks and APIs it can reach. When a site needs a secret, the host injects credentials and checks the response.
 
 ## Define access
 
-| Control | When to use it |
+| Feature | When to use it |
 | --- | --- |
-| [Network policy](./network-policy.md) | Limit addresses, ranges and TCP ports and understand evaluation order |
-| [Domains and DNS](./domain.md) | Grant public, internal and subdomain access separately |
-| [API permissions](./api-policy.md) | Constrain methods and paths |
-| [HTTP/2 and gRPC](./protocols.md) | Check each multiplexed stream |
-| [Fixed egress](./exits.md) | Bind a source address or delegate a specific read |
-| [Inbound publishing](./inbound.md) | Let approved clients reach a sandbox service |
+| [Network policy](./network-policy.md) | Limit IP addresses, ranges and TCP ports and check rule order |
+| [Domains and DNS](./domain.md) | Grant access to public sites, internal sites and subdomains separately |
+| [API permissions](./api-policy.md) | Restrict request methods and paths |
+| [HTTP/2 and gRPC](./protocols.md) | Check each stream on a shared connection |
+| [Fixed egress](./exits.md) | Bind a source address or let the host send specific read requests |
+| [Inbound publishing](./inbound.md) | Let only approved clients reach a sandbox service |
 
 ## Keep secrets on the host
 

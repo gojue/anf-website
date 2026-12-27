@@ -1,6 +1,6 @@
 # Confirm that a policy has taken effect
 
-![Scheduler, Worker, policy controller and host traffic paths](/diagrams/agentnetfence-v2-architecture.svg)
+![Scheduler, Worker, policy controller and host traffic paths](/diagrams/agentnetfence-v2-architecture-en.svg)
 
 ## From creation to delivery
 

@@ -102,6 +102,27 @@ for (const [name, body] of html) {
     for (const section of ['features', 'architecture']) {
       assert.ok(header.includes('href="#anf-' + section + '"'), 'Missing homepage shortcut: ' + section)
     }
+  } else {
+    const path = name.replace(/^zh\//, '')
+    const section = path.split('/')[0]
+    const crumb = body.match(/<nav class="[^"]*\bdoc-intro\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+    const sectionHref = base + (zh ? 'zh/' : '') + section + '/'
+    assert.ok(crumb?.includes('href="' + sectionHref + '"'), 'Wrong section link: ' + name)
+    const source = (zh ? 'zh/' : 'en/') + path.replace(/\.html$/, '.md')
+    assert.ok(
+      body.includes('href="https://github.com/gojue/anf-website/edit/master/docs/' + source + '"'),
+      'Wrong article edit link: ' + name
+    )
+    assert.ok(
+      body.includes('id="VPSidebarNav"') && body.includes('pager-link'),
+      'Missing document navigation: ' + name
+    )
+    if (path === 'features/index.html') {
+      assert.ok(
+        body.includes('id="' + (zh ? '核心功能' : 'core-features') + '"'),
+        'Missing original feature anchor: ' + name
+      )
+    }
   }
   if (!/<h1\b/.test(body)) failures.add('Missing title: ' + name)
   for (const m of body.matchAll(/<(?:a|img|script|link)\b[^>]*?\s(?:href|src)="([^"]+)"/g))

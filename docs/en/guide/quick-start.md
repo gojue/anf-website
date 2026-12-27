@@ -2,7 +2,7 @@
 
 A documentation site and an admin console share one IP. Check that the agent can reach only the documentation site. This exercise needs no root privileges, secrets or running sandbox.
 
-## 1. Verify the Linux package
+## Verify the Linux package {#_1-verify-the-linux-package}
 
 Run `uname -m`. Download `SHA256SUMS` and **one** archive from the [latest release](https://github.com/gojue/AgentNetFence/releases/latest). Choose `linux-amd64` for `x86_64` or `linux-arm64` for `aarch64` and `arm64`. Place both files in an otherwise empty directory and run these commands there.
 
@@ -15,7 +15,7 @@ cd agentnetfence-*-linux-*/ &&
 
 Look for `OK` from the checksum tool. Find `vm-a` in `bindings` and check its `domains` list. The entry for `docs.example.test` has `internal` set to `true`. For macOS, start with a [source build](./installation.md).
 
-## 2. Change only the hostname
+## Change only the hostname {#_2-change-only-the-hostname}
 
 Run this loop from the extracted directory. Both requests use the same sandbox, destination, simulated DNS answer and path.
 
@@ -30,7 +30,7 @@ do
 done
 ```
 
-## 3. Read the decision field
+## Read the decision field {#_3-read-the-decision-field}
 
 | Hostname | Expected decision | Reason |
 | --- | --- | --- |

@@ -1,6 +1,7 @@
 <script setup>
 defineProps({ name: { type: String, required: true } })
 const icons = {
+  book: 'M12 6v15M2 4h6q4 0 4 3 0-3 4-3h6v14h-6q-4 0-4 3 0-3-4-3H2zM5 8h3m-3 3h3m8-3h3m-3 3h3',
   external: 'M5 19 19 5M6 5h13v13',
   left: 'M20 12H4m6-6-6 6 6 6',
   shield: 'M12 2.5l8 3v5.4c0 5-3.2 8.6-8 10.6-4.8-2-8-5.6-8-10.6V5.5zM8.5 12l2.4 2.4 4.7-5',

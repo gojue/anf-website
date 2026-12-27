@@ -1,0 +1,249 @@
+.doc-intro,
+.doc-intro a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.doc-intro {
+  position: relative;
+  color: var(--vp-c-text-3);
+  font-size: 14px;
+  line-height: 22px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.doc-intro a:last-child {
+  color: var(--doc-accent);
+  font-weight: 500;
+}
+.doc-intro a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.VPDoc .vp-doc {
+  color: var(--doc-body);
+  counter-reset: section;
+  line-height: 1.78;
+}
+.VPDoc .vp-doc :is(h1, h2, h3, h4, strong) {
+  color: var(--vp-c-text-1);
+}
+.VPDoc .vp-doc :is(p, li, h1, h2, h3) {
+  overflow-wrap: anywhere;
+}
+.VPDoc .vp-doc p {
+  line-height: 1.78;
+}
+.VPDoc .vp-doc h1 {
+  font-weight: 700;
+  font-size: clamp(30px, 5.25cqw, 42px);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  line-height: 1.28;
+  margin: 16px 0 14px;
+}
+.VPDoc .vp-doc h1 + p:not(:has(img)) {
+  font-size: clamp(16px, 2.2cqw, 17.5px);
+  line-height: 1.8;
+  margin-top: 0;
+  padding-bottom: 31px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  margin-bottom: 26px;
+  text-wrap: pretty;
+}
+.doc-intro.is-features + .main .vp-doc h1 + p {
+  text-wrap: balance;
+}
+
+/* Keep diagrams full-width. Intro artwork has a smaller footprint beside short titles. */
+.doc-intro::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  right: 0;
+  width: min(32cqw, 280px);
+  height: min(20cqw, 128px);
+  top: -14px;
+  background: url('/images/doc-sandbox.webp') center / auto 100% no-repeat;
+  mask-image: radial-gradient(ellipse 50% 51%, black 53%, transparent);
+  background-color: #92b6ef;
+  background-blend-mode: multiply;
+  filter: invert(1) hue-rotate(180deg) saturate(1.2);
+  mix-blend-mode: multiply;
+}
+.dark .doc-intro::after {
+  background-color: transparent;
+  filter: none;
+  mix-blend-mode: screen;
+}
+@container article (min-width: 540px) {
+  .VPDoc .vp-doc h1 {
+    padding-right: 30%;
+  }
+  .VPDoc .vp-doc h1 + p:not(:has(img)) {
+    padding-right: 32%;
+  }
+  .content-container:has(h1 + p):not(:has(h1 + p img)) .doc-intro::after {
+    top: -42px;
+    height: min(32cqw, 248px);
+    width: 38%;
+  }
+}
+@container article (max-width: 539px) {
+  .doc-intro {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .doc-intro:not(.is-features)::after {
+    display: none;
+  }
+  .doc-intro.is-features::after {
+    width: min(27cqw, 108px);
+    height: min(33cqw, 102px);
+    top: -12px;
+  }
+  .doc-intro.is-features + .main h1 {
+    padding-right: min(28cqw, 108px);
+  }
+  .VPDoc .vp-doc h1 + p:not(:has(img)) {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+  }
+}
+
+/* Number sections visually, leaving the Markdown heading text and deep links intact. */
+.VPDoc .vp-doc h2 {
+  counter-increment: section;
+  padding: 0 0 0 72px;
+  margin: 36px 0 18px;
+  border: 0;
+  font-size: clamp(21px, 3.2cqw, 24px);
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.VPDoc .vp-doc h2:first-of-type {
+  margin-top: 30px;
+}
+.VPDoc .vp-doc h2::before {
+  content: counter(section, decimal-leading-zero);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 58px;
+  color: var(--doc-accent);
+  font:
+    550 15px/34px Menlo,
+    monospace;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, var(--doc-accent), var(--vp-c-border)) right center/29px 1px
+    no-repeat;
+}
+.VPDoc .vp-doc .header-anchor {
+  top: 0;
+  font-size: 20px;
+  margin-left: -1em;
+}
+.VPDoc .vp-doc h1 .header-anchor {
+  top: 0.4em;
+}
+.VPDoc .vp-doc :is(p, li) a {
+  text-decoration: none;
+  color: var(--doc-accent);
+  font-weight: 530;
+}
+.VPDoc .vp-doc :is(p, li) a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.VPDoc .vp-doc li + li {
+  margin-top: 11px;
+}
+.VPDoc .vp-doc ul > li::marker {
+  color: var(--doc-accent);
+}
+.VPDoc .vp-doc ol {
+  list-style: none;
+  padding-left: 0;
+}
+.VPDoc .vp-doc ol > li {
+  position: relative;
+  padding-left: 36px;
+}
+.VPDoc .vp-doc ol > li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-brand-soft);
+  color: var(--doc-accent);
+  font-size: 12.5px;
+  line-height: 20px;
+  font-weight: 550;
+  text-align: center;
+  border-radius: 50%;
+}
+.VPDoc .vp-doc div[class*='language-'] {
+  margin: 20px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+}
+.VPDoc .vp-doc .custom-block,
+.VPDoc .vp-doc img[src*='/diagrams/'] {
+  border-radius: 12px;
+}
+.VPDoc .vp-doc img[src*='/diagrams/'] {
+  box-shadow: 0 0 0 1px var(--vp-c-divider);
+}
+@container article (max-width: 539px) {
+  .VPDoc .vp-doc h2 {
+    padding-left: 45px;
+  }
+  .VPDoc .vp-doc h2::before {
+    width: 36px;
+    background-size: 12px 1px;
+    font-size: 13px;
+    line-height: 30px;
+  }
+  .VPDoc .vp-doc ol > li {
+    padding-left: 31px;
+  }
+  .VPDoc .vp-doc pre code {
+    padding-inline: 14px;
+  }
+}
+@container article (min-width: 540px) {
+  .dark .doc-intro::before {
+    position: absolute;
+    pointer-events: none;
+    content: '';
+    top: -36px;
+    right: 0;
+    width: 46%;
+    height: min(30cqw, 220px);
+    background:
+      radial-gradient(1.2px at 9% 18%, #4a98fc, transparent),
+      radial-gradient(1.5px at 31% 29%, #6b9bff, transparent),
+      radial-gradient(1.4px at 16% 42%, #4187e0, transparent),
+      radial-gradient(1.6px at 92% 30%, #7bbaff, transparent),
+      radial-gradient(1.4px at 88% 65%, #477cff, transparent),
+      radial-gradient(1.4px at 19% 74%, #50aeff, transparent),
+      radial-gradient(ellipse closest-side at 60% 50%, #0c217044, transparent);
+  }
+}
+
+/* The diagrams use a white canvas. Keep their blue/teal/red semantics on the dark page. */
+.dark .VPDoc .vp-doc p:has(> img[src*='/diagrams/']) {
+  isolation: isolate;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  box-shadow: 0 0 0 1px var(--vp-c-divider);
+}
+.dark .VPDoc .vp-doc img[src*='/diagrams/'] {
+  filter: invert(1) hue-rotate(180deg) saturate(0.8);
+  mix-blend-mode: screen;
+  box-shadow: none;
+}

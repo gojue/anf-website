@@ -1,0 +1,159 @@
+/* Markdown tables have tabindex. Leave the interactive comparison table to its own component. */
+.VPDoc .vp-doc table[tabindex] {
+  --table-row: var(--vp-c-bg-elv);
+  --table-head: var(--vp-c-bg-soft);
+  --table-text: var(--vp-c-text-2);
+  --table-edge: var(--vp-c-divider);
+  display: table;
+  width: 100%;
+  background: var(--table-row);
+  border: 1px solid var(--table-edge);
+  border-radius: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  line-height: 1.6;
+}
+.dark .VPDoc .vp-doc table[tabindex] {
+  --table-row: linear-gradient(125deg, #08142d, #050d22 68%);
+  --table-head: #0b1d3d;
+  --table-text: #c3d1e6;
+  --table-edge: #203759;
+}
+.VPDoc .vp-doc table[tabindex] tr {
+  background: transparent;
+  border: 0;
+}
+.VPDoc .vp-doc table[tabindex] :is(th, td) {
+  border: 0;
+  padding: 11px 16px;
+  overflow-wrap: anywhere;
+}
+.VPDoc .vp-doc table[tabindex] th {
+  background: var(--table-head);
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  font-weight: 560;
+}
+.VPDoc .vp-doc table[tabindex] td {
+  height: 53px;
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--table-text);
+  font-size: 15.5px;
+  font-weight: 410;
+}
+.VPDoc .vp-doc table[tabindex] :is(td, th):where(:first-child) {
+  padding-left: 23px;
+}
+.VPDoc .vp-doc table[tabindex] :is(td, th):where(:last-child) {
+  padding-right: 23px;
+}
+@media (max-width: 639px) {
+  .VPDoc .vp-doc table[tabindex] tr :is(td, th) {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  /* Keep wide reference data horizontally scrollable within its own focusable table. */
+  .VPDoc .vp-doc table[tabindex]:has(th:nth-child(3), td code) {
+    display: block;
+    overflow-x: auto;
+  }
+  .VPDoc .vp-doc table[tabindex]:has(th:nth-child(3), td code) th {
+    min-width: min(10rem, 42vw);
+  }
+}
+
+/* Each row of the feature overview has a single Markdown link. Enlarge its hit area. */
+.doc-intro.is-features + .main .vp-doc table[tabindex] :is(th, td):first-child {
+  width: 30%;
+  min-width: 205px;
+  padding-right: 0;
+}
+.doc-intro.is-features + .main .vp-doc table[tabindex] :is(th, td):last-child {
+  padding-left: 0;
+  padding-right: 46px;
+}
+.doc-intro.is-features + .main tbody tr {
+  position: relative;
+  transition: background-color 0.15s;
+}
+.doc-intro.is-features + .main tbody tr:is(:hover, :focus-within) {
+  background: var(--vp-c-brand-soft);
+}
+.doc-intro.is-features + .main td a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 530;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+.doc-intro.is-features + .main td a::before {
+  content: '';
+  width: 19px;
+  height: 19px;
+  flex: none;
+  background: currentColor;
+  mask: var(--symbol) center / contain no-repeat;
+}
+.doc-intro.is-features + .main td a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--vp-c-text-3);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E")
+    right 18px center / 16px no-repeat;
+}
+.doc-intro.is-features + .main a[href$='/network-policy.html'] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM5 16v-4h14v4m-7-4V8'/%3E%3C/svg%3E");
+}
+.doc-intro.is-features + .main a[href$='/domain.html'] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E");
+}
+.doc-intro.is-features + .main a[href$='/api-policy.html'] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 3H7q-2 0-2 2v5q0 2-2 2 2 0 2 2v5q0 2 2 2h1M16 3h1q2 0 2 2v5q0 2 2 2-2 0-2 2v5q0 2-2 2h-1'/%3E%3C/svg%3E");
+}
+.doc-intro.is-features + .main a[href$='/protocols.html'] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='12' cy='4' r='2.5'/%3E%3Ccircle cx='4' cy='12' r='2.5'/%3E%3Ccircle cx='20' cy='12' r='2.5'/%3E%3Ccircle cx='12' cy='20' r='2.5'/%3E%3Cpath d='m6 10 4-4m4 12 4-4M6 12h12'/%3E%3C/svg%3E");
+}
+.doc-intro.is-features + .main a[href$='/exits.html'] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6' cy='19' r='3'/%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Cpath d='M9 19h9a3.5 3.5 0 0 0 0-7H6a3.5 3.5 0 0 1 0-7h9'/%3E%3C/svg%3E");
+}
+.doc-intro.is-features + .main a[href$='/inbound.html'] {
+  --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v14M5 9l7 7 7-7M3 21h18'/%3E%3C/svg%3E");
+}
+@media (max-width: 639px) {
+  .doc-intro.is-features + .main table[tabindex],
+  .doc-intro.is-features + .main table[tabindex] :is(tbody, tr) {
+    display: block;
+  }
+  .doc-intro.is-features + .main table[tabindex] thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .doc-intro.is-features + .main .vp-doc table[tabindex] tr td:is(:first-child, :last-child) {
+    display: block;
+    padding: 0;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    border: 0;
+  }
+  .doc-intro.is-features + .main tbody tr {
+    padding: 14px 36px 14px 15px;
+  }
+  .doc-intro.is-features + .main tbody tr + tr {
+    border-top: 1px solid var(--vp-c-divider);
+  }
+  .doc-intro.is-features + .main td a {
+    gap: 10px;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .doc-intro.is-features + .main .vp-doc table[tabindex] tr td:last-child {
+    padding-left: 29px;
+  }
+}

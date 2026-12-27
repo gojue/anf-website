@@ -2,7 +2,7 @@
 
 文档站和管理后台共用一个 IP，Agent 只能访问文档站。用两个离线请求验证这个结果，全程无需 root、真实密钥或运行中的沙箱。
 
-## 1. 下载并校验
+## 下载并校验 {#_1-下载并校验}
 
 在 Linux 上运行 `uname -m`。从[最新正式版](https://github.com/gojue/AgentNetFence/releases/latest)下载 `SHA256SUMS` 和一个压缩包，`x86_64` 选 `linux-amd64`，`aarch64` 或 `arm64` 选 `linux-arm64`。把这两个文件放到同一个空目录，进入该目录后执行以下命令。
 
@@ -15,7 +15,7 @@ cd agentnetfence-*-linux-*/ &&
 
 校验结果应显示 `OK`。在输出的 `bindings` 中找到 `vm-a`，查看 `domains` 列表。文档站 `docs.example.test` 的 `internal` 值为 `true`。使用 macOS 或源码时可从[本地构建](./installation.md)开始。
 
-## 2. 只改变域名
+## 只改变域名 {#_2-只改变域名}
 
 在解压后的目录运行。两个请求使用同一沙箱、同一目标端口、同一模拟 DNS 结果与同一路径。
 
@@ -30,7 +30,7 @@ do
 done
 ```
 
-## 3. 查看 decision
+## 查看 decision {#_3-查看-decision}
 
 | 域名 | 预期判定 | 原因 |
 | --- | --- | --- |

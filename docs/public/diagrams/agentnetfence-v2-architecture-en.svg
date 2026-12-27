@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="964" viewBox="0 0 1440 964" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">E2B and AgentNetFence sandbox networking v2</title>
+  <desc id="desc">E2B selects a host and submits an operation to anf-policy. On each Linux host, the Worker registers the run with anf over a local Unix socket. Each host uses its own node certificate to fetch its snapshot and send receipts. The host enforces policy on traffic from a dedicated TAP and forwards only authorized connections. To move a sandbox, the controller checks that the previous host has released it and waits for the old lease and clock margin to expire before granting the new run its current permissions.</desc>
+  <defs>
+    <marker id="control" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto">
+      <path d="M1 1 15 8 1 15Z" fill="#2459b0"/>
+    </marker>
+    <marker id="traffic" markerUnits="userSpaceOnUse" markerWidth="19" markerHeight="18" refX="17" refY="9" orient="auto">
+      <path d="M1 1 18 9 1 17Z" fill="#007a67"/>
+    </marker>
+    <style>
+      text { font-family: Arial, "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #10283e; font-size: 23px }
+      .title { font-size: 32px; font-weight: 700 }
+      .heading { font-size: 27px; font-weight: 700 }
+      .lead { font-size: 23px; font-weight: 700 }
+      .small { font-size: 20px }
+      .note { fill: #425b70 }
+      .blue { fill: #204f9f }
+      .teal { fill: #006e5e }
+      .white { fill: #fff }
+      .pale { fill: #d5e6f2 }
+      .mid { text-anchor: middle }
+      .ctrl { fill: none; stroke: #2459b0; stroke-width: 3; stroke-dasharray: 8 8; marker-end: url(#control) }
+      .data { fill: none; stroke: #007a67; stroke-width: 5; marker-end: url(#traffic) }
+      .icon { fill: none; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1438" height="962" rx="24" fill="#f7fafc" stroke="#d7e3ed" stroke-width="2"/>
+  <g id="legend">
+    <text x="46" y="63" class="title">Sandbox networks · E2B + AgentNetFence</text>
+    <rect x="742" y="28" width="61" height="42" rx="11" fill="#dceaff"/>
+    <text x="772" y="57" class="lead mid blue">v2</text>
+    <path d="M1000 49h61" class="ctrl"/>
+    <text x="1077" y="57" class="blue">Control</text>
+    <path d="M1224 49h61" class="data"/>
+    <text x="1303" y="57" class="teal">Traffic</text>
+  </g>
+
+  <!-- Management plane. The scheduler supplies policy references. -->
+  <g id="scheduler">
+    <rect x="47" y="104" width="427" height="160" rx="18" fill="#eaf2fe" stroke="#adc9ee" stroke-width="2"/>
+    <g class="icon" stroke="#2459b0" transform="translate(69 138)">
+      <path d="M48 32V50M11 67V50H85V67M48 50V67" stroke-width="3.5"/>
+      <rect x="21" y="0" width="54" height="34" rx="6" fill="#fff"/>
+      <path d="M31 11H65M31 22H47" stroke-width="4"/>
+      <rect x="0" y="66" width="22" height="22" rx="5" fill="#fff"/>
+      <rect x="37" y="66" width="22" height="22" rx="5" fill="#2459b0"/>
+      <rect x="74" y="66" width="22" height="22" rx="5" fill="#fff"/>
+      <path d="m42 77 4 4 8-9" stroke="#fff"/>
+    </g>
+    <text x="191" y="150" class="heading blue">E2B scheduler</text>
+    <text x="191" y="194">Select host, assign run ID</text>
+    <text x="191" y="230" class="note small" style="font-size:18px">Create, pause, resume, destroy</text>
+  </g>
+  <g id="operations">
+    <text x="660" y="132" class="mid blue small">Operations, proofs and queries</text>
+    <path d="M476 151H843" class="ctrl"/>
+    <text x="660" y="190" class="mid blue lead">Scheduler mTLS</text>
+    <path d="M844 213H477" class="ctrl"/>
+    <text x="660" y="249" class="mid blue small">Acceptance and operation status</text>
+  </g>
+  <g id="controller">
+    <rect x="846" y="104" width="547" height="160" rx="18" fill="#eaf2fe" stroke="#adc9ee" stroke-width="2"/>
+    <g class="icon" transform="translate(876 137)" stroke="#2459b0">
+      <path d="M0 14h64v78H0Z" fill="#c3dcff"/>
+      <path d="M11 1h52l16 16v64H11Z" fill="#fff"/>
+      <path d="M63 2v16h15M24 22h22M24 36h36M24 50h25M24 64h18"/>
+      <circle cx="73" cy="68" r="23" fill="#2459b0"/>
+      <path d="m61 68 8 8 16-18" stroke="#fff" stroke-width="4"/>
+    </g>
+    <text x="1000" y="150" class="heading blue">anf-policy · Control plane</text>
+    <text x="1000" y="194">Check owner, load approved policy</text>
+    <text x="1000" y="230" class="note small">Issue node grants, log lease limits</text>
+  </g>
+
+  <!-- The host boundary applies independently to every worker node. -->
+  <rect x="34" y="378" width="1142" height="416" rx="20" fill="#edf4f9" stroke="#b4cbdc" stroke-width="2"/>
+  <rect x="304" y="358" width="434" height="40" rx="9" fill="#edf4f9"/>
+  <text x="521" y="386" class="mid lead">One deployment per Linux host</text>
+  <g id="remote-management">
+    <path d="M154 265V422" class="ctrl"/>
+    <text x="179" y="320" class="blue">Assign task</text>
+    <path d="M864 423V267" class="ctrl"/>
+    <text x="543" y="304" class="small blue">Policy<tspan x="658">GET /v2/current</tspan></text>
+    <text x="543" y="343" class="small blue">Receipts<tspan x="658">POST /v2/receipts</tspan></text>
+    <text x="990" y="319" class="mid blue lead">Node mTLS</text>
+    <path d="M1117 266V422" class="ctrl"/>
+    <text x="1141" y="303" class="blue">Full node snapshot</text>
+    <text x="1141" y="339" class="note small">Scoped by node certificate</text>
+  </g>
+  <g id="worker">
+    <rect x="62" y="425" width="394" height="126" rx="14" fill="#fff" stroke="#b4cbdc" stroke-width="2"/>
+    <g class="icon" transform="translate(86 455)" stroke="#2459b0">
+      <rect width="72" height="27" rx="5" fill="#eaf2fe"/>
+      <rect y="37" width="72" height="27" rx="5" fill="#eaf2fe"/>
+      <path d="M12 14h24m-24 37h24"/>
+      <circle cx="58" cy="14" r="3" fill="#2459b0"/>
+      <circle cx="58" cy="51" r="3" fill="#2459b0"/>
+    </g>
+    <text x="187" y="479" class="heading">E2B Worker</text>
+    <text x="187" y="519" class="note small">VMM, snapshots and TAP</text>
+    <path d="M154 552V634" class="ctrl"/>
+    <text x="179" y="601" class="blue small">Start, pause or stop the VMM</text>
+    <path d="M458 488H753" class="ctrl"/>
+    <text x="606" y="467" class="blue mid">Local Unix socket</text>
+    <text x="606" y="525" class="blue mid small">Register run · Isolate · Detach</text>
+  </g>
+  <g id="guest">
+    <rect x="62" y="637" width="394" height="128" rx="14" fill="#fff" stroke="#8ccdc1" stroke-width="2"/>
+    <g class="icon" transform="translate(85 672)" stroke="#007a67">
+      <rect width="75" height="58" rx="6" fill="#e0f5f0"/>
+      <path d="M0 14h75M15 26l11 10-11 10m20-1h17M9 7h1m8 0h1"/>
+    </g>
+    <text x="187" y="689" class="heading" style="font-size:25px">Firecracker sandbox</text>
+    <text x="187" y="729" class="note small">Outbound app requests</text>
+    <path d="M458 701H753" class="data"/>
+    <text x="606" y="679" class="teal mid lead">Dedicated TAP</text>
+    <text x="606" y="742" class="teal mid small">Transparent TCP proxy</text>
+  </g>
+
+  <!-- anf handles both management and egress locally. -->
+  <g id="enforcer">
+    <rect x="756" y="425" width="392" height="340" rx="16" fill="#102c42"/>
+    <g class="icon" transform="translate(785 453)" stroke="#75e2ca">
+      <path d="m30 0 29 11v19q0 25-29 38Q1 55 1 30V11Z" fill="#144656"/>
+      <path d="m16 32 10 10 20-23" stroke-width="5"/>
+    </g>
+    <text x="867" y="482" class="heading white">anf · Host agent</text>
+    <text x="867" y="516" class="small pale">Verify process and ingress</text>
+    <text x="785" y="569" class="white small">Apply per-run policy, send receipts</text>
+    <path d="M785 600H1119" stroke="#426075" stroke-width="2"/>
+    <text x="785" y="645" class="lead" style="fill:#75e2ca">Egress · Deny by default</text>
+    <text x="785" y="690" class="white small">Deny rules, then L4, then domain</text>
+    <text x="785" y="732" class="pale small">Log the reason for each denial</text>
+  </g>
+  <g id="destination">
+    <path d="M1150 701H1272" class="data"/>
+    <text x="1211" y="679" class="teal mid small">Allow</text>
+    <g class="icon" transform="translate(1333 701)" stroke="#007a67">
+      <circle r="43" fill="#e0f5f0"/>
+      <ellipse rx="20" ry="43"/>
+      <path d="M-43 0h86M-36-23q36 11 72 0m-72 46q36-11 72 0"/>
+    </g>
+    <text x="1333" y="785" class="mid teal lead">Destination</text>
+  </g>
+
+  <!-- Normal controlled resume. No business connection crosses nodes. -->
+  <g id="handoff">
+    <path d="M46 830H1394" stroke="#c8d8e5" stroke-width="2"/>
+    <text x="47" y="882" class="heading">Host change</text>
+    <text x="47" y="922" class="small note">Same sandbox_id</text>
+    <path d="M254 858V928" stroke="#c8d8e5" stroke-width="2"/>
+    <text x="300" y="881" class="lead blue">Host A isolates the run</text>
+    <text x="300" y="922" class="small note">Drain, snapshot, stop, detach</text>
+    <path d="M593 893h50m-12-11 12 11-12 11" class="icon" stroke="#69839c"/>
+    <text x="687" y="881" class="lead blue">Controller verifies release</text>
+    <text x="687" y="922" class="small note">Wait for lease expiry + margin</text>
+    <path d="M992 893h50m-12-11 12 11-12 11" class="icon" stroke="#69839c"/>
+    <text x="1081" y="881" class="lead teal">Host B requests a grant</text>
+    <text x="1081" y="922" class="small note">New run_id, receipt, final checks</text>
+  </g>
+</svg>

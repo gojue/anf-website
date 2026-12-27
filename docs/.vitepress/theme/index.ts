@@ -2,15 +2,18 @@ import DefaultTheme from 'vitepress/theme'
 import { inBrowser, useData, type Theme } from 'vitepress'
 import { themeKey } from '../appearance'
 import ComparisonTable from './components/comparison/ComparisonTable.vue'
-import { h, onBeforeUnmount, watch } from 'vue'
+import { onBeforeUnmount, watch } from 'vue'
 import SiteMenus from './components/SiteMenus.vue'
-import HeaderControls from './components/HeaderControls.vue'
+import SiteLayout from './components/SiteLayout.vue'
 import './styles/docs.css'
 import './styles/navigation.css'
+import './styles/sidebar.css'
+import './styles/article.css'
+import './styles/doc-tables.css'
 
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout, null, { 'nav-bar-content-after': () => h(HeaderControls) }),
+  Layout: SiteLayout,
   setup() {
     const { isDark } = useData()
     if (!inBrowser) {

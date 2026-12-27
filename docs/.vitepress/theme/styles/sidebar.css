@@ -1,0 +1,159 @@
+.Layout .VPSidebar {
+  --branch: #bbd2ef;
+  --selection: linear-gradient(90deg, #d1e7ff, #e1efff);
+  --marker: linear-gradient(#2375da, #1153b7);
+  padding: 20px 20px 32px 12px;
+  background: linear-gradient(#eaf3ff, #f2f7ff);
+  border-right: 1px solid var(--vp-c-divider);
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-border) transparent;
+}
+.dark .VPSidebar {
+  --branch: #203959;
+  --selection: linear-gradient(90deg, #123668, #0b254f 58%, #0a1e41);
+  --marker: linear-gradient(#a9f6ff, #4ab4ff);
+  background: linear-gradient(#06112a, #040c21 42%, #03091c);
+}
+@media (min-width: 960px) {
+  .Layout .VPSidebar {
+    top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px));
+    width: var(--doc-sidebar);
+    padding-top: 24px;
+    padding-left: calc(var(--doc-gutter) - 14px);
+  }
+  .VPSidebar .curtain {
+    display: none;
+  }
+}
+#VPSidebarNav .group,
+#VPSidebarNav .level-0 {
+  padding: 0;
+  width: 100%;
+  border: 0;
+}
+#VPSidebarNav .item {
+  align-items: center;
+  border-radius: 8px;
+}
+#VPSidebarNav .text {
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: 440;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+/* Top-level links such as FAQ share an anonymous group in VitePress. */
+#VPSidebarNav .collapsible > .item,
+#VPSidebarNav .level-0:not(.collapsible) .link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-left: 14px;
+}
+#VPSidebarNav .collapsible > .item .text,
+#VPSidebarNav .level-0:not(.collapsible) .text {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+#VPSidebarNav .caret {
+  margin-right: 1px;
+  color: var(--vp-c-text-3);
+}
+#VPSidebarNav .caret-icon {
+  font-size: 16px;
+}
+#VPSidebarNav .collapsible > .items {
+  margin: 1px 0 13px 23px;
+  border-left: 1px solid var(--branch);
+}
+#VPSidebarNav .collapsible .link {
+  min-height: 36px;
+  padding: 5px 6px 5px 22px;
+}
+#VPSidebarNav .collapsible .items .item {
+  border-radius: 0 8px 8px 0;
+}
+#VPSidebarNav .item:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+#VPSidebarNav :is(.item, .caret, .link):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+#VPSidebarNav .collapsible .is-active {
+  margin-bottom: 4px;
+}
+#VPSidebarNav .is-active > .item {
+  background: var(--selection);
+  box-shadow: inset 0 0 0 1px #367ee326;
+}
+#VPSidebarNav .is-active > .item > .indicator {
+  inset: 3px auto 3px -2px;
+  width: 3px;
+  background: var(--marker);
+  box-shadow: 0 0 13px #36baff80;
+}
+#VPSidebarNav .is-active .text {
+  font-weight: 600;
+}
+#VPSidebarNav .is-active .text,
+#VPSidebarNav .item:hover .text,
+#VPSidebarNav .has-active > .item .caret {
+  color: var(--vp-c-brand-1);
+}
+@media (max-width: 959px), (pointer: coarse) {
+  #VPSidebarNav .collapsible .link {
+    min-height: 44px;
+  }
+}
+
+/* One 24 × 24 mask per section, keyed by path so order and locale do not matter. */
+.VPSidebar .level-0:has([href$='/guide/']) {
+  --icon-y: 0%;
+}
+.VPSidebar .level-0:has([href$='/scenarios/']) {
+  --icon-y: 10%;
+}
+.VPSidebar .level-0:has([href$='/features/']) {
+  --icon-y: 20%;
+}
+.VPSidebar .level-0:has([href$='/architecture/']) {
+  --icon-y: 30%;
+}
+.VPSidebar .level-0:has([href$='/comparisons/']) {
+  --icon-y: 40%;
+}
+.VPSidebar .level-0:has([href$='/deployment/']) {
+  --icon-y: 50%;
+}
+.VPSidebar .level-0:has([href$='/operations/']) {
+  --icon-y: 60%;
+}
+.VPSidebar .level-0:has([href$='/reference/']) {
+  --icon-y: 70%;
+}
+.VPSidebar .level-0:has([href$='/verification/']) {
+  --icon-y: 80%;
+}
+.VPSidebar .link[href$='/faq/'] {
+  --icon-y: 90%;
+}
+.VPSidebar .link[href$='/community/'] {
+  --icon-y: 100%;
+}
+#VPSidebarNav .collapsible > .item::before,
+#VPSidebarNav .level-0:not(.collapsible) .link::before {
+  content: '';
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin-right: 12px;
+  background-color: var(--vp-c-text-3);
+  mask: url('./sidebar-icons.svg') 0 var(--icon-y, 0%) / 100% auto no-repeat;
+}
+#VPSidebarNav .has-active > .item::before,
+#VPSidebarNav .is-active .link::before,
+#VPSidebarNav .item:hover::before {
+  background-color: var(--vp-c-brand-1);
+}
