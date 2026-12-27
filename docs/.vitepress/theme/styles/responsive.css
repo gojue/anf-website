@@ -6,12 +6,6 @@
 #anf select {
   cursor: pointer;
 }
-#anf .hero {
-  background: radial-gradient(ellipse at center, #082967, var(--base) 65%);
-}
-:root:not(.dark) #anf .hero {
-  background: radial-gradient(ellipse at center, #bedcff, var(--base) 65%);
-}
 #anf .motion {
   z-index: 1;
 }
@@ -174,9 +168,6 @@
   }
   #anf .stage-names {
     font-size: 10px;
-  }
-  #anf .hero-actions {
-    top: 85%;
   }
   #anf.english .hero-actions .primary i {
     display: none;

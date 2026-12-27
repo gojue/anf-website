@@ -24,9 +24,12 @@ const playing = defineModel({ type: Boolean })
       <a class="primary" href="#anf-start">{{ t('快速开始', 'Quick start') }}<Icon name="external" /></a>
       <a href="#anf-architecture">{{ t('查看架构', 'How it works') }}</a>
       <!-- Keep VitePress from jumping straight to the anchor before the animation. -->
-      <a class="vp-raw" href="#anf-video" @click.exact.prevent="emit('watchVideo')">
-        <Icon name="play" />{{ t('观看视频', 'Watch video') }}
+      <a class="vp-raw video-link" href="#anf-video" @click.exact.prevent="emit('watchVideo')">
+        <Icon name="playCircle" />{{ t('观看视频', 'Watch video') }}
       </a>
     </div>
+    <a class="explore" href="#anf-features"
+      >{{ t('探索安全能力', 'Explore protection') }}<Icon name="down"
+    /></a>
   </div>
 </template>

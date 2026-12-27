@@ -49,15 +49,13 @@ function guard(g, px, py, r, bad, a, flash, ink) {
   g.stroke()
   g.restore()
 }
-export function drawFlow(g, p, box, layout, light) {
+export function drawFlow(g, p, box, layout, light, start, startY) {
   const { u, bad, side } = p
   const { W, H, x, y, S, siteX, siteY, orb } = layout
   // A denied route terminates at the moving glass edge.
   const gate = box.top[side === 1 ? 1 : 3][0] * S + x
   const end = side > 0 ? W - siteX : siteX
-  const Y = y + 0.115 * S
-  const start = x + (p.dx + sin(p.body) * 0.081) * S
-  const startY = y + (p.dy + 0.058) * S
+  const Y = y + 0.137 * S
   const palette = light ? daylight : night
   const line = bad ? palette.denied : palette.request
   const ice = palette.response
@@ -71,7 +69,7 @@ export function drawFlow(g, p, box, layout, light) {
   const point = (q) => {
     if (q <= 1) {
       const k = clamp(q)
-      return [mix(start, gate, k), mix(startY, Y, k * k * (3 - 2 * k)) + 0.052 * S * sin(PI * k)]
+      return [mix(start, gate, k), mix(startY, Y, k * k * (3 - 2 * k)) + 0.046 * S * sin(PI * k)]
     }
     const k = clamp(q - 1)
     return [mix(gate, end, k), mix(Y, siteY, k * k * (3 - 2 * k)) - 0.027 * S * sin(PI * k)]

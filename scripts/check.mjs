@@ -165,8 +165,18 @@ for (const file of ['index.html', 'zh/index.html']) {
       hero.includes(file.startsWith('zh/') ? '观看视频' : 'Watch video'),
     'Missing hero video shortcut: ' + file
   )
-  for (const name of ['admin.example.test', 'docs.example.test']) {
-    assert.ok(hero.includes('>' + name + '<'), file + ' missing ' + name)
+  for (const id of ['anf-features', 'anf-start', 'anf-architecture']) {
+    assert.ok(hero.includes('href="#' + id + '"'), file + ' missing hero shortcut ' + id)
+  }
+  const zh = file.startsWith('zh/')
+  for (const [name, result] of [
+    ['admin.example.test', zh ? '已拦截' : 'Blocked'],
+    ['docs.example.test', zh ? '已放行' : 'Allowed']
+  ]) {
+    const button = hero
+      .match(/<button\b[^>]*>[\s\S]*?<\/button>/g)
+      ?.find((tag) => tag.includes('>' + name + '<'))
+    assert.ok(button?.includes(result), file + ' missing policy result for ' + name)
     assert.ok(!hero.includes('href="https://' + name), 'The simulation must stay local')
   }
 }

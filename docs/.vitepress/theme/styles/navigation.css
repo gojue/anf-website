@@ -8,14 +8,113 @@
 .anf-home .VPHome {
   margin-bottom: 0;
 }
-.anf-home .VPNavBar:not(.top) {
+.anf-home .VPNavBar:not(.top),
+.VPNav .VPNavBar.has-sidebar {
   background-color: var(--vp-nav-bg-color);
 }
+/* Keep the header in one row above the document sidebar, including on wide screens. */
 @media (min-width: 960px) {
-  /* Align the search field with the documentation sidebar, accounting for the page gutter. */
-  .anf-home .VPNavBar .container > .title {
+  .Layout .VPNav .VPNavBar .wrapper {
+    padding-inline: clamp(32px, 15vw - 148px, 68px);
+  }
+  .VPNav .VPNavBar .wrapper .container {
+    max-width: 1892px;
+  }
+  .VPNav .VPNavBar .container > .title {
+    position: static;
     width: calc(var(--vp-sidebar-width) - 32px);
-    padding-right: 32px;
+    padding-inline: 0 32px;
+  }
+  .VPNav .VPNavBar.has-sidebar .content,
+  .VPNav .VPNavBar.has-sidebar .divider {
+    padding-inline: 0;
+  }
+  .VPNav .VPNavBarTitle.has-sidebar .title {
+    border-bottom-color: transparent;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --vp-nav-height: 80px;
+  }
+  .VPNav .VPNavBar .divider-line {
+    background: var(--vp-c-divider);
+  }
+  .VPNav .VPNavBar .container > .title {
+    width: auto;
+    padding-right: clamp(24px, 13vw - 130px, 56px);
+  }
+  .VPNav .VPNavBarTitle .title {
+    font-size: 21.5px;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+  .VPNav .VPNavBarTitle .logo {
+    height: 34px;
+    margin-right: 10px;
+  }
+  .VPNav .VPNavBarMenu {
+    order: -1;
+    margin-right: auto;
+  }
+  .VPNav .anf-menus {
+    font-size: 15px;
+  }
+  .VPNav .anf-sections {
+    gap: 13px;
+  }
+  .VPNav .anf-menus .anf-heading a {
+    height: 44px;
+    font-weight: 540;
+  }
+  .VPNav .anf-menus .anf-toggle {
+    height: 44px;
+  }
+  .VPNav .VPNavBarSearch {
+    flex: none;
+    padding-left: 16px;
+  }
+  .VPNav .DocSearch-Button {
+    width: 179px;
+    height: 36px;
+    justify-content: space-between;
+    background-color: var(--vp-c-default-soft);
+  }
+  .VPNav .DocSearch-Button:not(:hover) {
+    border-color: var(--vp-c-border);
+  }
+  .VPNav .VPNavBar .anf-appearance {
+    margin-left: 8px;
+  }
+  .VPNav .VPNavBar .VPNavBarExtra {
+    display: none;
+  }
+  .VPNav .VPNavBar .VPNavBarSocialLinks {
+    display: flex;
+    order: 1;
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 0 16px;
+  }
+  .VPNav .VPNavBarSocialLinks::before {
+    content: '';
+    width: 1px;
+    height: 17px;
+    background: var(--vp-c-divider);
+  }
+  .VPNav .VPSocialLink[aria-label='github'] {
+    gap: 8px;
+    width: auto;
+    height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+  }
+  .VPNav .VPSocialLink[aria-label='github']::after {
+    content: 'GitHub ↗';
+  }
+  .VPNav .VPSocialLink[aria-label='github']:hover {
+    color: var(--vp-c-brand-1);
   }
 }
 #anf main [id^='anf-'] {

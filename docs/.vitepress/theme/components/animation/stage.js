@@ -3,9 +3,11 @@ import { buildRobot } from './bot.js'
 import { makeSky } from './sky.js'
 import { drawFlow } from './flow.js'
 import { glass } from './glass.js'
+import { halo } from './common.js'
 
-// Anchor the track to the actual icon, independent of domain text and font metrics.
-export function sceneLayout(bounds, icon) {
+// The two site buttons are mirrored. The route meets their inner edges on desktop
+// and the top of the cards below the sandbox on narrow layouts.
+export function sceneLayout(bounds, card) {
   const { width: W, height: H } = bounds
   const small = W / H < 1.3
   return {
@@ -13,13 +15,16 @@ export function sceneLayout(bounds, icon) {
     H,
     small,
     x: W / 2,
-    y: small ? W * 0.51 : H * 0.4315,
-    S: W * (small ? 0.474 : 0.299),
-    siteX: icon.left - bounds.left + icon.width / 2,
-    siteY: icon.top - bounds.top + icon.height / 2,
-    orb: icon.width / 2
+    y: small ? W * 0.614 : H * 0.429,
+    S: W * (small ? 0.525 : 0.296),
+    siteX: card.left - bounds.left + card.width * (small ? 0.32 : 0.93),
+    siteY: card.top - bounds.top + card.height * (small ? 0.12 : 0.5),
+    orb: card.height * 0.34
   }
 }
+
+const robotScale = 1.44
+const robotOffset = 0.06
 
 export function makeStage(makeCanvas) {
   const bot = buildRobot(makeCanvas),
@@ -38,13 +43,22 @@ export function makeStage(makeCanvas) {
     g.scale(S, S)
     const box = glass(g, time, light)
     box.front()
-    g.save()
-    g.translate(p.dx, p.dy)
-    bot(g, 1, p, Math.min(590, S * dpr * 1.23))
+    if (!light) {
+      g.save()
+      g.globalCompositeOperation = 'lighter'
+      halo(g, -0.135, -0.135, 0.42, '#6938fd', 0.5)
+      halo(g, 0.168, 0.03, 0.47, '#1b4ef2', 0.42)
+      halo(g, 0, 0.274, 0.39, '#2869f8', 0.55, 0.4)
+      halo(g, 0, 0.3, 0.19, '#69deff', 0.76, 0.25)
+      g.restore()
+    }
+    g.translate(p.dx, p.dy + robotOffset)
+    const [cx, cy] = bot(g, robotScale, p, Math.min(490, S * dpr))
     g.restore()
-    box.tag()
-    g.restore()
-    drawFlow(g, p, box, layout, light)
+    // Project the chest light through the same transform as the robot.
+    const chestX = x + (p.dx + cx) * S
+    const chestY = y + (p.dy + robotOffset + cy) * S
+    drawFlow(g, p, box, layout, light, chestX, chestY)
     g.restore()
     return p
   }

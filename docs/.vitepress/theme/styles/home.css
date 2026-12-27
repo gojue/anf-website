@@ -104,7 +104,10 @@
 #anf .hero {
   isolation: isolate;
   position: relative;
-  aspect-ratio: 1672/941;
+  width: 100%;
+  aspect-ratio: 8/5;
+  min-height: 510px;
+  container-type: inline-size;
   background: var(--base);
   max-width: 2090px;
   margin: auto;
@@ -113,7 +116,8 @@
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: 90.22%;
+  mask-image: linear-gradient(#000 84%, transparent);
   z-index: -1;
   display: block;
 }
@@ -141,49 +145,53 @@
   align-items: center;
   justify-content: space-between;
   position: absolute;
-  top: 38.25%;
-  left: 4.4%;
-  right: 4.4%;
+  top: 34.45%;
+  left: 6.1%;
+  right: 6.1%;
   transform: translateY(-50%);
-  font-size: min(6.12cqw, 128px);
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: 0.042em;
-  color: white;
+  font-size: 5.76cqw;
+  line-height: 1.19;
+  font-weight: 700;
+  letter-spacing: 0.013em;
+  color: var(--title);
   pointer-events: none;
   white-space: nowrap;
-  -webkit-text-stroke: 0.026em;
+  -webkit-text-stroke: 0.023em;
 }
 #anf h1 > span:first-child {
   position: relative;
 }
 #anf .comma {
   position: absolute;
-  left: 100%;
+  left: 99%;
   top: 0;
 }
-#anf h1 > span:last-child {
+#anf .hero h1 > span:last-child {
   color: #a5e6ff;
-  letter-spacing: 0.079em;
+  letter-spacing: 0.049em;
+  background: linear-gradient(165deg, #d4f3ff, #6dd6ff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.017em #9be1ff;
 }
 #anf .promise {
   position: absolute;
-  top: 78.95%;
+  top: 74%;
   left: 50%;
-  transform: translate(-49%, -50%);
-  font-size: min(1.88cqw, 39px);
-  font-weight: 600;
+  transform: translate(-50%, -50%);
+  font-size: clamp(16px, 1.67cqw, 33px);
+  font-weight: 510;
   white-space: nowrap;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.012em;
 }
 #anf .hero-actions {
   position: absolute;
-  inset: 85.25% 0 auto;
+  inset: 79.33% 0 auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: min(2.21cqw, 46px);
-  font-size: clamp(13px, 1.48cqw, 31px);
+  gap: 1.32cqw;
+  font-size: clamp(14px, 1.18cqw, 22px);
 }
 #anf .primary {
   display: inline-flex;
@@ -199,22 +207,35 @@
   white-space: nowrap;
 }
 #anf .hero-actions a {
-  min-height: 0;
-  width: 13.9%;
-  height: min(3.95cqw, 83px);
-  font-weight: 650;
+  min-height: 44px;
+  height: 3.75cqw;
+  font-weight: 550;
   justify-content: center;
-  border: 1.5px solid #a4e8ff;
-  border-radius: min(0.78cqw, 16px);
-  padding: 0;
+  border: 1px solid #84b8eea1;
+  border-radius: clamp(7px, 0.7cqw, 14px);
+  padding: 0 2cqw;
+  min-width: 10.76cqw;
   white-space: nowrap;
+  background: #7fbdff0b;
+  gap: 0.59em;
 }
 #anf .hero-actions .primary {
-  width: 15%;
+  min-width: 11.67cqw;
+  font-weight: 620;
   border: 0;
+  background: linear-gradient(110deg, #a5edff, #6fd3ff);
+  box-shadow: 0 6px 26px #16aeff29;
 }
-#anf .hero-actions .primary i {
-  width: 0.88em;
+#anf .hero-actions .video-link {
+  min-width: 0;
+  border: 0;
+  color: #deedff;
+  background: none;
+  padding: 0 0.83cqw;
+}
+#anf .video-link i {
+  width: 1.24em;
+  height: 1.24em;
 }
 #anf a.primary:hover {
   background: #ccf3ff;
@@ -227,29 +248,40 @@
 }
 #anf .motion {
   position: absolute;
-  right: 3.5%;
-  bottom: 6.6%;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #8cbeff45;
+  right: 4.37%;
+  bottom: 3.9%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #a8d3ff2e;
   border-radius: 50%;
-  color: #9dbddd;
-  background: #07153466;
-  font-size: 14px;
+  color: #c4deff;
+  background: #fbffff03;
+  font-size: 15px;
 }
 #anf .motion:hover {
   border-color: var(--cool);
 }
-:root:not(.dark) #anf .hero h1 {
-  color: #102c56;
+#anf .hero .explore {
+  position: absolute;
+  bottom: 2.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--body);
+  font-size: clamp(13px, 0.97cqw, 18px);
+  min-height: 44px;
+  white-space: nowrap;
+}
+#anf .hero .explore:hover {
+  color: var(--sky);
 }
 :root:not(.dark) #anf .hero h1 > span:last-child {
   color: #105cc5;
+  background-image: linear-gradient(#3785ff, #1558c8);
+  -webkit-text-stroke-color: #2366d6;
 }
 :root:not(.dark) #anf .hero-actions a:not(.primary) {
   border-color: #3471c9;
   color: #134d9e;
-  background: #ffffff99;
 }
 :root:not(.dark) #anf .hero-actions a:not(.primary):hover {
   background: #e1edff;
@@ -1050,30 +1082,23 @@
   #anf .outcome {
     padding: 16px 21px;
   }
-  #anf .hero-actions a {
-    height: 33px;
-    width: 17%;
-  }
-  #anf .motion {
-    width: 32px;
-    height: 32px;
-  }
-  #anf .hero-actions .primary {
-    width: 18%;
-  }
-  #anf .promise {
-    font-size: 2.05cqw;
-  }
   #anf .switch button {
     padding: 9px 11px;
   }
 }
 @container (max-width:699px) {
   #anf .hero {
-    aspect-ratio: 400/444;
+    --sites-y: calc(89cqw + 49px);
+    aspect-ratio: auto;
+    min-height: 0;
+    text-align: center;
+    padding: calc(var(--sites-y) + 89px) 0 12px;
+  }
+  #anf .scene {
+    height: calc(var(--sites-y) + 80px);
   }
   #anf .hero h1 {
-    top: 15.65%;
+    top: 21.5cqw;
     left: 0;
     right: 0;
     justify-content: center;
@@ -1090,33 +1115,31 @@
     top: 0.29em;
   }
   #anf .promise {
-    top: 79.9%;
-    font-size: 3.84cqw;
-    margin-left: 0;
+    position: static;
+    transform: none;
+    font-size: clamp(14px, 3.95cqw, 22px);
   }
   #anf .hero-actions {
-    top: 86%;
-    left: 3%;
-    right: max(12%, 46px);
-    font-size: 3.72cqw;
-    gap: 1.5cqw;
+    position: static;
+    margin: 20px auto 16px;
+    padding: 0 4cqw;
+    font-size: clamp(13px, 3.72cqw, 18px);
+    gap: 1.7cqw;
   }
   #anf .hero-actions a,
   #anf .hero-actions .primary {
     flex: 1 0 auto;
     gap: 0.32em;
-    width: auto;
     height: 10.4cqw;
-    min-height: 36px;
-    border-radius: 7px;
+    border-radius: 8px;
   }
   #anf .motion {
-    right: 1%;
-    bottom: 4%;
-    width: 10cqw;
-    height: 10cqw;
-    border: 0;
-    background: none;
+    right: 4%;
+    bottom: 12px;
+  }
+  #anf .hero .explore {
+    position: static;
+    transform: none;
   }
   #anf .column {
     width: 89%;

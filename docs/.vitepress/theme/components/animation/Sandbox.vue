@@ -116,6 +116,7 @@ onMounted(() => {
     sync()
   })
   sizing.observe(target)
+  sizing.observe(endpoint.value)
   visibility.observe(target)
   document.addEventListener('visibilitychange', sync)
   motion.addEventListener('change', preference)
@@ -149,24 +150,41 @@ onBeforeUnmount(() => dispose?.())
     <button
       type="button"
       class="remote admin"
+      ref="endpoint"
       :class="{ target: denied }"
-      :aria-label="t('演示请求管理后台 admin.example.test', 'Simulate a request to admin.example.test')"
+      :aria-label="
+        t(
+          '管理后台 admin.example.test，模拟拦截请求',
+          'Admin, admin.example.test. Simulate a blocked request'
+        )
+      "
       @click="request('admin')"
     >
-      <span class="orbit" ref="endpoint">
+      <span class="orbit">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="3.5" width="18" height="7" rx="2.3" />
           <rect x="3" y="13.5" width="18" height="7" rx="2.3" />
           <path d="M6.7 7h1m-1 10h1m5.5-10h4m-4 10h4" />
         </svg>
       </span>
-      <span class="host">admin.example.test</span>
+      <span class="site-info">
+        <span class="site-heading"
+          >{{ t('管理后台', 'Admin') }}
+          <span class="verdict"><Icon name="cross" />{{ t('已拦截', 'Blocked') }}</span>
+        </span>
+        <span class="host">admin.example.test</span>
+      </span>
     </button>
     <button
       type="button"
       class="remote docs"
       :class="{ target: !denied, lit }"
-      :aria-label="t('演示请求文档站 docs.example.test', 'Simulate a request to docs.example.test')"
+      :aria-label="
+        t(
+          '文档站 docs.example.test，模拟放行请求',
+          'Docs, docs.example.test. Simulate an allowed request'
+        )
+      "
       @click="request('docs')"
     >
       <span class="orbit">
@@ -176,7 +194,13 @@ onBeforeUnmount(() => dispose?.())
           <path class="document-lines" pathLength="1" d="M8 11.5h7.7M8 15h7.7M8 18h4" />
         </svg>
       </span>
-      <span class="host">docs.example.test</span>
+      <span class="site-info">
+        <span class="site-heading"
+          >{{ t('文档站', 'Docs') }}
+          <span class="verdict"><Icon name="check" />{{ t('已放行', 'Allowed') }}</span>
+        </span>
+        <span class="host">docs.example.test</span>
+      </span>
     </button>
     <div class="readout">
       <Icon :name="status[2]" /><span>{{ status[0] }}</span
@@ -196,12 +220,31 @@ onBeforeUnmount(() => dispose?.())
 
 <style scoped>
 #anf .network-demo {
-  --orb: clamp(36px, 5.65cqw, 82px);
-  --inset: 15.8%;
+  --caption: #e2f1ff;
+  --request: #8bdfff;
+  --denied: #ffa59c;
+  --received: #75f5d3;
   --ink: var(--request);
-  --request: #61ddff;
-  --denied: #ff7487;
-  --received: #61ffe6;
+  --shadow: 0 1px 7px #001236, 0 1px 4px #001236;
+  --panel: linear-gradient(117deg, #0a1936fa, #030c21ed);
+  --border: #578bcd73;
+  --doc-bg: linear-gradient(120deg, #023448f7, #00132bf5);
+  --doc-border: #71f7ea;
+  --icon: #a6dcff;
+  --host: #b3c9e9;
+}
+:root:not(.dark) #anf .network-demo {
+  --caption: #10326d;
+  --request: #1256bf;
+  --denied: #ad2143;
+  --received: #005c57;
+  --shadow: 0 1px 3px #fff;
+  --panel: #f4fafff5;
+  --border: #8fbae6;
+  --doc-bg: #e4fffc;
+  --doc-border: #168778;
+  --icon: #2962b3;
+  --host: #294e70;
 }
 #anf .network-demo:is([data-phase='blocked'], [data-phase='admin']) {
   --ink: var(--denied);
@@ -210,33 +253,62 @@ onBeforeUnmount(() => dispose?.())
   --ink: var(--received);
 }
 #anf .network-demo .remote {
+  --tone: var(--received);
   position: absolute;
-  top: calc(57.1% - var(--orb) / 2);
-  left: var(--inset);
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  border-radius: 8px;
-  gap: clamp(8px, 1.1cqw, 20px);
-  color: #a3c2ec;
+  top: 55%;
+  left: 82.15%;
+  transform: translate(-50%, -50%);
+  text-align: left;
+  justify-content: flex-start;
+  gap: clamp(10px, 1.1cqw, 20px);
+  background: var(--panel);
+  color: var(--title);
+  border: 1px solid var(--border);
+  border-radius: clamp(10px, 1.11cqw, 20px);
+  padding: clamp(10px, 0.9cqw, 16px) clamp(12px, 1.11cqw, 20px);
+  width: clamp(208px, 17cqw, 315px);
+  font-size: clamp(14px, 1.11cqw, 20px);
   white-space: nowrap;
-  font-size: clamp(12px, 1.49cqw, 25px);
+  box-shadow: 0 7px 24px #0017361a;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 }
-#anf .network-demo .docs {
-  left: calc(100% - var(--inset));
+#anf .network-demo .admin {
+  left: 17.85%;
+  --tone: var(--denied);
+}
+#anf .site-info {
+  display: grid;
+  gap: 4px;
+}
+#anf .site-heading,
+#anf .verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-weight: 575;
+}
+#anf .verdict {
+  gap: 4px;
+  font-size: 0.83em;
+  color: var(--tone);
+  font-weight: 500;
+}
+#anf .host {
+  font: clamp(11px, 0.903cqw, 17px) / 1.5 var(--fixed);
+  color: var(--host);
 }
 #anf .orbit {
+  width: 2.75em;
+  height: 2.75em;
   display: grid;
   place-items: center;
-  width: var(--orb);
-  height: var(--orb);
-  border-radius: 50%;
-  border: 1px solid #426296;
-  color: #a4bae1;
-  background: linear-gradient(155deg, #102751, #020c25);
-  box-shadow:
-    0 0 0 5px #3a75d41a,
-    inset 0 0 14px #337cf424;
+  flex: none;
+  border-radius: 0.7em;
+  background: #589dfa1a;
+  color: var(--icon);
 }
 #anf .remote .orbit svg {
   width: 54%;
@@ -247,26 +319,38 @@ onBeforeUnmount(() => dispose?.())
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-#anf .remote .host {
-  letter-spacing: -0.02em;
-  text-shadow: 0 1px 5px #00153d;
+#anf .remote.target {
+  border-color: color-mix(in srgb, var(--ink) 60%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--ink) 14%, transparent);
 }
-#anf .remote.target .host {
-  color: #e3f4ff;
+#anf .remote.target .orbit {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 15%, transparent);
 }
-#anf .remote:is(:hover, :focus-visible) .host {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-#anf .remote.lit .orbit {
-  color: #d6fffc;
-  border-color: #73fffb;
-  background: linear-gradient(160deg, #025c99, #042653);
+#anf .remote.lit {
+  background: var(--doc-bg);
+  border-color: var(--doc-border);
   box-shadow:
-    0 0 0 5px #67dfff21,
-    0 0 26px #24d6ff69,
-    inset 0 0 12px #32dbff50;
+    0 0 0 4px #20f1db13,
+    0 0 35px #09fadd28;
 }
+#anf .network-demo .remote:is(:hover, :focus-visible) {
+  border-color: var(--tone);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 20%, transparent);
+}
+#anf .readout::before,
+#anf .readout::after {
+  content: '';
+  width: 3cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ink));
+  opacity: 0.52;
+  margin: 0 5px;
+}
+#anf .readout::after {
+  transform: rotate(180deg);
+}
+
 #anf [data-phase='received'] .document-lines {
   stroke-dasharray: 1;
   animation: anf-doc-fill 0.6s ease-out;
@@ -285,17 +369,18 @@ onBeforeUnmount(() => dispose?.())
 #anf .network-demo .readout {
   position: absolute;
   left: 50%;
-  top: 74.5%;
+  top: 67.45%;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   gap: 0.5em;
-  font-size: clamp(11px, 1.15cqw, 22px);
+  font-size: clamp(13px, 1.11cqw, 21px);
+  color: var(--caption);
   line-height: 1.2;
   font-weight: 550;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  text-shadow: 0 1px 4px #001941;
+  text-shadow: var(--shadow);
 }
 #anf .readout :is(.mono, i) {
   color: var(--ink);
@@ -303,35 +388,6 @@ onBeforeUnmount(() => dispose?.())
 #anf .readout .mono {
   font-size: 0.94em;
   font-weight: 600;
-}
-html:not(.dark) #anf .network-demo {
-  --request: #0651af;
-  --denied: #b21b40;
-  --received: #006759;
-}
-html:not(.dark) #anf .network-demo .readout,
-html:not(.dark) #anf .remote .host {
-  color: #304e77;
-  text-shadow: 0 1px 4px #fff;
-}
-html:not(.dark) #anf .remote.target .host {
-  color: #103872;
-}
-html:not(.dark) #anf .orbit {
-  color: #37649e;
-  border-color: #95b8e7;
-  background: linear-gradient(155deg, #fff, #e1eeff);
-  box-shadow:
-    0 0 0 5px #4076ca12,
-    0 6px 18px #3662b61f;
-}
-html:not(.dark) #anf .remote.lit .orbit {
-  color: #fff;
-  border-color: #41d3e4;
-  background: linear-gradient(155deg, #008aaf, #0755bc);
-  box-shadow:
-    0 0 0 5px #16c4d523,
-    0 6px 20px #0081ca4a;
 }
 #anf .network-demo .sr-only {
   position: absolute;
@@ -341,30 +397,53 @@ html:not(.dark) #anf .remote.lit .orbit {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@container (max-width:699px) {
-  #anf .network-demo {
-    --orb: clamp(29px, 8.4cqw, 46px);
-  }
+@container (max-width:919px) {
   #anf .network-demo .remote {
-    top: calc(61.5% - var(--orb) / 2);
-    gap: 1.5cqw;
-    font-size: clamp(11px, 2.8cqw, 16px);
-    left: max(16.2%, 60px);
+    width: clamp(167px, 22cqw, 191px);
+    justify-content: center;
+    left: 83%;
+    padding-inline: 6px;
   }
-  #anf .network-demo .docs {
-    left: calc(100% - max(16.2%, 60px));
+  #anf .network-demo .admin {
+    left: 17%;
   }
-  #anf .admin .orbit {
-    transform: translateX(min(-2.7cqw, 13.5cqw - 60px));
-  }
-  #anf .docs .orbit {
-    transform: translateX(max(2.7cqw, 60px - 13.5cqw));
-  }
-  #anf .network-demo .readout {
-    top: 73.45%;
-    font-size: clamp(11px, 3.2cqw, 17px);
+  #anf .orbit {
+    display: none;
   }
 }
+@container (max-width:699px) {
+  #anf .network-demo .remote {
+    top: var(--sites-y);
+    left: 73%;
+    width: 44%;
+    max-width: 234px;
+    font-size: clamp(13px, 3.54cqw, 16px);
+  }
+  #anf .network-demo .admin {
+    left: 27%;
+  }
+  #anf .network-demo .readout {
+    top: calc(var(--sites-y) + 64px);
+    font-size: clamp(13px, 3.5cqw, 16px);
+  }
+  #anf .host {
+    font-size: clamp(11px, 3.05cqw, 13px);
+  }
+}
+@container (min-width:500px) and (max-width:699px) {
+  #anf .orbit {
+    display: grid;
+  }
+}
+@container (max-width:370px) {
+  #anf .site-heading {
+    gap: 6px;
+  }
+  #anf .host {
+    letter-spacing: -0.035em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #anf [data-phase='received'] .document-lines {
     animation: none;
